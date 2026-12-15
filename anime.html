@@ -1,0 +1,116 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Anime Collection | NAKAMA DISTRICT</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#09080d;color:#f5f0ff;font-family:Arial,sans-serif}
+a{color:inherit;text-decoration:none}
+header{padding:20px 7%;display:flex;justify-content:space-between;border-bottom:1px solid #302438;background:#0c0a11}
+.logo{font-size:19px;font-weight:900;letter-spacing:2px}
+.logo span{color:#b58aff}
+.back{color:#c9a4ff;font-size:13px}
+main{width:86%;max-width:1200px;margin:45px auto}
+.eyebrow,.category{color:#c9a4ff;font-size:10px;letter-spacing:3px;font-weight:bold}
+h1{font-size:clamp(34px,6vw,65px);margin:12px 0}
+.muted{color:#aaa;font-size:13px;line-height:1.7}
+.search{margin:25px 0;max-width:600px;display:flex;background:#17131e;border:1px solid #624578;border-radius:7px;padding:5px}
+.search input{flex:1;min-width:0;background:transparent;color:white;border:0;outline:0;padding:12px}
+.search button{background:#b58aff;color:#160d20;border:0;border-radius:5px;padding:10px 16px;font-weight:bold;cursor:pointer}
+.toolbar{display:flex;justify-content:space-between;align-items:center;margin:25px 0;gap:15px}
+.sort{background:#17131e;color:white;border:1px solid #624578;padding:11px;border-radius:6px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:17px}
+.card{background:#15121c;border:1px solid #30283a;border-radius:10px;overflow:hidden}
+.art{height:210px;background:linear-gradient(140deg,#43205a,#17111e);display:grid;place-items:center;font-size:50px}
+.art img{width:100%;height:100%;object-fit:contain;padding:10px}
+.info{padding:15px}
+.info h3{font-size:14px}
+.info p{font-size:12px;color:#aaa;line-height:1.5}
+.price{font-size:19px;font-weight:bold;margin:13px 0}
+.seller{font-size:11px;color:#aaa;margin-bottom:12px}
+.deal{display:block;text-align:center;background:#b58aff;color:#160d20;padding:12px;font-size:11px;font-weight:bold}
+.empty{grid-column:1/-1;background:#15121c;padding:30px;text-align:center;color:#aaa;border-radius:9px}
+@media(max-width:900px){.grid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:650px){main{width:90%}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.art{height:155px}.info{padding:11px}.toolbar{align-items:stretch;flex-direction:column}.sort{width:100%}}
+</style>
+</head>
+<body>
+<header>
+<a class="logo" href="index.html">NAKAMA <span>DISTRICT.</span></a>
+<a class="back" href="index.html">← BACK TO HOME</a>
+</header>
+<main>
+<div class="eyebrow">EXPLORE THE UNIVERSE</div>
+<h1 id="heading">Anime Collection</h1>
+<p class="muted" id="intro">Discover merchandise from this anime universe.</p>
+
+<div class="search">
+<input id="filter" placeholder="Narrow it down by character or product...">
+<button id="clear">CLEAR</button>
+</div>
+
+<div class="toolbar">
+<div class="muted" id="count">Loading products...</div>
+<select class="sort" id="sort">
+<option value="featured">SORT: FEATURED</option>
+<option value="low">PRICE: LOW TO HIGH</option>
+<option value="high">PRICE: HIGH TO LOW</option>
+<option value="az">NAME: A TO Z</option>
+</select>
+</div>
+<div class="grid" id="grid"></div>
+</main>
+<script src="products.js"></script>
+<script>
+const params=new URLSearchParams(location.search);
+const anime=params.get("anime")||"";
+const initialQuery=params.get("q")||"";
+const products=window.NAKAMA_PRODUCTS||[];
+const heading=document.getElementById("heading");
+const intro=document.getElementById("intro");
+const filter=document.getElementById("filter");
+const grid=document.getElementById("grid");
+const count=document.getElementById("count");
+const sort=document.getElementById("sort");
+
+heading.textContent=anime||"Search Results";
+intro.textContent=anime?"Explore "+anime+" merchandise and collectibles.":"Browse matching anime merchandise.";
+filter.value=initialQuery;
+
+function money(n){return "₹"+Number(n).toLocaleString("en-IN")}
+function card(p){
+const offer=p.offers&&p.offers[0];
+return `<article class="card">
+<a href="product.html?id=${encodeURIComponent(p.id)}">
+<div class="art">${p.image?`<img loading="lazy" src="${p.image}" alt="">`:"🎌"}</div>
+<div class="info"><div class="category">${p.anime.toUpperCase()}</div>
+<h3>${p.name}</h3><p>${p.description||""}</p>
+<div class="price">${offer?money(offer.price):"Price unavailable"}</div>
+<div class="seller">${offer?offer.store:"No retailer listed"}</div></div>
+</a><a class="deal" href="product.html?id=${encodeURIComponent(p.id)}">VIEW PRODUCT & COMPARE ↗</a>
+</article>`;
+}
+function render(){
+const q=filter.value.trim().toLowerCase();
+let list=products.filter(p=>{
+const rightAnime=!anime||p.anime.toLowerCase()===anime.toLowerCase();
+const text=(p.name+" "+p.description+" "+p.anime).toLowerCase();
+return rightAnime&&(!q||text.includes(q));
+});
+if(sort.value==="low")list.sort((a,b)=>(a.offers?.[0]?.price||Infinity)-(b.offers?.[0]?.price||Infinity));
+if(sort.value==="high")list.sort((a,b)=>(b.offers?.[0]?.price||0)-(a.offers?.[0]?.price||0));
+if(sort.value==="az")list.sort((a,b)=>a.name.localeCompare(b.name));
+grid.innerHTML=list.length?list.map(card).join(""):'<div class="empty">No matching products found. Try another character or search.</div>';
+count.textContent="SHOWING "+list.length+" PRODUCT"+(list.length===1?"":"S");
+}
+filter.addEventListener("input",render);
+sort.addEventListener("change",render);
+document.getElementById("clear").addEventListener("click",()=>{filter.value="";render()});
+if(!products.length)grid.innerHTML='<div class="empty">Catalogue could not load. Check that products.js is in the same folder.</div>';
+else render();
+</script>
+</body>
+</html>
