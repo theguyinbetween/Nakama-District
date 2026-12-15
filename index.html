@@ -3,108 +3,82 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>NAKAMA DISTRICT | The Anime Underground</title>
-<meta name="description" content="Discover anime figures, collectibles and merchandise from stores across India.">
+<meta name="description" content="Discover and compare anime merchandise from stores across India.">
 <style>
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;background:#09080d;color:#f5f0ff;font-family:Arial,sans-serif}
-a{color:inherit}
+a{color:inherit;text-decoration:none}
 header{padding:19px 7%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #302438;background:#0c0a11;position:sticky;top:0;z-index:10}
-.logo{font-size:19px;font-weight:900;letter-spacing:2px;text-decoration:none}
+.logo{font-size:19px;font-weight:900;letter-spacing:2px}
 .logo span{color:#b58aff}
 nav{display:flex;gap:23px}
-nav a{color:#bbb;text-decoration:none;font-size:11px;letter-spacing:1px}
+nav a{color:#bbb;font-size:11px;letter-spacing:1px}
 nav a:hover{color:#c9a4ff}
-.hero{text-align:center;padding:100px 20px 85px;background:radial-gradient(ellipse at 50% 0%,#51236d 0%,#21122d 35%,#09080d 75%);border-bottom:1px solid #302438}
+.hero{text-align:center;padding:90px 20px 75px;background:radial-gradient(ellipse at 50% 0%,#51236d,#21122d 38%,#09080d 78%);border-bottom:1px solid #302438}
 .tag,.eyebrow{color:#c9a4ff;font-size:10px;letter-spacing:4px;font-weight:bold}
 h1{font-size:clamp(48px,9vw,94px);letter-spacing:-5px;line-height:.95;margin:25px 0}
 h1 span{color:#b58aff}
 .hero p{color:#b9adbf;line-height:1.8;font-size:14px}
-.search{max-width:620px;margin:30px auto 0;display:flex;padding:6px;background:#17131e;border:1px solid #624578;border-radius:8px}
-.search input{flex:1;min-width:0;background:transparent;border:0;outline:0;color:white;padding:13px;font-size:13px}
-.search button,.deal{background:#b58aff;color:#160d20;border:0;border-radius:5px;padding:12px 18px;font-weight:bold;cursor:pointer;text-decoration:none}
-.search button:hover,.deal:hover{background:#d1b4ff}
+.search-wrap{max-width:650px;margin:28px auto 0;position:relative;text-align:left}
+.search{display:flex;padding:6px;background:#17131e;border:1px solid #80569a;border-radius:8px}
+.search input{flex:1;min-width:0;background:transparent;border:0;outline:0;color:white;padding:13px;font-size:14px}
+.search button{background:#b58aff;color:#160d20;border:0;border-radius:5px;padding:12px 18px;font-weight:bold;cursor:pointer}
+.suggestions{display:none;position:absolute;top:calc(100% + 7px);left:0;right:0;background:#17131e;border:1px solid #624578;border-radius:8px;overflow:hidden;z-index:20;box-shadow:0 15px 35px #0009}
+.suggestions.show{display:block}
+.suggestion{display:flex;justify-content:space-between;gap:12px;padding:13px 16px;border-bottom:1px solid #302438;cursor:pointer}
+.suggestion:last-child{border-bottom:0}
+.suggestion:hover{background:#30203e}
+.suggestion small{color:#b58aff;font-size:10px;letter-spacing:1px}
+.suggestion strong{font-size:13px}
 .hero-note{font-size:10px!important;letter-spacing:2px;color:#8e7d9c!important;margin-top:25px}
 main{padding:0 7%}
-section.content-section{padding:65px 0;border-bottom:1px solid #28212f}
-.section-head{display:flex;justify-content:space-between;align-items:end;gap:15px;margin-bottom:25px}
+section{padding:60px 0;border-bottom:1px solid #28212f}
 h2{font-size:29px;margin:10px 0}
 .muted{color:#999;font-size:13px;line-height:1.7}
-.text-link{color:#c9a4ff;text-decoration:none;font-size:11px;letter-spacing:1px}
-.anime-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:13px}
-.anime-tile{min-height:180px;display:flex;flex-direction:column;justify-content:end;padding:17px;border:1px solid #40304b;border-radius:9px;text-decoration:none;position:relative;overflow:hidden;background:linear-gradient(145deg,#382044,#17111e);background-size:cover;background-position:center;transition:.2s}
-.anime-tile:before{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(9,8,13,.96),rgba(9,8,13,.15));z-index:0}
+.anime-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:13px;margin-top:25px}
+.anime-tile{min-height:180px;display:flex;flex-direction:column;justify-content:end;padding:17px;border:1px solid #40304b;border-radius:9px;position:relative;overflow:hidden;background:linear-gradient(145deg,#382044,#17111e);background-size:cover;background-position:center;transition:.2s}
+.anime-tile:before{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#09080df5,#09080d22)}
 .anime-tile:hover{transform:translateY(-4px);border-color:#b58aff}
-.anime-tile strong,.anime-tile small{position:relative;z-index:1}
+.anime-tile strong,.anime-tile small{position:relative}
 .anime-tile strong{font-size:14px;letter-spacing:1px}
 .anime-tile small{color:#e0d3eb;font-size:10px;margin-top:6px}
-.anime-tile.naruto{background-image:url('https://bakastore.in/wp-content/uploads/2026/12/gzy-000291-1.jpg')}
-.anime-tile.onepiece{background-image:url('https://bakastore.in/wp-content/uploads/2026/12/roronoa-zoro-three-sword-style-collector-figure-one-piece-20-5-cm-1.jpg')}
-.anime-tile.jjk{background-image:url('https://bakastore.in/wp-content/uploads/2026/12/gojo-satoru-collector-figure-jujutsu-kaisen-31-cm-1.jpg')}
-.anime-tile.demon{background-image:url('https://cdn.shopify.com/s/files/1/0687/7413/3934/files/138FB3B1-B821-4807-B7A0-6BE915358502.png?v=1793712441&width=800')}
-.anime-tile.dbz{background-image:url('https://cdn.shopify.com/s/files/1/0687/7413/3934/files/43A858A4-C2C0-40DE-AA28-91FCDF5E061E.png?v=1787695666&width=800')}
-.feature-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
-.feature-card{background:#15121c;border:1px solid #30283a;border-radius:9px;overflow:hidden;text-decoration:none;transition:.2s}
-.feature-card:hover,.card:hover{transform:translateY(-4px);border-color:#a77bd2}
-.feature-art{height:150px;background:linear-gradient(140deg,#43205a,#17111e);display:grid;place-items:center;font-size:42px;overflow:hidden}
-.feature-art img{width:100%;height:100%;object-fit:contain;padding:8px}
-.feature-info{padding:13px}
-.feature-info small{font-size:9px;color:#bd96ff;letter-spacing:2px;font-weight:bold}
-.feature-info h3{font-size:13px;margin:9px 0}
-.feature-info p{font-size:11px;color:#aaa;margin:0}
-.feature-price{font-weight:bold;font-size:16px;margin-top:12px}
-.filters{display:flex;flex-wrap:wrap;gap:9px;margin:25px 0}
-.filters button{padding:10px 16px;background:#17131e;color:#ddd;border:1px solid #393142;border-radius:25px;cursor:pointer;font-size:11px}
-.filters button.active,.filters button:hover{background:#b58aff;color:#160d20;border-color:#b58aff}
-.toolbar{display:flex;justify-content:space-between;align-items:center;gap:15px;margin:22px 0}
+.naruto{background-image:url('https://bakastore.in/wp-content/uploads/2026/12/gzy-000291-1.jpg')}
+.onepiece{background-image:url('https://bakastore.in/wp-content/uploads/2026/12/roronoa-zoro-three-sword-style-collector-figure-one-piece-20-5-cm-1.jpg')}
+.jjk{background-image:url('https://bakastore.in/wp-content/uploads/2026/12/gojo-satoru-collector-figure-jujutsu-kaisen-31-cm-1.jpg')}
+.demon{background-image:url('https://cdn.shopify.com/s/files/1/0687/7413/3934/files/138FB3B1-B821-4807-B7A0-6BE915358502.png?v=1793712441&width=800')}
+.dbz{background-image:url('https://cdn.shopify.com/s/files/1/0687/7413/3934/files/43A858A4-C2C0-40DE-AA28-91FCDF5E061E.png?v=1787695666&width=800')}
+.toolbar{display:flex;justify-content:space-between;align-items:center;gap:15px;margin:25px 0}
 .count{font-size:12px;color:#aaa}
-.sort{background:#17131e;color:#eee;border:1px solid #624578;padding:11px 14px;border-radius:6px;outline:none;cursor:pointer}
-.sort option{background:#17131e;color:white}
+.sort{background:#17131e;color:#eee;border:1px solid #624578;padding:11px;border-radius:6px}
 .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:17px}
 .card{background:#15121c;border:1px solid #30283a;border-radius:10px;overflow:hidden;transition:.2s}
-.product-link{display:block;text-decoration:none;color:inherit}
-.art{height:210px;display:grid;place-items:center;background:linear-gradient(140deg,#43205a,#17111e);font-size:55px;overflow:hidden}
-.art img{width:100%;height:100%;object-fit:contain;padding:10px;transition:transform .3s}
-.card:hover .art img{transform:scale(1.05)}
-.info{padding:16px}
+.card:hover{transform:translateY(-4px);border-color:#a77bd2}
+.art{height:205px;display:grid;place-items:center;background:linear-gradient(140deg,#43205a,#17111e);font-size:50px;overflow:hidden}
+.art img{width:100%;height:100%;object-fit:contain;padding:10px}
+.info{padding:15px}
 .category{font-size:10px;color:#bd96ff;font-weight:bold;letter-spacing:2px}
-.info h3{font-size:15px;margin:10px 0}
+.info h3{font-size:14px;margin:10px 0}
 .info p{font-size:12px;color:#aaa;line-height:1.5;min-height:32px}
-.price{font-size:20px;font-weight:bold;margin:14px 0}
-.seller{font-size:11px;color:#a99bb8;margin-bottom:12px}
-.stock{display:inline-flex;align-items:center;gap:7px;padding:7px 10px;border-radius:5px;font-size:10px;font-weight:bold;letter-spacing:.7px;margin-bottom:12px}
-.stock:before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
-.stock.unknown{background:#29252f;color:#c3b9ce;border:1px solid #49404f}
-.stock-note{display:block;font-size:10px;color:#82798d;margin-top:-6px;margin-bottom:13px}
-.deal{display:block;text-align:center;font-size:11px;padding:12px}
-.empty{grid-column:1/-1;padding:35px;text-align:center;color:#aaa;background:#15121c;border:1px solid #30283a;border-radius:9px}
+.price{font-size:19px;font-weight:bold;margin:13px 0}
+.seller{font-size:11px;color:#a99bb8;margin-bottom:13px}
+.deal{display:block;text-align:center;background:#b58aff;color:#160d20;padding:12px;font-size:11px;font-weight:bold}
+.empty{grid-column:1/-1;padding:30px;text-align:center;color:#aaa;background:#15121c;border:1px solid #30283a;border-radius:9px}
 .disclaimer{font-size:11px;color:#82798d;margin-top:25px;line-height:1.8}
 .about-box{padding:30px;border:1px solid #40304b;border-radius:10px;background:linear-gradient(120deg,#21132d,#111018)}
 footer{border-top:1px solid #302438;padding:30px 7%;color:#888;font-size:11px;display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
-@media(max-width:1000px){.grid,.feature-grid{grid-template-columns:repeat(3,1fr)}.anime-grid{grid-template-columns:repeat(3,1fr)}}
-@media(max-width:750px){.grid,.feature-grid{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:520px){
-header{padding:17px 5%}.logo{font-size:15px}nav{gap:11px}nav a{font-size:9px}
-.hero{padding:75px 17px}h1{letter-spacing:-3px}main{padding:0 5%}
-.content-section{padding:45px 0!important}
-.anime-grid{grid-template-columns:repeat(2,1fr)}.anime-tile{min-height:135px}
-.grid,.feature-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.art{height:155px}.info{padding:11px}.info h3{font-size:13px}
-.info p{font-size:11px}.price{font-size:17px}.stock{font-size:8px;padding:6px}
-.toolbar{align-items:flex-start;flex-direction:column}.sort{width:100%}
-.section-head{align-items:start;flex-direction:column}
-}
+@media(max-width:1000px){.grid{grid-template-columns:repeat(3,1fr)}.anime-grid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:700px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:520px){header{padding:16px 5%}.logo{font-size:15px}nav{gap:10px}nav a{font-size:9px}.hero{padding:70px 16px}h1{letter-spacing:-3px}main{padding:0 5%}section{padding:43px 0}.anime-grid{grid-template-columns:repeat(2,1fr)}.anime-tile{min-height:135px}.grid{gap:10px}.art{height:150px}.info{padding:11px}.toolbar{align-items:stretch;flex-direction:column}.sort{width:100%}}
 </style>
 </head>
 <body>
-
 <header>
-<a href="#" class="logo">NAKAMA <span>DISTRICT.</span></a>
+<a href="index.html" class="logo">NAKAMA <span>DISTRICT.</span></a>
 <nav>
 <a href="#universes">ANIME</a>
-<a href="#featured">FEATURED</a>
 <a href="#products">DISCOVER</a>
 <a href="#about">ABOUT</a>
 </nav>
@@ -114,63 +88,36 @@ header{padding:17px 5%}.logo{font-size:15px}nav{gap:11px}nav a{font-size:9px}
 <div class="tag">NOT JUST MERCH. IT'S CULTURE.</div>
 <h1>YOUR FANDOM.<br><span>YOUR DISTRICT.</span></h1>
 <p>Discover anime figures, collectibles and hidden gems<br>from stores across the internet.</p>
+<div class="search-wrap">
 <div class="search">
-<input id="search" placeholder="Search Gojo, Naruto, figures, T-shirts...">
+<input id="search" autocomplete="off" placeholder="Search an anime, character or product...">
 <button id="searchButton">SEARCH</button>
+</div>
+<div class="suggestions" id="suggestions"></div>
 </div>
 <p class="hero-note">DISCOVER · COMPARE · COLLECT</p>
 </section>
 
 <main>
-<section class="content-section" id="universes">
-<div class="section-head"><div>
+<section id="universes">
 <div class="eyebrow">PICK YOUR WORLD</div>
 <h2>Enter Your Universe.</h2>
-<p class="muted">Find merchandise from the anime you love.</p>
-</div></div>
+<p class="muted">Choose an anime to explore its merchandise.</p>
 <div class="anime-grid">
-<a class="anime-tile naruto" href="#products" data-anime-choice="Naruto"><strong>NARUTO</strong><small>THE HIDDEN LEAF</small></a>
-<a class="anime-tile onepiece" href="#products" data-anime-choice="One Piece"><strong>ONE PIECE</strong><small>THE GRAND LINE</small></a>
-<a class="anime-tile jjk" href="#products" data-anime-choice="Jujutsu Kaisen"><strong>JUJUTSU KAISEN</strong><small>CURSED ENERGY</small></a>
-<a class="anime-tile demon" href="#products" data-anime-choice="Demon Slayer"><strong>DEMON SLAYER</strong><small>THE CORPS</small></a>
-<a class="anime-tile dbz" href="#products" data-anime-choice="Dragon Ball Z"><strong>DRAGON BALL Z</strong><small>POWER UP</small></a>
+<a class="anime-tile naruto" href="anime.html?anime=Naruto"><strong>NARUTO</strong><small>THE HIDDEN LEAF ↗</small></a>
+<a class="anime-tile onepiece" href="anime.html?anime=One%20Piece"><strong>ONE PIECE</strong><small>THE GRAND LINE ↗</small></a>
+<a class="anime-tile jjk" href="anime.html?anime=Jujutsu%20Kaisen"><strong>JUJUTSU KAISEN</strong><small>CURSED ENERGY ↗</small></a>
+<a class="anime-tile demon" href="anime.html?anime=Demon%20Slayer"><strong>DEMON SLAYER</strong><small>THE CORPS ↗</small></a>
+<a class="anime-tile dbz" href="anime.html?anime=Dragon%20Ball%20Z"><strong>DRAGON BALL Z</strong><small>POWER UP ↗</small></a>
 </div>
 </section>
 
-<section class="content-section" id="featured">
-<div class="section-head"><div>
-<div class="eyebrow">HANDPICKED FOR THE DISTRICT</div>
-<h2>The Most Wanted.</h2>
-<p class="muted">A few standout picks from our catalogue.</p>
-</div><a href="#products" class="text-link">EXPLORE ALL ↗</a></div>
-<div class="feature-grid" id="featuredGrid"></div>
-</section>
-
-<section class="content-section" id="fresh">
-<div class="section-head"><div>
-<div class="eyebrow">JUST ADDED TO THE DISTRICT</div>
-<h2>Fresh Finds.</h2>
-<p class="muted">Explore more collectibles in our catalogue.</p>
-</div><a href="#products" class="text-link">SEE COLLECTION ↗</a></div>
-<div class="feature-grid" id="freshGrid"></div>
-</section>
-
-<section class="content-section" id="products">
+<section id="products">
 <div class="eyebrow">THE COLLECTION</div>
 <h2>Find Your Next Favourite.</h2>
-<p class="muted">Explore merchandise from different anime universes and stores.</p>
-
-<div class="filters">
-<button class="active" data-filter="all">ALL</button>
-<button data-filter="Naruto">NARUTO</button>
-<button data-filter="One Piece">ONE PIECE</button>
-<button data-filter="Jujutsu Kaisen">JUJUTSU KAISEN</button>
-<button data-filter="Demon Slayer">DEMON SLAYER</button>
-<button data-filter="Dragon Ball Z">DRAGON BALL Z</button>
-</div>
-
+<p class="muted">Browse the catalogue or use the search bar to narrow it down.</p>
 <div class="toolbar">
-<div class="count" id="count">SHOWING PRODUCTS</div>
+<div class="count" id="count">LOADING PRODUCTS...</div>
 <select class="sort" id="sort">
 <option value="featured">SORT: FEATURED</option>
 <option value="low">PRICE: LOW TO HIGH</option>
@@ -178,23 +125,18 @@ header{padding:17px 5%}.logo{font-size:15px}nav{gap:11px}nav a{font-size:9px}
 <option value="az">NAME: A TO Z</option>
 </select>
 </div>
-
 <div class="grid" id="grid"></div>
-
-<p class="disclaimer">
-Prices are catalogue snapshots and may change. Stock labels are not live updates. Always check the retailer's final price, shipping, stock and terms before ordering. NAKAMA DISTRICT is an independent merchandise discovery platform and is not affiliated with these stores.
-</p>
+<p class="disclaimer">Prices are catalogue snapshots and may change. Stock labels are not live updates. Always confirm the final price and stock on the retailer's website. NAKAMA DISTRICT is an independent merchandise discovery platform.</p>
 </section>
 
-<section class="content-section" id="about">
+<section id="about">
 <div class="about-box">
 <div class="eyebrow">OUR WORLD</div>
 <h2>Built for the fandom.</h2>
-<p class="muted">One place to discover anime merchandise from specialist stores and mainstream marketplaces. We're here to help fans find their next favourite collectible.</p>
+<p class="muted">One place to discover anime merchandise from specialist stores and mainstream marketplaces. Find your next favourite collectible and compare retailer listings for the same product.</p>
 </div>
 </section>
 </main>
-
 <footer>
 <span>© 2026 NAKAMA DISTRICT · WELCOME TO THE UNDERGROUND.</span>
 <span>DISCOVER YOUR NEXT FAVOURITE.</span>
@@ -202,129 +144,87 @@ Prices are catalogue snapshots and may change. Stock labels are not live updates
 
 <script src="products.js"></script>
 <script>
-const products = window.NAKAMA_PRODUCTS || [];
+const products=window.NAKAMA_PRODUCTS||[];
+const search=document.getElementById("search");
+const suggestions=document.getElementById("suggestions");
+const grid=document.getElementById("grid");
+const count=document.getElementById("count");
+const sort=document.getElementById("sort");
 
-let selected = "all";
-const grid = document.getElementById("grid");
-const search = document.getElementById("search");
-const sort = document.getElementById("sort");
-const count = document.getElementById("count");
-const buttons = document.querySelectorAll(".filters button");
+const animeOptions=["Naruto","One Piece","Jujutsu Kaisen","Demon Slayer","Dragon Ball Z"];
+const characterOptions=[
+{label:"Itachi Uchiha",anime:"Naruto"},
+{label:"Naruto Uzumaki",anime:"Naruto"},
+{label:"Roronoa Zoro",anime:"One Piece"},
+{label:"Monkey D. Luffy",anime:"One Piece"},
+{label:"Sanji",anime:"One Piece"},
+{label:"Gojo Satoru",anime:"Jujutsu Kaisen"},
+{label:"Nezuko Kamado",anime:"Demon Slayer"},
+{label:"Son Gohan",anime:"Dragon Ball Z"},
+{label:"Goku",anime:"Dragon Ball Z"},
+{label:"Vegeta",anime:"Dragon Ball Z"}
+];
+const productOptions=products.map(p=>({label:p.name,type:"product",id:p.id}));
 
-function money(value){
-return "₹" + Number(value).toLocaleString("en-IN");
-}
-
+function money(n){return "₹"+Number(n).toLocaleString("en-IN")}
 function productCard(p){
-const image = p.image
-? `<img loading="lazy" src="${p.image}" alt="${p.name}">`
-: p.anime === "Demon Slayer" ? "🌸" : "🎌";
-
-const firstOffer = p.offers && p.offers[0];
-const price = firstOffer ? money(firstOffer.price) : "Price unavailable";
-const seller = firstOffer ? firstOffer.store : "No retailer listed";
-
-return `
-<article class="card">
-<a class="product-link" href="product.html?id=${encodeURIComponent(p.id)}">
-<div class="art">${image}</div>
-<div class="info">
-<div class="category">${p.anime.toUpperCase()}</div>
-<h3>${p.name}</h3>
-<p>${p.description}</p>
-<div class="price">${price}</div>
-<div class="seller">Retailer: ${seller}</div>
-<div class="stock unknown">CHECK RETAILER</div>
-<span class="stock-note">View product page for retailer listings</span>
-</div>
-</a>
-<a class="deal" href="product.html?id=${encodeURIComponent(p.id)}">COMPARE RETAILERS ↗</a>
+const offer=p.offers&&p.offers[0];
+return `<article class="card">
+<a href="product.html?id=${encodeURIComponent(p.id)}">
+<div class="art">${p.image?`<img loading="lazy" src="${p.image}" alt="">`:"🎌"}</div>
+<div class="info"><div class="category">${p.anime.toUpperCase()}</div>
+<h3>${p.name}</h3><p>${p.description||""}</p>
+<div class="price">${offer?money(offer.price):"Price unavailable"}</div>
+<div class="seller">${offer?offer.store:"No retailer listed"}</div></div>
+</a><a class="deal" href="product.html?id=${encodeURIComponent(p.id)}">VIEW PRODUCT & COMPARE ↗</a>
 </article>`;
 }
-
-function featureCard(p){
-const image = p.image
-? `<img loading="lazy" src="${p.image}" alt="${p.name}">`
-: "🎌";
-const firstOffer = p.offers && p.offers[0];
-
-return `
-<a class="feature-card" href="product.html?id=${encodeURIComponent(p.id)}">
-<div class="feature-art">${image}</div>
-<div class="feature-info">
-<small>${p.anime.toUpperCase()}</small>
-<h3>${p.name}</h3>
-<p>${firstOffer ? firstOffer.store : "Retailer details coming soon"}</p>
-<div class="feature-price">${firstOffer ? money(firstOffer.price) : "Price unavailable"}</div>
-</div>
-</a>`;
+function render(){
+let list=[...products];
+const q=search.value.trim().toLowerCase();
+if(q)list=list.filter(p=>(p.name+" "+p.description+" "+p.anime).toLowerCase().includes(q));
+if(sort.value==="low")list.sort((a,b)=>(a.offers?.[0]?.price||Infinity)-(b.offers?.[0]?.price||Infinity));
+if(sort.value==="high")list.sort((a,b)=>(b.offers?.[0]?.price||0)-(a.offers?.[0]?.price||0));
+if(sort.value==="az")list.sort((a,b)=>a.name.localeCompare(b.name));
+grid.innerHTML=list.length?list.map(productCard).join(""):'<div class="empty">No matching products. Try another search.</div>';
+count.textContent="SHOWING "+list.length+" PRODUCT"+(list.length===1?"":"S");
 }
-
-function renderHighlights(){
-document.getElementById("featuredGrid").innerHTML =
-[products[0],products[2],products[10],products[8]].filter(Boolean).map(featureCard).join("");
-
-document.getElementById("freshGrid").innerHTML =
-[products[4],products[5],products[6],products[11]].filter(Boolean).map(featureCard).join("");
+function goTo(option){
+if(option.type==="anime")location.href="anime.html?anime="+encodeURIComponent(option.label);
+else if(option.type==="character")location.href="anime.html?anime="+encodeURIComponent(option.anime)+"&q="+encodeURIComponent(option.label);
+else if(option.type==="product")location.href="product.html?id="+encodeURIComponent(option.id);
+else location.href="anime.html?q="+encodeURIComponent(option.label);
 }
-
-function renderProducts(){
-const q = search.value.toLowerCase().trim();
-
-let visible = products.filter(p => {
-const matchesAnime = selected === "all" || p.anime === selected;
-const matchesText = (p.name + " " + p.description + " " + p.anime).toLowerCase().includes(q);
-return matchesAnime && matchesText;
+function showSuggestions(){
+const q=search.value.trim().toLowerCase();
+if(!q){suggestions.classList.remove("show");return}
+const matches=[
+...animeOptions.filter(x=>x.toLowerCase().includes(q)).map(label=>({label,type:"anime"})),
+...characterOptions.filter(x=>x.label.toLowerCase().includes(q)).map(x=>({...x,type:"character"})),
+...productOptions.filter(x=>x.label.toLowerCase().includes(q))
+].slice(0,8);
+suggestions.innerHTML=matches.length?matches.map((x,i)=>`<div class="suggestion" data-index="${i}"><strong>${x.label}</strong><small>${x.type==="anime"?"ANIME":x.type==="character"?"CHARACTER":"PRODUCT"}</small></div>`).join(""):'<div class="suggestion"><strong>No suggestions found</strong></div>';
+suggestions.classList.add("show");
+suggestions.querySelectorAll("[data-index]").forEach(el=>el.addEventListener("click",()=>goTo(matches[Number(el.dataset.index)])));
+}
+search.addEventListener("input",()=>{render();showSuggestions()});
+search.addEventListener("focus",showSuggestions);
+search.addEventListener("keydown",e=>{
+if(e.key==="Enter"){
+const first=suggestions.querySelector("[data-index]");
+if(first)first.click();
+else{render();suggestions.classList.remove("show");document.getElementById("products").scrollIntoView({behavior:"smooth"})}
+}
+if(e.key==="Escape")suggestions.classList.remove("show");
 });
-
-const mode = sort.value;
-if(mode === "low") visible.sort((a,b) => (a.offers?.[0]?.price || 0) - (b.offers?.[0]?.price || 0));
-if(mode === "high") visible.sort((a,b) => (b.offers?.[0]?.price || 0) - (a.offers?.[0]?.price || 0));
-if(mode === "az") visible.sort((a,b) => a.name.localeCompare(b.name));
-
-grid.innerHTML = visible.length
-? visible.map(productCard).join("")
-: `<div class="empty">No matching products found. Try another search.</div>`;
-
-count.textContent = "SHOWING " + visible.length + " PRODUCT" + (visible.length === 1 ? "" : "S");
-}
-
-function chooseAnime(anime){
-selected = anime;
-buttons.forEach(b => b.classList.toggle("active", b.dataset.filter === anime));
-search.value = "";
-renderProducts();
-}
-
-buttons.forEach(button => {
-button.addEventListener("click", () => {
-selected = button.dataset.filter;
-buttons.forEach(b => b.classList.toggle("active", b === button));
-renderProducts();
+document.getElementById("searchButton").addEventListener("click",()=>{
+const first=suggestions.querySelector("[data-index]");
+if(first)first.click();
+else{render();suggestions.classList.remove("show");document.getElementById("products").scrollIntoView({behavior:"smooth"})}
 });
-});
-
-document.querySelectorAll("[data-anime-choice]").forEach(tile => {
-tile.addEventListener("click", () => chooseAnime(tile.dataset.animeChoice));
-});
-
-document.getElementById("searchButton").addEventListener("click", renderProducts);
-search.addEventListener("input", renderProducts);
-search.addEventListener("keydown", event => {
-if(event.key === "Enter"){
-renderProducts();
-document.getElementById("products").scrollIntoView({behavior:"smooth"});
-}
-});
-sort.addEventListener("change", renderProducts);
-
-if(products.length){
-renderHighlights();
-renderProducts();
-}else{
-grid.innerHTML = '<div class="empty">Catalogue could not load. Check that products.js is in the same folder as index.html.</div>';
-count.textContent = "CATALOGUE UNAVAILABLE";
-}
+document.addEventListener("click",e=>{if(!e.target.closest(".search-wrap"))suggestions.classList.remove("show")});
+sort.addEventListener("change",render);
+render();
 </script>
 </body>
 </html>
