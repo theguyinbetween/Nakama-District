@@ -3,7 +3,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Product Details | NAKAMA DISTRICT</title>
 <style>
 *{box-sizing:border-box}
@@ -12,12 +12,13 @@ a{color:inherit;text-decoration:none}
 header{padding:22px 7%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #292431}
 .logo{font-weight:900;letter-spacing:2px;font-size:20px}
 .logo span{color:#b78aff}
-.back{color:#c9b8e9}
+.back{color:#c9b8e9;font-size:13px}
 main{width:min(1100px,88%);margin:45px auto}
 .crumb{color:#a99db9;font-size:13px;margin-bottom:24px}
 .product{display:grid;grid-template-columns:1fr 1fr;gap:42px;align-items:start}
 .photo{background:#15121c;border:1px solid #30283b;border-radius:18px;overflow:hidden;min-height:340px;display:grid;place-items:center}
 .photo img{width:100%;max-height:520px;object-fit:contain}
+.photo .no-image{color:#a99db9;font-size:50px}
 .info h1{font-size:clamp(28px,4vw,43px);margin:8px 0 12px}
 .tag{color:#c59aff;text-transform:uppercase;letter-spacing:2px;font-size:12px}
 .description{color:#bcb2c9;line-height:1.7}
@@ -25,7 +26,6 @@ main{width:min(1100px,88%);margin:45px auto}
 .panel h2{font-size:19px;margin:0 0 8px}
 .muted{color:#a99db9;font-size:13px;line-height:1.6}
 .offer{display:grid;grid-template-columns:1.3fr 1fr auto;gap:12px;align-items:center;padding:17px 0;border-top:1px solid #30283b}
-.offer:first-of-type{border-top:0}
 .store{font-weight:700}
 .price{font-size:21px;font-weight:800}
 .stock{font-size:12px;color:#bcb2c9;margin-top:5px}
@@ -41,131 +41,130 @@ footer{text-align:center;padding:35px;color:#82778f;font-size:12px}
 </head>
 <body>
 <header>
-  <a class="logo" href="index.html">NAKAMA <span>DISTRICT</span></a>
-  <a class="back" href="index.html">← Back to catalogue</a>
+<a class="logo" href="index.html">NAKAMA <span>DISTRICT</span></a>
+<a class="back" href="index.html">← Back to catalogue</a>
 </header>
-
 <main>
-  <div class="crumb"><a href="index.html">Home</a> / Product details</div>
-  <section class="product">
-    <div class="photo"><img id="productImage" alt="Product image"></div>
-    <div class="info">
-      <div class="tag" id="productAnime"></div>
-      <h1 id="productName">Loading product...</h1>
-      <p class="description" id="productDescription"></p>
-      <div class="panel">
-        <h2>Retailer price comparison</h2>
-        <p class="muted" id="retailerCount"></p>
-        <div id="offers"></div>
-        <p class="muted">Prices and availability can change. Always confirm the final price and stock on the retailer's website before ordering.</p>
-      </div>
-    </div>
-  </section>
-
-  <section class="panel">
-    <h2>Similar alternatives</h2>
-    <p class="muted">These are related products, not confirmed identical versions of the product above.</p>
-    <div id="alternatives"></div>
-  </section>
+<div class="crumb"><a href="index.html">Home</a> / Product details</div>
+<section class="product">
+<div class="photo" id="photo"><span class="no-image">🎌</span></div>
+<div class="info">
+<div class="tag" id="productAnime"></div>
+<h1 id="productName">Loading product...</h1>
+<p class="description" id="productDescription"></p>
+<div class="panel">
+<h2>Retailer price comparison</h2>
+<p class="muted" id="retailerCount"></p>
+<div id="offers"></div>
+<p class="muted">Only listings for the same product belong in this comparison. Different sizes, editions or versions are shown separately below. Prices and availability can change, so confirm them with the retailer before ordering.</p>
+</div>
+</div>
+</section>
+<section class="panel">
+<h2>Similar alternatives</h2>
+<p class="muted">These are related products, not confirmed identical versions of the product above. They are not included in the price comparison.</p>
+<div id="alternatives"></div>
+</section>
 </main>
-
 <footer>NAKAMA DISTRICT · YOUR FANDOM. YOUR DISTRICT.</footer>
 
 <script src="products.js"></script>
 <script>
-const params = new URLSearchParams(window.location.search);
-const id = params.get("id");
-const products = window.NAKAMA_PRODUCTS || [];
-const product = products.find(item => item.id === id);
+const id=new URLSearchParams(location.search).get("id");
+const products=window.NAKAMA_PRODUCTS||[];
+const product=products.find(p=>p.id===id);
+const money=n=>"₹"+Number(n).toLocaleString("en-IN");
 
-const money = value => "₹" + Number(value).toLocaleString("en-IN");
+const name=document.getElementById("productName");
+const description=document.getElementById("productDescription");
+const offersBox=document.getElementById("offers");
+const alternativesBox=document.getElementById("alternatives");
 
-if (!product) {
-  document.getElementById("productName").textContent = "Product not found";
-  document.getElementById("productDescription").textContent =
-    "This product link may be incorrect. Return to the catalogue and choose a product again.";
-  document.getElementById("productImage").style.display = "none";
-  document.getElementById("retailerCount").textContent = "";
-  document.getElementById("offers").innerHTML =
-    '<div class="empty">We could not find that product in the catalogue.</div>';
-  document.getElementById("alternatives").textContent = "";
-} else {
-  document.title = product.name + " | NAKAMA DISTRICT";
-  document.getElementById("productName").textContent = product.name;
-  document.getElementById("productAnime").textContent = product.anime;
-  document.getElementById("productDescription").textContent = product.description;
-  document.getElementById("productImage").src = product.image;
-  document.getElementById("productImage").alt = product.name;
+if(!product){
+name.textContent="Product not found";
+description.textContent="This product link may be incorrect. Return to the catalogue and choose a product again.";
+document.getElementById("retailerCount").textContent="";
+offersBox.innerHTML='<div class="empty">We could not find that product in the catalogue.</div>';
+alternativesBox.textContent="";
+}else{
+document.title=product.name+" | NAKAMA DISTRICT";
+name.textContent=product.name;
+description.textContent=product.description||"";
+document.getElementById("productAnime").textContent=product.anime;
 
-  const offers = product.offers || [];
-  document.getElementById("retailerCount").textContent =
-    offers.length + (offers.length === 1 ? " retailer listing" : " retailer listings") +
-    " currently in this catalogue. This is not a live stock count.";
+const photo=document.getElementById("photo");
+if(product.image){
+const img=document.createElement("img");
+img.src=product.image;
+img.alt=product.name;
+img.onerror=()=>{photo.innerHTML='<span class="no-image">🎌</span>'};
+photo.replaceChildren(img);
+}
 
-  const validPrices = offers
-    .filter(offer => Number.isFinite(Number(offer.price)) && Number(offer.price) > 0)
-    .map(offer => Number(offer.price));
-  const lowestPrice = validPrices.length ? Math.min(...validPrices) : null;
+const offers=product.offers||[];
+document.getElementById("retailerCount").textContent=
+offers.length===0?"No retailer listings yet.":
+offers.length===1?"1 retailer listing currently in the catalogue. More exact matches may be added when verified.":
+offers.length+" retailer listings for this product.";
 
-  const offersBox = document.getElementById("offers");
-  if (!offers.length) {
-    offersBox.innerHTML = '<div class="empty">No retailer listings have been added yet.</div>';
-  } else {
-    offersBox.replaceChildren();
-    offers.forEach(offer => {
-      const row = document.createElement("div");
-      row.className = "offer";
+const valid=offers.filter(o=>Number.isFinite(Number(o.price))&&Number(o.price)>0);
+const lowest=valid.length?Math.min(...valid.map(o=>Number(o.price))):null;
 
-      const store = document.createElement("div");
-      const storeName = document.createElement("div");
-      storeName.className = "store";
-      storeName.textContent = offer.store;
-      const stock = document.createElement("div");
-      stock.className = "stock";
-      stock.textContent = offer.stock || "Stock not verified";
-      store.append(storeName, stock);
+offersBox.replaceChildren();
+if(!offers.length){
+offersBox.innerHTML='<div class="empty">No retailer listings have been added yet.</div>';
+}else{
+offers.forEach(offer=>{
+const row=document.createElement("div");
+row.className="offer";
 
-      const price = document.createElement("div");
-      price.className = "price";
-      price.textContent = money(offer.price);
-      if (lowestPrice !== null && Number(offer.price) === lowestPrice) {
-        const badge = document.createElement("div");
-        badge.className = "lowest";
-        badge.textContent = "LOWEST LISTED PRICE";
-        price.appendChild(badge);
-      }
+const store=document.createElement("div");
+const storeName=document.createElement("div");
+storeName.className="store";
+storeName.textContent=offer.store||"Retailer";
+const stock=document.createElement("div");
+stock.className="stock";
+stock.textContent=offer.stock||"Stock not verified";
+store.append(storeName,stock);
 
-      const link = document.createElement("a");
-      link.className = "visit";
-      link.href = offer.url;
-      link.target = "_blank";
-      link.rel = "noopener noreferrer";
-      link.textContent = "VISIT STORE";
+const price=document.createElement("div");
+price.className="price";
+price.textContent=offer.price?money(offer.price):"Price unavailable";
+if(lowest!==null&&Number(offer.price)===lowest&&offers.length>1){
+const badge=document.createElement("div");
+badge.className="lowest";
+badge.textContent="LOWEST LISTED PRICE";
+price.appendChild(badge);
+}
 
-      row.append(store, price, link);
-      offersBox.appendChild(row);
-    });
-  }
+const link=document.createElement("a");
+link.className="visit";
+link.href=offer.url||"#";
+link.target="_blank";
+link.rel="noopener noreferrer";
+link.textContent="VISIT STORE";
 
-  const alternativesBox = document.getElementById("alternatives");
-  const alternatives = product.alternatives || [];
-  if (!alternatives.length) {
-    alternativesBox.innerHTML =
-      '<div class="empty">No similar alternatives have been added yet.</div>';
-  } else {
-    alternativesBox.replaceChildren();
-    alternatives.forEach(item => {
-      const row = document.createElement("div");
-      row.className = "alternative";
-      const name = document.createElement("strong");
-      name.textContent = item.name;
-      const detail = document.createElement("span");
-      detail.textContent = item.store + " · " + money(item.price) +
-        " · Different size or version";
-      row.append(name, detail);
-      alternativesBox.appendChild(row);
-    });
-  }
+row.append(store,price,link);
+offersBox.appendChild(row);
+});
+}
+
+const alternatives=product.alternatives||[];
+alternativesBox.replaceChildren();
+if(!alternatives.length){
+alternativesBox.innerHTML='<div class="empty">No similar alternatives have been added yet.</div>';
+}else{
+alternatives.forEach(item=>{
+const row=document.createElement("div");
+row.className="alternative";
+const title=document.createElement("strong");
+title.textContent=item.name;
+const detail=document.createElement("span");
+detail.textContent=(item.store||"Retailer")+" · "+money(item.price)+" · Different size or version";
+row.append(title,detail);
+alternativesBox.appendChild(row);
+});
+}
 }
 </script>
 </body>
