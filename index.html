@@ -4,135 +4,150 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>NAKAMA DISTRICT</title>
+<title>NAKAMA DISTRICT — Anime Underground</title>
 <style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800;900&display=swap');
 *{box-sizing:border-box}
-body{margin:0;background:#09090d;color:#f7f5ff;font-family:Arial,sans-serif}
-header{padding:22px 7%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #292633}
-.logo{font-weight:900;letter-spacing:2px;font-size:20px}
-.logo span,h1 span{color:#a78bfa}
-nav a{color:#ccc;text-decoration:none;margin-left:22px;font-size:13px}
-.hero{text-align:center;padding:85px 20px;background:radial-gradient(ellipse at top,#30204f,#09090d 70%)}
-.tag{color:#c4b5fd;letter-spacing:3px;font-size:11px;font-weight:bold}
-h1{font-size:clamp(42px,7vw,76px);margin:22px 0;line-height:1.05}
-.hero p{color:#aaa;line-height:1.7}
-.search{max-width:600px;margin:30px auto;display:flex;background:#1b1a26;border:1px solid #51456d;border-radius:9px;padding:6px}
-.search input{flex:1;min-width:0;background:transparent;border:0;outline:0;color:white;padding:12px}
-button{cursor:pointer}
-.search button{background:#a78bfa;border:0;border-radius:6px;padding:0 20px;font-weight:bold}
-main{padding:55px 7%}
-h2{font-size:27px;margin-bottom:8px}
-.muted{color:#999;font-size:13px}
-.filters{display:flex;gap:10px;flex-wrap:wrap;margin:25px 0}
-.filters button{background:#171620;border:1px solid #373342;color:#ddd;padding:10px 16px;border-radius:25px}
-.filters button.active,.filters button:hover{background:#a78bfa;color:#171020;border-color:#a78bfa}
+body{margin:0;background:#08080c;color:#f5f2ff;font-family:Inter,Arial,sans-serif}
+header{height:75px;padding:0 7%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #282432}
+.logo{font-weight:900;letter-spacing:2px;font-size:19px}
+.logo span{color:#b38aff}
+nav a{color:#bbb4c9;text-decoration:none;margin-left:24px;font-size:12px}
+nav a:hover{color:#c29bff}
+.hero{padding:105px 7% 90px;text-align:center;background:radial-gradient(ellipse at 50% 0%,#42205e 0%,#17101f 37%,#08080c 75%)}
+.tag{font-size:10px;letter-spacing:5px;color:#d1aaff;font-weight:800}
+h1{font-size:clamp(48px,8vw,94px);letter-spacing:-5px;line-height:.98;margin:28px 0 20px}
+h1 span{color:#b58aff}
+.hero p{color:#aaa1b9;line-height:1.8;font-size:14px}
+.search{max-width:620px;margin:35px auto 0;display:flex;background:#17131e;border:1px solid #59416f;border-radius:8px;padding:6px}
+.search input{flex:1;min-width:0;background:transparent;border:0;outline:0;color:white;padding:13px}
+.search button{background:#b58aff;border:0;border-radius:5px;padding:0 22px;font-weight:800;cursor:pointer}
+main{padding:65px 7%}
+.eyebrow{font-size:10px;letter-spacing:3px;color:#b58aff;font-weight:800}
+h2{font-size:30px;margin:12px 0}
+.muted{color:#938b9e;font-size:13px}
+.filters{display:flex;gap:9px;flex-wrap:wrap;margin:27px 0}
+.filters button{padding:10px 17px;border:1px solid #393142;border-radius:30px;background:#14111a;color:#ccc;cursor:pointer}
+.filters button.active,.filters button:hover{background:#b58aff;color:#160e20;border-color:#b58aff}
 .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:17px}
-.card{background:#15141e;border:1px solid #302d3b;border-radius:12px;overflow:hidden}
-.art{height:155px;display:grid;place-items:center;font-size:55px;background:linear-gradient(135deg,#35204f,#171725)}
-.card:nth-child(2) .art{background:linear-gradient(135deg,#17404a,#171725)}
-.card:nth-child(3) .art{background:linear-gradient(135deg,#54232e,#171725)}
-.card:nth-child(4) .art{background:linear-gradient(135deg,#30462b,#171725)}
-.details{padding:16px}
-.category{font-size:10px;letter-spacing:2px;color:#bba4fa;font-weight:bold}
-.details h3{font-size:16px;margin:9px 0}
-.details p{font-size:12px;color:#aaa;line-height:1.5}
-.status{font-size:11px;color:#d3c5ff;margin-top:12px}
-.empty{grid-column:1/-1;text-align:center;padding:35px;color:#aaa}
-footer{border-top:1px solid #292633;padding:30px 7%;color:#888;font-size:12px}
+.card{background:#121019;border:1px solid #2e2738;border-radius:9px;overflow:hidden;transition:.2s}
+.card:hover{transform:translateY(-5px);border-color:#a47ad3}
+.art{height:175px;display:grid;place-items:center;font-size:55px;background:linear-gradient(145deg,#45205c,#17111f)}
+.card:nth-child(2) .art{background:linear-gradient(145deg,#173e47,#17111f)}
+.card:nth-child(3) .art{background:linear-gradient(145deg,#5b2639,#17111f)}
+.card:nth-child(4) .art{background:linear-gradient(145deg,#38492a,#17111f)}
+.details{padding:17px}
+.category{font-size:10px;letter-spacing:2px;color:#c19aff;font-weight:800}
+.details h3{font-size:16px;margin:10px 0}
+.details p{font-size:12px;color:#a29aaa;line-height:1.6}
+.status{font-size:11px;color:#b99be0;margin-top:15px}
+.empty{grid-column:1/-1;text-align:center;padding:40px;color:#aaa}
+.about{margin-top:65px;padding:35px;border:1px solid #352942;background:linear-gradient(120deg,#21142e,#100e16);border-radius:10px}
+footer{border-top:1px solid #282432;padding:30px 7%;display:flex;justify-content:space-between;color:#898292;font-size:11px}
 @media(max-width:850px){.grid{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:520px){nav a{margin-left:8px;font-size:11px}.grid{grid-template-columns:1fr}main{padding:40px 5%}}
+@media(max-width:520px){header{padding:0 5%}nav a{margin-left:9px;font-size:10px}.hero{padding:75px 5%}main{padding:45px 5%}.grid{grid-template-columns:1fr}footer{flex-direction:column;gap:12px}}
 </style>
 </head>
 <body>
 <header>
 <div class="logo">NAKAMA <span>DISTRICT.</span></div>
-<nav><a href="#discover">Discover</a><a href="#categories">Categories</a></nav>
+<nav><a href="#discover">DISCOVER</a><a href="#about">ABOUT</a></nav>
 </header>
 
 <section class="hero">
-<div class="tag">WELCOME TO THE UNDERGROUND</div>
-<h1>YOUR ANIME.<br><span>YOUR DISTRICT.</span></h1>
-<p>Discover anime merchandise from across the internet.<br>Find your next favourite piece of anime culture.</p>
+<div class="tag">NOT JUST MERCH. IT'S CULTURE.</div>
+<h1>ENTER THE<br><span>DISTRICT.</span></h1>
+<p>Your gateway to anime culture.<br>Discover figures, streetwear, collectibles and more.</p>
 <div class="search">
-<input id="search" placeholder="Search anime, characters or merchandise...">
+<input id="search" placeholder="Search anime, character or merch...">
 <button onclick="applyFilters()">SEARCH</button>
 </div>
 </section>
 
 <main id="discover">
-<h2>Explore the District</h2>
-<p class="muted">Discover your next favourite piece.</p>
+<div class="eyebrow">THE COLLECTION</div>
+<h2>Explore the Underground.</h2>
+<p class="muted">Your favourite anime. One destination.</p>
 
-<div class="filters" id="categories">
-<button class="active" data-filter="all">All</button>
-<button data-filter="Naruto">Naruto</button>
-<button data-filter="One Piece">One Piece</button>
-<button data-filter="Jujutsu Kaisen">Jujutsu Kaisen</button>
-<button data-filter="Demon Slayer">Demon Slayer</button>
+<div class="filters">
+<button class="active" data-filter="all">ALL</button>
+<button data-filter="Naruto">NARUTO</button>
+<button data-filter="One Piece">ONE PIECE</button>
+<button data-filter="Jujutsu Kaisen">JUJUTSU KAISEN</button>
+<button data-filter="Demon Slayer">DEMON SLAYER</button>
 </div>
 
 <div class="grid" id="products">
 <div class="card" data-anime="Naruto">
-<div class="art">🍥</div>
-<div class="details"><div class="category">NARUTO</div><h3>Naruto Collection</h3><p>Explore figures, clothing and accessories inspired by Naruto.</p><div class="status">Sample category · Products coming soon</div></div>
-</div>
+<div class="art">🍥</div><div class="details">
+<div class="category">NARUTO</div><h3>Hidden Leaf Collection</h3>
+<p>Figures, streetwear and accessories from the shinobi world.</p>
+<div class="status">COLLECTION · COMING SOON</div>
+</div></div>
 <div class="card" data-anime="One Piece">
-<div class="art">🏴‍☠️</div>
-<div class="details"><div class="category">ONE PIECE</div><h3>One Piece Collection</h3><p>Discover merchandise inspired by the Straw Hat crew.</p><div class="status">Sample category · Products coming soon</div></div>
-</div>
+<div class="art">☠️</div><div class="details">
+<div class="category">ONE PIECE</div><h3>Grand Line Collection</h3>
+<p>Discover merchandise from the world of pirates.</p>
+<div class="status">COLLECTION · COMING SOON</div>
+</div></div>
 <div class="card" data-anime="Jujutsu Kaisen">
-<div class="art">👁️</div>
-<div class="details"><div class="category">JUJUTSU KAISEN</div><h3>JJK Collection</h3><p>Explore merchandise inspired by the world of Jujutsu Kaisen.</p><div class="status">Sample category · Products coming soon</div></div>
-</div>
+<div class="art">👁️</div><div class="details">
+<div class="category">JUJUTSU KAISEN</div><h3>Jujutsu Collection</h3>
+<p>Explore collectibles and fashion inspired by JJK.</p>
+<div class="status">COLLECTION · COMING SOON</div>
+</div></div>
 <div class="card" data-anime="Demon Slayer">
-<div class="art">⚔️</div>
-<div class="details"><div class="category">DEMON SLAYER</div><h3>Demon Slayer Collection</h3><p>Find merchandise inspired by the Demon Slayer Corps.</p><div class="status">Sample category · Products coming soon</div></div>
+<div class="art">🌙</div><div class="details">
+<div class="category">DEMON SLAYER</div><h3>Corps Collection</h3>
+<p>Discover merchandise inspired by the Demon Slayer world.</p>
+<div class="status">COLLECTION · COMING SOON</div>
+</div></div>
 </div>
+
+<div class="about" id="about">
+<div class="eyebrow">OUR WORLD</div>
+<h2>Built for the fandom.</h2>
+<p class="muted">NAKAMA DISTRICT is an anime merchandise discovery platform in the making. Explore products from specialist stores and major marketplaces, all in one place.</p>
 </div>
-<p class="muted" style="margin-top:20px">These are demonstration categories, not verified products or live stock.</p>
 </main>
 
-<footer>© 2026 NAKAMA DISTRICT · BUILT FOR THE FANDOM.</footer>
+<footer>
+<span>© 2026 NAKAMA DISTRICT</span>
+<span>WELCOME TO THE UNDERGROUND.</span>
+</footer>
 
 <script>
-let selected = "all";
-const buttons = document.querySelectorAll(".filters button");
-
-buttons.forEach(button => {
-button.addEventListener("click", () => {
-selected = button.dataset.filter;
-buttons.forEach(b => b.classList.toggle("active", b === button));
+let selected="all";
+const buttons=document.querySelectorAll(".filters button");
+buttons.forEach(button=>{
+button.addEventListener("click",()=>{
+selected=button.dataset.filter;
+buttons.forEach(b=>b.classList.toggle("active",b===button));
 applyFilters();
 });
 });
-
 function applyFilters(){
-const query = document.getElementById("search").value.toLowerCase().trim();
-let count = 0;
-document.querySelectorAll(".card").forEach(card => {
-const matchesAnime = selected === "all" || card.dataset.anime === selected;
-const matchesSearch = card.innerText.toLowerCase().includes(query);
-const show = matchesAnime && matchesSearch;
-card.style.display = show ? "" : "none";
-if(show) count++;
+const q=document.getElementById("search").value.toLowerCase().trim();
+let count=0;
+document.querySelectorAll(".card").forEach(card=>{
+const show=(selected==="all"||card.dataset.anime===selected)&&card.innerText.toLowerCase().includes(q);
+card.style.display=show?"":"none";
+if(show)count++;
 });
-let empty = document.getElementById("empty");
+let empty=document.getElementById("empty");
 if(!count){
 if(!empty){
-empty = document.createElement("div");
-empty.id = "empty";
-empty.className = "empty";
+empty=document.createElement("div");
+empty.id="empty";
+empty.className="empty";
 document.getElementById("products").appendChild(empty);
 }
-empty.textContent = "No matching collections found. Try another search.";
-}else if(empty){empty.remove();}
+empty.textContent="No matching collections found. Try another search.";
+}else if(empty)empty.remove();
 }
 document.getElementById("search").addEventListener("keydown",e=>{
-if(e.key==="Enter") applyFilters();
+if(e.key==="Enter")applyFilters();
 });
 </script>
 </body>
 </html>
-
-
-
