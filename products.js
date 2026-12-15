@@ -10,7 +10,7 @@ window.NAKAMA_PRODUCTS = [
     categories: ["Figurines"],
     description: "Itachi Uchiha collectible figure, listed at 16 cm.",
     image: "https://bakastore.in/wp-content/uploads/2026/12/gzy-000291-1.jpg",
-    tags: ["akatsuki", "uchiha", "sharing an", "figure"],
+    tags: ["akatsuki", "uchiha", "sharingan", "figure"],
     offers: [
       { store: "Baka Store", price: 899, stock: "Stock not independently verified", checkedAt: "16 Dec 2026", url: "https://bakastore.in/product/itachi-uchiha-akatsuki-action-figure-naruto-006/" }
     ],
@@ -43,7 +43,7 @@ window.NAKAMA_PRODUCTS = [
     category: "Figurines",
     categories: ["Figurines"],
     description: "Madara Uchiha premium collectible figure, listed at approximately 26–30 cm.",
-    image: "",
+    image: "https://cdn.shopify.com/s/files/1/0687/7413/3934/files/02FCBCA9-853C-4B08-8B27-631FC0191060.jpg?v=1789207760&width=800",
     tags: ["uchiha", "naruto shippuden", "premium figure"],
     offers: [
       { store: "Action Nook", price: 1999, stock: "In stock when checked", checkedAt: "16 Dec 2026", url: "https://actionnook.in/product/madara-uchiha-premium-anime-figure-30-cm-naruto-collectible-statue-with-susanoo-inspired-blue-effect-base" }
@@ -58,7 +58,7 @@ window.NAKAMA_PRODUCTS = [
     category: "Figurines",
     categories: ["Figurines"],
     description: "Pain collectible figure, listed at 25 cm.",
-    image: "",
+    image: "https://cdn.shopify.com/s/files/1/0687/7413/3934/files/098DEC13-D6D1-4179-AC40-F912124BE30A.png?v=1783897577&width=800",
     tags: ["akatsuki", "nagato", "naruto shippuden"],
     offers: [
       { store: "Action Nook", price: 1999, stock: "Out of stock when checked", checkedAt: "16 Dec 2026", url: "https://actionnook.in/product/pain-naruto-anime-figure-25cm-action-nook" }
@@ -73,7 +73,7 @@ window.NAKAMA_PRODUCTS = [
     category: "Figurines",
     categories: ["Figurines"],
     description: "Sasuke Uchiha figure with a translucent Chidori-style effect, listed at 22.5 cm.",
-    image: "",
+    image: "https://cdn.shopify.com/s/files/1/0687/7413/3934/files/9456956E-9157-4925-B872-D183A097A774.png?v=1789206606&width=800",
     tags: ["uchiha", "chidori", "shippuden"],
     offers: [
       { store: "Action Nook", price: 1499, stock: "Out of stock when checked", checkedAt: "16 Dec 2026", url: "https://actionnook.in/product/sasuke-uchiha-22-5-cm-premium-anime-figure-translucent-chidori-effect-collectible-statue" }
@@ -88,7 +88,7 @@ window.NAKAMA_PRODUCTS = [
     category: "Figurines",
     categories: ["Figurines"],
     description: "Separate 30 cm Itachi Uchiha collectible with an Akatsuki design and display base.",
-    image: "",
+    image: "https://cdn.shopify.com/s/files/1/0687/7413/3934/files/87EB9940-0BB0-4740-AAE8-A719C321C593.jpg?v=1787993958&width=800",
     tags: ["akatsuki", "uchiha", "30 cm"],
     offers: [
       { store: "Action Nook", price: 1999, stock: "In stock when checked", checkedAt: "16 Dec 2026", url: "https://actionnook.in/product/itachi-uchiha-naruto-anime-figure-30cm-action-nook" }
@@ -103,7 +103,7 @@ window.NAKAMA_PRODUCTS = [
     category: "Apparel",
     categories: ["Apparel"],
     description: "Naruto Shippuden Ghost of the Uchiha themed T-shirt. Check the retailer for available sizes.",
-    image: "",
+    image: "https://animetimes.in/cdn/shop/files/NARUTO_SHIPPUDEN_Ghost_of_the_Uchiha_Black_result.webp?v=1785239644&width=3840",
     tags: ["clothing", "shirt", "uchiha", "itachi"],
     offers: [
       { store: "Anime Times", price: 999, stock: "Check retailer for size availability", checkedAt: "16 Dec 2026", url: "https://animetimes.in/products/naruto-shippuden-ghost-of-the-uchiha-t-shirt?variant=47962490863781" }
@@ -118,7 +118,7 @@ window.NAKAMA_PRODUCTS = [
     category: "Apparel",
     categories: ["Apparel"],
     description: "Akatsuki-themed Naruto Shippuden T-shirt. Check the retailer for available sizes.",
-    image: "",
+    image: "https://animetimes.in/cdn/shop/files/NARUTO_SHIPPUDEN_Akatsuki_Black_result.webp?v=1785239645&width=3840",
     tags: ["clothing", "shirt", "akatsuki"],
     offers: [
       { store: "Anime Times", price: 999, stock: "Check retailer for size availability", checkedAt: "16 Dec 2026", url: "https://animetimes.in/products/naruto-shippuden-akatsuki-t-shirt?variant=47962486177957" }
@@ -133,7 +133,7 @@ window.NAKAMA_PRODUCTS = [
     category: "Apparel",
     categories: ["Apparel"],
     description: "Team 7 themed Naruto Shippuden T-shirt. Check the retailer for available sizes.",
-    image: "",
+    image: "https://animetimes.in/cdn/shop/files/NARUTO_SHIPPUDEN_Team_7_White_result.webp?v=1785239645&width=3840",
     tags: ["clothing", "shirt", "sakura", "sasuke", "naruto", "kakashi"],
     offers: [
       { store: "Anime Times", price: 999, stock: "Check retailer for size availability", checkedAt: "16 Dec 2026", url: "https://animetimes.in/products/naruto-shippuden-team-7-t-shirt?variant=47962471825573" }
@@ -148,7 +148,7 @@ window.NAKAMA_PRODUCTS = [
     category: "Posters & Prints",
     categories: ["Posters & Prints"],
     description: "Naruto Shippuden character wall poster.",
-    image: "",
+    image: "https://animetimes.in/cdn/shop/files/89_result.webp?v=1785233119&width=3840",
     tags: ["wall art", "print", "decor"],
     offers: [
       { store: "Anime Times", price: 300, stock: "Check retailer for current availability", checkedAt: "16 Dec 2026", url: "https://animetimes.in/products/uzumaki-naruto-poster?variant=47996642197669" }
@@ -213,7 +213,7 @@ window.NAKAMA_PRODUCTS = [
     category: "Figurines",
     categories: ["Figurines"],
     description: "Nico Robin collectible figure, listed at approximately 22 cm.",
-    image: "",
+    image: "https://cdn.shopify.com/s/files/1/0687/7413/3934/files/3256243A-18A5-4CD4-A512-02434FAED44E.png?v=1790075508&width=800",
     tags: ["robin", "straw hat pirates"],
     offers: [
       { store: "Action Nook", price: 899, stock: "In stock when checked", checkedAt: "16 Dec 2026", url: "https://actionnook.in/product/nico-robin-beach-outfit-25-cm-anime-figure-one-piece-collectible-statue-with-hat-display-base" }
@@ -312,7 +312,7 @@ window.NAKAMA_PRODUCTS = [
     category: "Posters & Prints",
     categories: ["Posters & Prints"],
     description: "Demon Slayer poster featuring Kyojuro Rengoku. Starting price shown by retailer.",
-    image: "",
+    image: "https://weebshop.in/cdn/shop/files/KyojuroRengokuPoster-DemonSlayer-1.jpg?v=1690584198&width=1946",
     tags: ["wall art", "print", "flame hashira"],
     offers: [
       { store: "Weebshop", price: 99, stock: "Check retailer for available options", checkedAt: "16 Dec 2026", url: "https://weebshop.in/products/kyojuro-rengoku-poster-demon-slayer" }
@@ -376,7 +376,7 @@ window.NAKAMA_PRODUCTS = [
     category: "Keychains",
     categories: ["Keychains"],
     description: "Acrylic Armin Arlert character keychain.",
-    image: "",
+    image: "https://animetimes.in/cdn/shop/files/attackontitan_arminarlert_keychain.webp?v=1777036091&width=3840",
     tags: ["aot", "shingeki no kyojin", "acrylic charm"],
     offers: [
       { store: "Anime Times", price: 600, stock: "Check retailer for current availability", checkedAt: "16 Dec 2026", url: "https://animetimes.in/collections/aot-acrylic-keychains" }
@@ -391,7 +391,7 @@ window.NAKAMA_PRODUCTS = [
     category: "Pins & Stickers",
     categories: ["Pins & Stickers"],
     description: "Three Attack on Titan pin badges in a surprise selection.",
-    image: "",
+    image: "https://animetimes.in/cdn/shop/files/attackontitan_badges_3_suprise.webp?v=1777035549&width=500",
     tags: ["badge", "pin", "survey corps", "surprise pack"],
     offers: [
       { store: "Anime Times", price: 600, stock: "Check retailer for current availability", checkedAt: "16 Dec 2026", url: "https://animetimes.in/products/1-pc-badge-attack-on-titan-surprise-package?variant=47642446397605" }
@@ -406,7 +406,7 @@ window.NAKAMA_PRODUCTS = [
     category: "Pins & Stickers",
     categories: ["Pins & Stickers"],
     description: "Six Attack on Titan enamel-style badges in a collectible box.",
-    image: "",
+    image: "https://animetimes.in/cdn/shop/files/attackontitan_badges_6_Box.webp?v=1777035462&width=3840",
     tags: ["badge", "pin", "survey corps"],
     offers: [
       { store: "Anime Times", price: 1000, stock: "Check retailer for current availability", checkedAt: "16 Dec 2026", url: "https://animetimes.in/products/6-pc-badge-box-attack-on-titan" }
@@ -414,7 +414,7 @@ window.NAKAMA_PRODUCTS = [
     alternatives: []
   },
 
-  // ─────────────── HAikyuu ───────────────
+  // ─────────────── HAIKYUU ───────────────
   {
     id: "haikyuu-way-of-ace-tee",
     name: "The Way of the Ace T-shirt",
@@ -423,7 +423,7 @@ window.NAKAMA_PRODUCTS = [
     category: "Apparel",
     categories: ["Apparel"],
     description: "Haikyuu!! regular T-shirt. Retailer lists a sale price; check available sizes.",
-    image: "",
+    image: "https://weebshop.in/cdn/shop/files/The-Way-Of-The-Ace-Haikyuu-T-Shirt-2.jpg?v=1766298409&width=1946",
     tags: ["clothing", "shirt", "volleyball", "karasuno"],
     offers: [
       { store: "Weebshop", price: 749, stock: "Check retailer for size availability", checkedAt: "16 Dec 2026", url: "https://weebshop.in/products/the-way-of-the-ace-regular-t-shirt-haikyuu" }
@@ -431,7 +431,7 @@ window.NAKAMA_PRODUCTS = [
     alternatives: []
   },
 
-  // ─────────────── STUDIO GHIBLI ───────────────
+  // ─────────────── NARUTO PLUSHIES ───────────────
   {
     id: "naruto-plush-dolls",
     name: "Naruto Ninja Plush Dolls",
@@ -440,7 +440,7 @@ window.NAKAMA_PRODUCTS = [
     category: "Plushies",
     categories: ["Plushies"],
     description: "Naruto character plush dolls. Retailer lists 20 cm and 27 cm size options; check the selected style and size before ordering.",
-    image: "",
+    image: "https://bearhugs.in/cdn/shop/files/buy-naruto-ninja-plush-dolls-at-bear-hugs-68235.webp?v=1789161695&width=1946",
     tags: ["soft toy", "naruto plush", "kakashi", "sasuke", "gaara", "sakura"],
     offers: [
       { store: "Bear Hugs", price: 1699, stock: "Check selected style and size with retailer", checkedAt: "16 Dec 2026", url: "https://bearhugs.in/products/naruto-ninja-plush-dolls" }
