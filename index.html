@@ -42,7 +42,13 @@ h2{font-size:29px;margin:12px 0}
 .info h3{font-size:15px;margin:10px 0}
 .info p{font-size:12px;color:#aaa;line-height:1.5}
 .price{font-size:20px;font-weight:bold;margin:14px 0}
-.seller{font-size:11px;color:#a99bb8;margin-bottom:15px}
+.seller{font-size:11px;color:#a99bb8;margin-bottom:12px}
+.stock{display:inline-flex;align-items:center;gap:7px;padding:7px 10px;border-radius:5px;font-size:10px;font-weight:bold;letter-spacing:.7px;margin-bottom:12px}
+.stock::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.stock.unknown{background:#29252f;color:#c3b9ce;border:1px solid #49404f}
+.stock.available{background:#123323;color:#6ee7a2;border:1px solid #246b46}
+.stock.unavailable{background:#381b24;color:#ff8292;border:1px solid #773442}
+.stock-note{display:block;font-size:10px;color:#82798d;margin-top:-6px;margin-bottom:13px}
 .deal{display:block;text-align:center;font-size:12px}
 .disclaimer{font-size:11px;color:#82798d;margin-top:25px;line-height:1.7}
 .empty{grid-column:1/-1;padding:30px;text-align:center;color:#aaa}
@@ -112,6 +118,8 @@ main{padding:40px 5%}
 <p>16 cm collectible figure</p>
 <div class="price">₹899</div>
 <div class="seller">Seller: Baka Store</div>
+<div class="stock unknown">AVAILABILITY UNVERIFIED</div>
+<span class="stock-note">Stock not yet checked</span>
 <a class="deal" href="https://bakastore.in/product/itachi-uchiha-akatsuki-action-figure-naruto-006/" target="_blank" rel="noopener">VIEW DEAL ↗</a>
 </div>
 </article>
@@ -126,6 +134,8 @@ main{padding:40px 5%}
 <p>Anime collectible figure</p>
 <div class="price">₹1,499</div>
 <div class="seller">Seller: Baka Store</div>
+<div class="stock unknown">AVAILABILITY UNVERIFIED</div>
+<span class="stock-note">Stock not yet checked</span>
 <a class="deal" href="https://bakastore.in/product-category/series-franchises/" target="_blank" rel="noopener">VIEW STORE ↗</a>
 </div>
 </article>
@@ -140,6 +150,8 @@ main{padding:40px 5%}
 <p>31 cm collectible figure</p>
 <div class="price">₹1,999</div>
 <div class="seller">Seller: Baka Store</div>
+<div class="stock unknown">AVAILABILITY UNVERIFIED</div>
+<span class="stock-note">Stock not yet checked</span>
 <a class="deal" href="https://bakastore.in/product-category/series-franchises/" target="_blank" rel="noopener">VIEW STORE ↗</a>
 </div>
 </article>
@@ -152,6 +164,8 @@ main{padding:40px 5%}
 <p>Anime-themed keychain</p>
 <div class="price">₹276</div>
 <div class="seller">Seller: Flipkart</div>
+<div class="stock unknown">AVAILABILITY UNVERIFIED</div>
+<span class="stock-note">Stock not yet checked</span>
 <a class="deal" href="https://www.flipkart.com/search?q=demon+slayer+keychain" target="_blank" rel="noopener">FIND LISTING ↗</a>
 </div>
 </article>
@@ -166,6 +180,8 @@ main{padding:40px 5%}
 <p>One randomly selected 6.5 cm mini figure</p>
 <div class="price">₹149</div>
 <div class="seller">Seller: Action Nook</div>
+<div class="stock unknown">AVAILABILITY UNVERIFIED</div>
+<span class="stock-note">Stock not yet checked</span>
 <a class="deal" href="https://actionnook.in/product/naruto-chibi-mystery-box-figures-set-6-5-cm-premium-mini-anime-collectibles" target="_blank" rel="noopener">VIEW DEAL ↗</a>
 </div>
 </article>
@@ -180,6 +196,8 @@ main{padding:40px 5%}
 <p>Six character mini-figures</p>
 <div class="price">₹1,999</div>
 <div class="seller">Seller: Action Nook</div>
+<div class="stock unknown">AVAILABILITY UNVERIFIED</div>
+<span class="stock-note">Stock not yet checked</span>
 <a class="deal" href="https://actionnook.in/product/demon-slayer-chibi-anime-figure-set-of-6-kimetsu-no-yaiba" target="_blank" rel="noopener">VIEW DEAL ↗</a>
 </div>
 </article>
@@ -192,6 +210,8 @@ main{padding:40px 5%}
 <p>15 cm PVC collectible with display base</p>
 <div class="price">₹225</div>
 <div class="seller">Seller: Action Nook</div>
+<div class="stock unknown">AVAILABILITY UNVERIFIED</div>
+<span class="stock-note">Stock not yet checked</span>
 <a class="deal" href="https://actionnook.in/product/nezuko-kamado-action-figure-demon-slayer-15cm-pvc-anime-collectible" target="_blank" rel="noopener">VIEW DEAL ↗</a>
 </div>
 </article>
@@ -206,6 +226,8 @@ main{padding:40px 5%}
 <p>Premium collectible with interchangeable head</p>
 <div class="price">₹2,599</div>
 <div class="seller">Seller: Action Nook</div>
+<div class="stock unknown">AVAILABILITY UNVERIFIED</div>
+<span class="stock-note">Stock not yet checked</span>
 <a class="deal" href="https://actionnook.in/product/dragon-ball-z-super-saiyan-2-son-gohan-premium-collectible-figure-with-interchangeable-head-27-cm" target="_blank" rel="noopener">VIEW DEAL ↗</a>
 </div>
 </article>
@@ -220,6 +242,8 @@ main{padding:40px 5%}
 <p>35 cm collectible with LED display base</p>
 <div class="price">₹3,299</div>
 <div class="seller">Seller: Action Nook</div>
+<div class="stock unknown">AVAILABILITY UNVERIFIED</div>
+<span class="stock-note">Stock not yet checked</span>
 <a class="deal" href="https://actionnook.in/product/dragon-ball-z-super-saiyan-god-goku-led-premium-collectible-figure-35-cm" target="_blank" rel="noopener">VIEW DEAL ↗</a>
 </div>
 </article>
@@ -234,6 +258,8 @@ main{padding:40px 5%}
 <p>35 cm premium collectible figure</p>
 <div class="price">₹2,999</div>
 <div class="seller">Seller: Action Nook</div>
+<div class="stock unknown">AVAILABILITY UNVERIFIED</div>
+<span class="stock-note">Stock not yet checked</span>
 <a class="deal" href="https://actionnook.in/product/premium-dragon-ball-z-super-saiyan-vegeta-collectible-figure-35-cm-anime-statue" target="_blank" rel="noopener">VIEW DEAL ↗</a>
 </div>
 </article>
@@ -248,6 +274,8 @@ main{padding:40px 5%}
 <p>40 cm collectible display figure</p>
 <div class="price">₹3,499</div>
 <div class="seller">Seller: Action Nook</div>
+<div class="stock unknown">AVAILABILITY UNVERIFIED</div>
+<span class="stock-note">Stock not yet checked</span>
 <a class="deal" href="https://actionnook.in/product/gear-5-luffy-one-piece-premium-figure-40cm-action-nook" target="_blank" rel="noopener">VIEW DEAL ↗</a>
 </div>
 </article>
@@ -262,6 +290,8 @@ main{padding:40px 5%}
 <p>15 cm collectible with flame-effect display</p>
 <div class="price">₹599</div>
 <div class="seller">Seller: Action Nook</div>
+<div class="stock unknown">AVAILABILITY UNVERIFIED</div>
+<span class="stock-note">Stock not yet checked</span>
 <a class="deal" href="https://actionnook.in/product/sanji-kicking-flame-attack-15-cm-one-piece-premium-anime-collectible-figure-statue" target="_blank" rel="noopener">VIEW DEAL ↗</a>
 </div>
 </article>
@@ -269,7 +299,7 @@ main{padding:40px 5%}
 </div>
 
 <p class="disclaimer">
-Prices were collected from retailer listings during research on 16 December 2026. They may change, and availability can change without notice. Action Nook lists a ₹499 minimum order. Always check the retailer's final price, shipping and terms before ordering. NAKAMA DISTRICT is an independent merchandise discovery platform and is not affiliated with these stores.
+Prices were collected from retailer listings during research on 16 December 2026. They may change, and availability can change without notice. Stock labels are unverified until checked against the retailer's current listing. Action Nook lists a ₹499 minimum order. Always check the retailer's final price, shipping, stock and terms before ordering. NAKAMA DISTRICT is an independent merchandise discovery platform and is not affiliated with these stores.
 </p>
 
 <section id="about">
