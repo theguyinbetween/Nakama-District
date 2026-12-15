@@ -30,8 +30,9 @@ h2{font-size:29px;margin:12px 0}
 .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:17px}
 .card{background:#15121c;border:1px solid #30283a;border-radius:10px;overflow:hidden;transition:.2s}
 .card:hover{transform:translateY(-4px);border-color:#a77bd2}
-.art{height:190px;display:grid;place-items:center;background:linear-gradient(140deg,#43205a,#17111e);font-size:55px}
-.art img{width:100%;height:100%;object-fit:cover}
+.art{height:210px;display:grid;place-items:center;background:linear-gradient(140deg,#43205a,#17111e);font-size:55px;overflow:hidden}
+.art img{width:100%;height:100%;object-fit:contain;padding:10px;transition:transform .3s}
+.card:hover .art img{transform:scale(1.05)}
 .info{padding:16px}
 .category{font-size:10px;color:#bd96ff;font-weight:bold;letter-spacing:2px}
 .info h3{font-size:15px;margin:10px 0}
@@ -47,6 +48,7 @@ footer{border-top:1px solid #302438;padding:30px 7%;color:#888;font-size:11px}
 </style>
 </head>
 <body>
+
 <header>
 <div class="logo">NAKAMA <span>DISTRICT.</span></div>
 <nav><a href="#products">DISCOVER</a><a href="#about">ABOUT</a></nav>
@@ -78,7 +80,9 @@ footer{border-top:1px solid #302438;padding:30px 7%;color:#888;font-size:11px}
 <div class="grid" id="grid">
 
 <article class="card" data-anime="Naruto">
-<div class="art"><img src="https://bakastore.in/wp-content/uploads/2026/12/gzy-000291-1.jpg" alt="Itachi Uchiha figure"></div>
+<div class="art">
+<img loading="lazy" src="https://bakastore.in/wp-content/uploads/2026/12/gzy-000291-1.jpg" alt="Itachi Uchiha figure" onerror="this.parentElement.textContent='🍥'">
+</div>
 <div class="info">
 <div class="category">NARUTO · FIGURE</div>
 <h3>Itachi Uchiha Akatsuki Figure</h3>
@@ -90,7 +94,9 @@ footer{border-top:1px solid #302438;padding:30px 7%;color:#888;font-size:11px}
 </article>
 
 <article class="card" data-anime="One Piece">
-<div class="art"><img src="https://bakastore.in/wp-content/uploads/2026/12/roronoa-zoro-three-sword-style-collector-figure-one-piece-20-5-cm-1.jpg" alt="Zoro figure"></div>
+<div class="art">
+<img loading="lazy" src="https://bakastore.in/wp-content/uploads/2026/12/roronoa-zoro-three-sword-style-collector-figure-one-piece-20-5-cm-1.jpg" alt="Zoro figure" onerror="this.parentElement.textContent='☠️'">
+</div>
 <div class="info">
 <div class="category">ONE PIECE · FIGURE</div>
 <h3>Roronoa Zoro Figure</h3>
@@ -102,14 +108,16 @@ footer{border-top:1px solid #302438;padding:30px 7%;color:#888;font-size:11px}
 </article>
 
 <article class="card" data-anime="Jujutsu Kaisen">
-<div class="art"><img src="https://bakastore.in/wp-content/uploads/2026/12/gojo-satoru-collector-figure-jujutsu-kaisen-31-cm-1.jpg" alt="Gojo Satoru figure"></div>
+<div class="art">
+<img loading="lazy" src="https://bakastore.in/wp-content/uploads/2026/12/gojo-satoru-collector-figure-jujutsu-kaisen-31-cm-1.jpg" alt="Gojo Satoru figure" onerror="this.parentElement.textContent='👁️'">
+</div>
 <div class="info">
-<div class="category">JUJUTSU KAISEN · CLOTHING</div>
-<h3>Gojo Graphic T-Shirt</h3>
-<p>Anime-inspired graphic T-shirt</p>
-<div class="price">₹1999</div>
-<div class="seller">Seller: Styletadka</div>
-<a class="deal" href="https://www.google.com/search?q=Styletadka+Gojo+T-shirt" target="_blank" rel="noopener">FIND LISTING ↗</a>
+<div class="category">JUJUTSU KAISEN · FIGURE</div>
+<h3>Gojo Satoru Collector Figure</h3>
+<p>31 cm collectible figure</p>
+<div class="price">₹1,999</div>
+<div class="seller">Seller: Baka Store</div>
+<a class="deal" href="https://www.google.com/search?q=Baka+Store+Gojo+Satoru+31+cm+figure" target="_blank" rel="noopener">FIND LISTING ↗</a>
 </div>
 </article>
 
@@ -127,7 +135,9 @@ footer{border-top:1px solid #302438;padding:30px 7%;color:#888;font-size:11px}
 
 </div>
 
-<p class="disclaimer">Prices are unverified search snapshots and may change. Some links are search pages rather than exact product pages. Product imagery and live stock verification are still being added. NAKAMA DISTRICT is an independent discovery concept, not affiliated with the anime rights holders or listed sellers.</p>
+<p class="disclaimer">
+Prices are unverified snapshots and may change. Some links lead to search results rather than exact product pages. Images are loaded from external retailers and may occasionally be unavailable. NAKAMA DISTRICT is an independent discovery platform.
+</p>
 
 <section id="about">
 <div class="eyebrow">OUR WORLD</div>
@@ -135,11 +145,13 @@ footer{border-top:1px solid #302438;padding:30px 7%;color:#888;font-size:11px}
 <p class="muted">One place to discover anime merchandise from specialist stores and mainstream marketplaces.</p>
 </section>
 </main>
+
 <footer>© 2026 NAKAMA DISTRICT · WELCOME TO THE UNDERGROUND.</footer>
 
 <script>
 let selected="all";
 const buttons=document.querySelectorAll(".filters button");
+
 buttons.forEach(button=>{
 button.addEventListener("click",()=>{
 selected=button.dataset.filter;
@@ -147,9 +159,11 @@ buttons.forEach(b=>b.classList.toggle("active",b===button));
 filterProducts();
 });
 });
+
 function filterProducts(){
 const q=document.getElementById("search").value.toLowerCase().trim();
 let count=0;
+
 document.querySelectorAll(".card").forEach(card=>{
 const matchesAnime=selected==="all"||card.dataset.anime===selected;
 const matchesText=card.innerText.toLowerCase().includes(q);
@@ -157,7 +171,9 @@ const show=matchesAnime&&matchesText;
 card.style.display=show?"":"none";
 if(show)count++;
 });
+
 let empty=document.getElementById("empty");
+
 if(!count){
 if(!empty){
 empty=document.createElement("div");
@@ -166,11 +182,15 @@ empty.className="empty";
 document.getElementById("grid").appendChild(empty);
 }
 empty.textContent="No matching products found. Try another search.";
-}else if(empty)empty.remove();
+}else if(empty){
+empty.remove();
 }
+}
+
 document.getElementById("search").addEventListener("keydown",e=>{
 if(e.key==="Enter")filterProducts();
 });
 </script>
+
 </body>
 </html>
