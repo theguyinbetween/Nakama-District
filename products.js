@@ -1,13 +1,18 @@
 
 window.NAKAMA_PRODUCTS = [
+  // ─────────────── NARUTO ───────────────
   {
     id: "itachi-uchiha",
     name: "Itachi Uchiha Akatsuki Figure",
     anime: "Naruto",
+    character: "Itachi Uchiha",
+    category: "Figurines",
+    categories: ["Figurines"],
     description: "Itachi Uchiha collectible figure, listed at 16 cm.",
     image: "https://bakastore.in/wp-content/uploads/2026/12/gzy-000291-1.jpg",
+    tags: ["akatsuki", "uchiha", "sharing an", "figure"],
     offers: [
-      { store: "Baka Store", price: 899, stock: "Stock not independently verified", url: "https://bakastore.in/product/itachi-uchiha-akatsuki-action-figure-naruto-006/" }
+      { store: "Baka Store", price: 899, stock: "Stock not independently verified", checkedAt: "16 Dec 2026", url: "https://bakastore.in/product/itachi-uchiha-akatsuki-action-figure-naruto-006/" }
     ],
     alternatives: [
       { name: "Itachi Uchiha Figure – 21 cm", store: "Wondershelf", price: 799 },
@@ -16,13 +21,154 @@ window.NAKAMA_PRODUCTS = [
     ]
   },
   {
+    id: "naruto-mystery-box",
+    name: "Naruto Chibi Mystery Box",
+    anime: "Naruto",
+    character: "Naruto Uzumaki",
+    category: "Mystery Boxes",
+    categories: ["Mystery Boxes"],
+    description: "Naruto-themed mini collectible mystery box, listed at 6.5 cm.",
+    image: "https://cdn.shopify.com/s/files/1/0687/7413/3934/files/E4EE1A01-04B9-46EC-8203-3AEEA2F58E5C.png?v=1783897576&width=800",
+    tags: ["blind box", "surprise", "chibi", "mini figure"],
+    offers: [
+      { store: "Action Nook", price: 149, stock: "Check retailer for current availability", checkedAt: "16 Dec 2026", url: "https://actionnook.in/product/naruto-chibi-mystery-box-figures-set-6-5-cm-premium-mini-anime-collectibles" }
+    ],
+    alternatives: []
+  },
+  {
+    id: "madara-uchiha-26cm",
+    name: "Madara Uchiha Premium Figure",
+    anime: "Naruto",
+    character: "Madara Uchiha",
+    category: "Figurines",
+    categories: ["Figurines"],
+    description: "Madara Uchiha premium collectible figure, listed at approximately 26–30 cm.",
+    image: "",
+    tags: ["uchiha", "naruto shippuden", "premium figure"],
+    offers: [
+      { store: "Action Nook", price: 1999, stock: "In stock when checked", checkedAt: "16 Dec 2026", url: "https://actionnook.in/product/madara-uchiha-premium-anime-figure-30-cm-naruto-collectible-statue-with-susanoo-inspired-blue-effect-base" }
+    ],
+    alternatives: []
+  },
+  {
+    id: "pain-naruto-25cm",
+    name: "Pain Naruto Anime Figure",
+    anime: "Naruto",
+    character: "Pain",
+    category: "Figurines",
+    categories: ["Figurines"],
+    description: "Pain collectible figure, listed at 25 cm.",
+    image: "",
+    tags: ["akatsuki", "nagato", "naruto shippuden"],
+    offers: [
+      { store: "Action Nook", price: 1999, stock: "Out of stock when checked", checkedAt: "16 Dec 2026", url: "https://actionnook.in/product/pain-naruto-anime-figure-25cm-action-nook" }
+    ],
+    alternatives: []
+  },
+  {
+    id: "sasuke-uchiha-chidori",
+    name: "Sasuke Uchiha Chidori Figure",
+    anime: "Naruto",
+    character: "Sasuke Uchiha",
+    category: "Figurines",
+    categories: ["Figurines"],
+    description: "Sasuke Uchiha figure with a translucent Chidori-style effect, listed at 22.5 cm.",
+    image: "",
+    tags: ["uchiha", "chidori", "shippuden"],
+    offers: [
+      { store: "Action Nook", price: 1499, stock: "Out of stock when checked", checkedAt: "16 Dec 2026", url: "https://actionnook.in/product/sasuke-uchiha-22-5-cm-premium-anime-figure-translucent-chidori-effect-collectible-statue" }
+    ],
+    alternatives: []
+  },
+  {
+    id: "itachi-uchiha-30cm",
+    name: "Itachi Uchiha 30 cm Figure",
+    anime: "Naruto",
+    character: "Itachi Uchiha",
+    category: "Figurines",
+    categories: ["Figurines"],
+    description: "Separate 30 cm Itachi Uchiha collectible with an Akatsuki design and display base.",
+    image: "",
+    tags: ["akatsuki", "uchiha", "30 cm"],
+    offers: [
+      { store: "Action Nook", price: 1999, stock: "In stock when checked", checkedAt: "16 Dec 2026", url: "https://actionnook.in/product/itachi-uchiha-naruto-anime-figure-30cm-action-nook" }
+    ],
+    alternatives: []
+  },
+  {
+    id: "naruto-ghost-of-uchiha-tee",
+    name: "Ghost of the Uchiha T-shirt",
+    anime: "Naruto",
+    character: "Itachi Uchiha",
+    category: "Apparel",
+    categories: ["Apparel"],
+    description: "Naruto Shippuden Ghost of the Uchiha themed T-shirt. Check the retailer for available sizes.",
+    image: "",
+    tags: ["clothing", "shirt", "uchiha", "itachi"],
+    offers: [
+      { store: "Anime Times", price: 999, stock: "Check retailer for size availability", checkedAt: "16 Dec 2026", url: "https://animetimes.in/products/naruto-shippuden-ghost-of-the-uchiha-t-shirt?variant=47962490863781" }
+    ],
+    alternatives: []
+  },
+  {
+    id: "naruto-akatsuki-tee",
+    name: "Naruto Shippuden Akatsuki T-shirt",
+    anime: "Naruto",
+    character: "Akatsuki",
+    category: "Apparel",
+    categories: ["Apparel"],
+    description: "Akatsuki-themed Naruto Shippuden T-shirt. Check the retailer for available sizes.",
+    image: "",
+    tags: ["clothing", "shirt", "akatsuki"],
+    offers: [
+      { store: "Anime Times", price: 999, stock: "Check retailer for size availability", checkedAt: "16 Dec 2026", url: "https://animetimes.in/products/naruto-shippuden-akatsuki-t-shirt?variant=47962486177957" }
+    ],
+    alternatives: []
+  },
+  {
+    id: "naruto-team-7-tee",
+    name: "Naruto Shippuden Team 7 T-shirt",
+    anime: "Naruto",
+    character: "Team 7",
+    category: "Apparel",
+    categories: ["Apparel"],
+    description: "Team 7 themed Naruto Shippuden T-shirt. Check the retailer for available sizes.",
+    image: "",
+    tags: ["clothing", "shirt", "sakura", "sasuke", "naruto", "kakashi"],
+    offers: [
+      { store: "Anime Times", price: 999, stock: "Check retailer for size availability", checkedAt: "16 Dec 2026", url: "https://animetimes.in/products/naruto-shippuden-team-7-t-shirt?variant=47962471825573" }
+    ],
+    alternatives: []
+  },
+  {
+    id: "naruto-wall-poster",
+    name: "Uzumaki Naruto Wall Poster",
+    anime: "Naruto",
+    character: "Naruto Uzumaki",
+    category: "Posters & Prints",
+    categories: ["Posters & Prints"],
+    description: "Naruto Shippuden character wall poster.",
+    image: "",
+    tags: ["wall art", "print", "decor"],
+    offers: [
+      { store: "Anime Times", price: 300, stock: "Check retailer for current availability", checkedAt: "16 Dec 2026", url: "https://animetimes.in/products/uzumaki-naruto-poster?variant=47996642197669" }
+    ],
+    alternatives: []
+  },
+
+  // ─────────────── ONE PIECE ───────────────
+  {
     id: "roronoa-zoro",
     name: "Roronoa Zoro Three Sword Style Figure",
     anime: "One Piece",
+    character: "Roronoa Zoro",
+    category: "Figurines",
+    categories: ["Figurines"],
     description: "Roronoa Zoro collectible figure, listed at 20.5 cm.",
     image: "https://bakastore.in/wp-content/uploads/2026/12/roronoa-zoro-three-sword-style-collector-figure-one-piece-20-5-cm-1.jpg",
+    tags: ["zoro", "santoryu", "three sword style"],
     offers: [
-      { store: "Baka Store", price: 1499, stock: "Stock not independently verified", url: "https://bakastore.in/product-category/series-franchises/" }
+      { store: "Baka Store", price: 1499, stock: "Stock not independently verified", checkedAt: "16 Dec 2026", url: "https://bakastore.in/product-category/series-franchises/" }
     ],
     alternatives: [
       { name: "Roronoa Zoro Three Sword Style Figure – 16 cm", store: "Action Nook", price: 899 },
@@ -30,106 +176,17 @@ window.NAKAMA_PRODUCTS = [
     ]
   },
   {
-    id: "gojo-satoru",
-    name: "Gojo Satoru Collector Figure",
-    anime: "Jujutsu Kaisen",
-    description: "Gojo Satoru collectible figure, listed at 31 cm.",
-    image: "https://bakastore.in/wp-content/uploads/2026/12/gojo-satoru-collector-figure-jujutsu-kaisen-31-cm-1.jpg",
-    offers: [
-      { store: "Baka Store", price: 1999, stock: "Stock not independently verified", url: "https://bakastore.in/product-category/series-franchises/" }
-    ],
-    alternatives: [
-      { name: "Gojo Satoru Bobblehead", store: "Wondershelf", price: 449 },
-      { name: "Gojo Satoru Figure – 21 cm", store: "Wondershelf", price: 799 }
-    ]
-  },
-  {
-    id: "demon-slayer-keychain",
-    name: "Demon Slayer Keychain",
-    anime: "Demon Slayer",
-    description: "Demon Slayer themed keychain. The current retailer link is a search page, so the exact item needs confirmation.",
-    image: "",
-    offers: [
-      { store: "Flipkart search results", price: 276, stock: "Exact product and stock not verified", url: "https://www.flipkart.com/search?q=demon+slayer+keychain" }
-    ],
-    alternatives: []
-  },
-  {
-    id: "naruto-mystery-box",
-    name: "Naruto Chibi Mystery Box",
-    anime: "Naruto",
-    description: "Naruto themed mini collectible mystery box, listed at 6.5 cm.",
-    image: "https://cdn.shopify.com/s/files/1/0687/7413/3934/files/E4EE1A01-04B9-46EC-8203-3AEEA2F58E5C.png?v=1783897576&width=800",
-    offers: [
-      { store: "Action Nook", price: 149, stock: "Check retailer for current availability", url: "https://actionnook.in/product/naruto-chibi-mystery-box-figures-set-6-5-cm-premium-mini-anime-collectibles" }
-    ],
-    alternatives: []
-  },
-  {
-    id: "demon-slayer-chibi-set",
-    name: "Demon Slayer Chibi Set of 6",
-    anime: "Demon Slayer",
-    description: "A set of six Demon Slayer chibi figures.",
-    image: "https://cdn.shopify.com/s/files/1/0687/7413/3934/files/138FB3B1-B821-4807-B7A0-6BE915358502.png?v=1793712441&width=800",
-    offers: [
-      { store: "Action Nook", price: 1999, stock: "Check retailer for current availability", url: "https://actionnook.in/product/demon-slayer-chibi-anime-figure-set-of-6-kimetsu-no-yaiba" }
-    ],
-    alternatives: []
-  },
-  {
-    id: "nezuko-kamado",
-    name: "Nezuko Kamado Figure",
-    anime: "Demon Slayer",
-    description: "Nezuko Kamado PVC collectible figure, listed at 15 cm.",
-    image: "",
-    offers: [
-      { store: "Action Nook", price: 225, stock: "Check retailer for current availability", url: "https://actionnook.in/product/nezuko-kamado-action-figure-demon-slayer-15cm-pvc-anime-collectible" }
-    ],
-    alternatives: [
-      { name: "Nezuko Kamado Figure – 16 cm", store: "KCube", price: 460 }
-    ]
-  },
-  {
-    id: "son-gohan",
-    name: "Super Saiyan 2 Son Gohan Figure",
-    anime: "Dragon Ball Z",
-    description: "Dragon Ball Z Super Saiyan 2 Son Gohan premium collectible figure.",
-    image: "https://cdn.shopify.com/s/files/1/0687/7413/3934/files/43A858A4-C2C0-40DE-AA28-91FCDF5E061E.png?v=1787695666&width=800",
-    offers: [
-      { store: "Action Nook", price: 2599, stock: "Check retailer for current availability", url: "https://actionnook.in/product/dragon-ball-z-super-saiyan-2-son-gohan-premium-collectible-figure-with-interchangeable-head-27-cm" }
-    ],
-    alternatives: []
-  },
-  {
-    id: "super-saiyan-god-goku",
-    name: "Super Saiyan God Goku LED Figure",
-    anime: "Dragon Ball Z",
-    description: "Dragon Ball Z Super Saiyan God Goku LED collectible figure.",
-    image: "https://cdn.shopify.com/s/files/1/0687/7413/3934/files/IMG-9265.png?v=1788031480&width=800",
-    offers: [
-      { store: "Action Nook", price: 3299, stock: "Check retailer for current availability", url: "https://actionnook.in/product/dragon-ball-z-super-saiyan-god-goku-led-premium-collectible-figure-35-cm" }
-    ],
-    alternatives: []
-  },
-  {
-    id: "super-saiyan-vegeta",
-    name: "Super Saiyan Vegeta Figure",
-    anime: "Dragon Ball Z",
-    description: "Premium Dragon Ball Z Super Saiyan Vegeta collectible figure.",
-    image: "https://cdn.shopify.com/s/files/1/0687/7413/3934/files/8736A4E2-BC66-41EB-87F9-D63C718EDE0A.png?v=1787695723&width=800",
-    offers: [
-      { store: "Action Nook", price: 2999, stock: "Check retailer for current availability", url: "https://actionnook.in/product/premium-dragon-ball-z-super-saiyan-vegeta-collectible-figure-35-cm-anime-statue" }
-    ],
-    alternatives: []
-  },
-  {
     id: "gear-5-luffy",
     name: "Gear 5 Luffy Premium Figure",
     anime: "One Piece",
+    character: "Monkey D. Luffy",
+    category: "Figurines",
+    categories: ["Figurines"],
     description: "Gear 5 Luffy premium collectible figure, listed at 40 cm.",
     image: "https://cdn.shopify.com/s/files/1/0687/7413/3934/files/0F219AB5-35EA-42AC-A934-1B161D16EFE9.png?v=1787695779&width=800",
+    tags: ["luffy", "gear five", "nika", "joy boy"],
     offers: [
-      { store: "Action Nook", price: 3499, stock: "Check retailer for current availability", url: "https://actionnook.in/product/gear-5-luffy-one-piece-premium-figure-40cm-action-nook" }
+      { store: "Action Nook", price: 3499, stock: "Check retailer for current availability", checkedAt: "16 Dec 2026", url: "https://actionnook.in/product/gear-5-luffy-one-piece-premium-figure-40cm-action-nook" }
     ],
     alternatives: []
   },
@@ -137,10 +194,256 @@ window.NAKAMA_PRODUCTS = [
     id: "sanji-flame-attack",
     name: "Sanji Kicking Flame Attack Figure",
     anime: "One Piece",
+    character: "Sanji",
+    category: "Figurines",
+    categories: ["Figurines"],
     description: "Sanji collectible figure, listed at 15 cm.",
     image: "https://cdn.shopify.com/s/files/1/0687/7413/3934/files/DC76DFDB-D794-405A-9244-5DDEC1E16042.png?v=1790075508&width=800",
+    tags: ["vinsmoke sanji", "straw hat pirates"],
     offers: [
-      { store: "Action Nook", price: 599, stock: "Check retailer for current availability", url: "https://actionnook.in/product/sanji-kicking-flame-attack-15-cm-one-piece-premium-anime-collectible-figure-statue" }
+      { store: "Action Nook", price: 599, stock: "Check retailer for current availability", checkedAt: "16 Dec 2026", url: "https://actionnook.in/product/sanji-kicking-flame-attack-15-cm-one-piece-premium-anime-collectible-figure-statue" }
+    ],
+    alternatives: []
+  },
+  {
+    id: "nico-robin-beach-figure",
+    name: "Nico Robin Beach Outfit Figure",
+    anime: "One Piece",
+    character: "Nico Robin",
+    category: "Figurines",
+    categories: ["Figurines"],
+    description: "Nico Robin collectible figure, listed at approximately 22 cm.",
+    image: "",
+    tags: ["robin", "straw hat pirates"],
+    offers: [
+      { store: "Action Nook", price: 899, stock: "In stock when checked", checkedAt: "16 Dec 2026", url: "https://actionnook.in/product/nico-robin-beach-outfit-25-cm-anime-figure-one-piece-collectible-statue-with-hat-display-base" }
+    ],
+    alternatives: []
+  },
+
+  // ─────────────── JUJUTSU KAISEN ───────────────
+  {
+    id: "gojo-satoru",
+    name: "Gojo Satoru Collector Figure",
+    anime: "Jujutsu Kaisen",
+    character: "Gojo Satoru",
+    category: "Figurines",
+    categories: ["Figurines"],
+    description: "Gojo Satoru collectible figure, listed at 31 cm.",
+    image: "https://bakastore.in/wp-content/uploads/2026/12/gojo-satoru-collector-figure-jujutsu-kaisen-31-cm-1.jpg",
+    tags: ["satoru gojo", "limitless", "six eyes"],
+    offers: [
+      { store: "Baka Store", price: 1999, stock: "Stock not independently verified", checkedAt: "16 Dec 2026", url: "https://bakastore.in/product-category/series-franchises/" }
+    ],
+    alternatives: [
+      { name: "Gojo Satoru Bobblehead", store: "Wondershelf", price: 449 },
+      { name: "Gojo Satoru Figure – 21 cm", store: "Wondershelf", price: 799 }
+    ]
+  },
+
+  // ─────────────── DEMON SLAYER ───────────────
+  {
+    id: "demon-slayer-keychain",
+    name: "Demon Slayer Keychain",
+    anime: "Demon Slayer",
+    character: "Demon Slayer characters",
+    category: "Keychains",
+    categories: ["Keychains"],
+    description: "Demon Slayer themed keychain. This is a retailer search listing, not a confirmed exact product.",
+    image: "",
+    tags: ["key ring", "accessory"],
+    offers: [
+      { store: "Flipkart search results", price: 276, stock: "Exact product and stock not verified", checkedAt: "16 Dec 2026", url: "https://www.flipkart.com/search?q=demon+slayer+keychain" }
+    ],
+    alternatives: []
+  },
+  {
+    id: "demon-slayer-chibi-set",
+    name: "Demon Slayer Chibi Set of 6",
+    anime: "Demon Slayer",
+    character: "Demon Slayer characters",
+    category: "Figurines",
+    categories: ["Figurines"],
+    description: "A set of six Demon Slayer chibi figures.",
+    image: "https://cdn.shopify.com/s/files/1/0687/7413/3934/files/138FB3B1-B821-4807-B7A0-6BE915358502.png?v=1793712441&width=800",
+    tags: ["chibi", "set of six", "kimetsu no yaiba"],
+    offers: [
+      { store: "Action Nook", price: 1999, stock: "Check retailer for current availability", checkedAt: "16 Dec 2026", url: "https://actionnook.in/product/demon-slayer-chibi-anime-figure-set-of-6-kimetsu-no-yaiba" }
+    ],
+    alternatives: []
+  },
+  {
+    id: "nezuko-kamado",
+    name: "Nezuko Kamado Figure",
+    anime: "Demon Slayer",
+    character: "Nezuko Kamado",
+    category: "Figurines",
+    categories: ["Figurines"],
+    description: "Nezuko Kamado PVC collectible figure, listed at 15 cm.",
+    image: "",
+    tags: ["nezuko", "kamado", "demon slayer"],
+    offers: [
+      { store: "Action Nook", price: 225, stock: "Check retailer for current availability", checkedAt: "16 Dec 2026", url: "https://actionnook.in/product/nezuko-kamado-action-figure-demon-slayer-15cm-pvc-anime-collectible" }
+    ],
+    alternatives: [
+      { name: "Nezuko Kamado Figure – 16 cm", store: "KCube", price: 460 }
+    ]
+  },
+  {
+    id: "rengoku-3d-keychain",
+    name: "Rengoku 3D Silicone Keychain",
+    anime: "Demon Slayer",
+    character: "Kyojuro Rengoku",
+    category: "Keychains",
+    categories: ["Keychains"],
+    description: "3D silicone Rengoku keychain with a key ring and clasp.",
+    image: "",
+    tags: ["rengoku", "flame hashira", "silicone charm"],
+    offers: [
+      { store: "Action Nook", price: 95, stock: "Out of stock when checked", checkedAt: "16 Dec 2026", url: "https://actionnook.in/product/rengoku-3d-silicone-keychain-action-nook-demon-slayer-anime-accessory" }
+    ],
+    alternatives: []
+  },
+  {
+    id: "rengoku-poster",
+    name: "Kyojuro Rengoku Poster",
+    anime: "Demon Slayer",
+    character: "Kyojuro Rengoku",
+    category: "Posters & Prints",
+    categories: ["Posters & Prints"],
+    description: "Demon Slayer poster featuring Kyojuro Rengoku. Starting price shown by retailer.",
+    image: "",
+    tags: ["wall art", "print", "flame hashira"],
+    offers: [
+      { store: "Weebshop", price: 99, stock: "Check retailer for available options", checkedAt: "16 Dec 2026", url: "https://weebshop.in/products/kyojuro-rengoku-poster-demon-slayer" }
+    ],
+    alternatives: []
+  },
+
+  // ─────────────── DRAGON BALL Z ───────────────
+  {
+    id: "son-gohan",
+    name: "Super Saiyan 2 Son Gohan Figure",
+    anime: "Dragon Ball Z",
+    character: "Son Gohan",
+    category: "Figurines",
+    categories: ["Figurines"],
+    description: "Dragon Ball Z Super Saiyan 2 Son Gohan premium collectible figure.",
+    image: "https://cdn.shopify.com/s/files/1/0687/7413/3934/files/43A858A4-C2C0-40DE-AA28-91FCDF5E061E.png?v=1787695666&width=800",
+    tags: ["gohan", "super saiyan 2", "dragon ball"],
+    offers: [
+      { store: "Action Nook", price: 2599, stock: "Check retailer for current availability", checkedAt: "16 Dec 2026", url: "https://actionnook.in/product/dragon-ball-z-super-saiyan-2-son-gohan-premium-collectible-figure-with-interchangeable-head-27-cm" }
+    ],
+    alternatives: []
+  },
+  {
+    id: "super-saiyan-god-goku",
+    name: "Super Saiyan God Goku LED Figure",
+    anime: "Dragon Ball Z",
+    character: "Goku",
+    category: "Figurines",
+    categories: ["Figurines", "Desk Collectibles"],
+    description: "Super Saiyan God Goku LED collectible figure. Also suitable for a desk display.",
+    image: "https://cdn.shopify.com/s/files/1/0687/7413/3934/files/IMG-9265.png?v=1788031480&width=800",
+    tags: ["goku", "led", "light up", "desk display", "super saiyan god"],
+    offers: [
+      { store: "Action Nook", price: 3299, stock: "Check retailer for current availability", checkedAt: "16 Dec 2026", url: "https://actionnook.in/product/dragon-ball-z-super-saiyan-god-goku-led-premium-collectible-figure-35-cm" }
+    ],
+    alternatives: []
+  },
+  {
+    id: "super-saiyan-vegeta",
+    name: "Super Saiyan Vegeta Figure",
+    anime: "Dragon Ball Z",
+    character: "Vegeta",
+    category: "Figurines",
+    categories: ["Figurines"],
+    description: "Premium Dragon Ball Z Super Saiyan Vegeta collectible figure.",
+    image: "https://cdn.shopify.com/s/files/1/0687/7413/3934/files/8736A4E2-BC66-41EB-87F9-D63C718EDE0A.png?v=1787695723&width=800",
+    tags: ["vegeta", "super saiyan", "dragon ball"],
+    offers: [
+      { store: "Action Nook", price: 2999, stock: "Check retailer for current availability", checkedAt: "16 Dec 2026", url: "https://actionnook.in/product/premium-dragon-ball-z-super-saiyan-vegeta-collectible-figure-35-cm-anime-statue" }
+    ],
+    alternatives: []
+  },
+
+  // ─────────────── ATTACK ON TITAN ───────────────
+  {
+    id: "armin-acrylic-keychain",
+    name: "Armin Arlert Acrylic Keychain",
+    anime: "Attack on Titan",
+    character: "Armin Arlert",
+    category: "Keychains",
+    categories: ["Keychains"],
+    description: "Acrylic Armin Arlert character keychain.",
+    image: "",
+    tags: ["aot", "shingeki no kyojin", "acrylic charm"],
+    offers: [
+      { store: "Anime Times", price: 600, stock: "Check retailer for current availability", checkedAt: "16 Dec 2026", url: "https://animetimes.in/collections/aot-acrylic-keychains" }
+    ],
+    alternatives: []
+  },
+  {
+    id: "aot-badge-surprise-pack",
+    name: "Attack on Titan 3-Piece Badge Surprise Pack",
+    anime: "Attack on Titan",
+    character: "Survey Corps",
+    category: "Pins & Stickers",
+    categories: ["Pins & Stickers"],
+    description: "Three Attack on Titan pin badges in a surprise selection.",
+    image: "",
+    tags: ["badge", "pin", "survey corps", "surprise pack"],
+    offers: [
+      { store: "Anime Times", price: 600, stock: "Check retailer for current availability", checkedAt: "16 Dec 2026", url: "https://animetimes.in/products/1-pc-badge-attack-on-titan-surprise-package?variant=47642446397605" }
+    ],
+    alternatives: []
+  },
+  {
+    id: "aot-badge-box-6pc",
+    name: "Attack on Titan 6-Piece Badge Box",
+    anime: "Attack on Titan",
+    character: "Survey Corps",
+    category: "Pins & Stickers",
+    categories: ["Pins & Stickers"],
+    description: "Six Attack on Titan enamel-style badges in a collectible box.",
+    image: "",
+    tags: ["badge", "pin", "survey corps"],
+    offers: [
+      { store: "Anime Times", price: 1000, stock: "Check retailer for current availability", checkedAt: "16 Dec 2026", url: "https://animetimes.in/products/6-pc-badge-box-attack-on-titan" }
+    ],
+    alternatives: []
+  },
+
+  // ─────────────── HAikyuu ───────────────
+  {
+    id: "haikyuu-way-of-ace-tee",
+    name: "The Way of the Ace T-shirt",
+    anime: "Haikyuu!!",
+    character: "Karasuno",
+    category: "Apparel",
+    categories: ["Apparel"],
+    description: "Haikyuu!! regular T-shirt. Retailer lists a sale price; check available sizes.",
+    image: "",
+    tags: ["clothing", "shirt", "volleyball", "karasuno"],
+    offers: [
+      { store: "Weebshop", price: 749, stock: "Check retailer for size availability", checkedAt: "16 Dec 2026", url: "https://weebshop.in/products/the-way-of-the-ace-regular-t-shirt-haikyuu" }
+    ],
+    alternatives: []
+  },
+
+  // ─────────────── STUDIO GHIBLI ───────────────
+  {
+    id: "naruto-plush-dolls",
+    name: "Naruto Ninja Plush Dolls",
+    anime: "Naruto",
+    character: "Naruto characters",
+    category: "Plushies",
+    categories: ["Plushies"],
+    description: "Naruto character plush dolls. Retailer lists 20 cm and 27 cm size options; check the selected style and size before ordering.",
+    image: "",
+    tags: ["soft toy", "naruto plush", "kakashi", "sasuke", "gaara", "sakura"],
+    offers: [
+      { store: "Bear Hugs", price: 1699, stock: "Check selected style and size with retailer", checkedAt: "16 Dec 2026", url: "https://bearhugs.in/products/naruto-ninja-plush-dolls" }
     ],
     alternatives: []
   }
