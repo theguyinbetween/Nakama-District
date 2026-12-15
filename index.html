@@ -12,7 +12,7 @@ html{scroll-behavior:smooth}
 body{margin:0;background:#09080d;color:#f5f0ff;font-family:Arial,sans-serif}
 a{color:inherit}
 header{padding:19px 7%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #302438;background:#0c0a11;position:sticky;top:0;z-index:10}
-.logo{font-size:19px;font-weight:900;letter-spacing:2px}
+.logo{font-size:19px;font-weight:900;letter-spacing:2px;text-decoration:none}
 .logo span{color:#b58aff}
 nav{display:flex;gap:23px}
 nav a{color:#bbb;text-decoration:none;font-size:11px;letter-spacing:1px}
@@ -64,6 +64,7 @@ h2{font-size:29px;margin:10px 0}
 .sort option{background:#17131e;color:white}
 .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:17px}
 .card{background:#15121c;border:1px solid #30283a;border-radius:10px;overflow:hidden;transition:.2s}
+.product-link{display:block;text-decoration:none;color:inherit}
 .art{height:210px;display:grid;place-items:center;background:linear-gradient(140deg,#43205a,#17111e);font-size:55px;overflow:hidden}
 .art img{width:100%;height:100%;object-fit:contain;padding:10px;transition:transform .3s}
 .card:hover .art img{transform:scale(1.05)}
@@ -78,20 +79,6 @@ h2{font-size:29px;margin:10px 0}
 .stock.unknown{background:#29252f;color:#c3b9ce;border:1px solid #49404f}
 .stock-note{display:block;font-size:10px;color:#82798d;margin-top:-6px;margin-bottom:13px}
 .deal{display:block;text-align:center;font-size:11px;padding:12px}
-.compare-btn{width:100%;margin-top:9px;padding:11px;background:#21172d;color:#d8bdff;border:1px solid #76549a;border-radius:5px;font-size:10px;font-weight:bold;letter-spacing:1px;cursor:pointer}
-.compare-btn:hover,.compare-btn.selected{background:#b58aff;color:#160d20}
-.compare-section{display:none;margin:25px 0;padding:22px;background:#15121c;border:1px solid #76549a;border-radius:10px}
-.compare-section.visible{display:block}
-.compare-table-wrap{overflow-x:auto}
-.compare-table{width:100%;border-collapse:collapse;min-width:650px;font-size:12px}
-.compare-table th,.compare-table td{padding:13px;text-align:left;border-bottom:1px solid #393142}
-.compare-table th{color:#c9a4ff}
-.compare-table td{color:#ddd}
-.remove-compare{background:transparent;border:1px solid #59436d;color:#d8bdff;padding:6px 9px;border-radius:4px;cursor:pointer}
-.compare-actions{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:15px}
-.compare-actions button{background:#29212f;color:#ddd;border:1px solid #59436d;padding:9px 13px;border-radius:5px;cursor:pointer}
-.compare-note{font-size:11px;color:#999;line-height:1.6}
-.compare-empty{padding:20px;color:#999;text-align:center}
 .empty{grid-column:1/-1;padding:35px;text-align:center;color:#aaa;background:#15121c;border:1px solid #30283a;border-radius:9px}
 .disclaimer{font-size:11px;color:#82798d;margin-top:25px;line-height:1.8}
 .about-box{padding:30px;border:1px solid #40304b;border-radius:10px;background:linear-gradient(120deg,#21132d,#111018)}
@@ -108,14 +95,13 @@ header{padding:17px 5%}.logo{font-size:15px}nav{gap:11px}nav a{font-size:9px}
 .info p{font-size:11px}.price{font-size:17px}.stock{font-size:8px;padding:6px}
 .toolbar{align-items:flex-start;flex-direction:column}.sort{width:100%}
 .section-head{align-items:start;flex-direction:column}
-.compare-section{padding:14px}.compare-actions{align-items:flex-start;flex-direction:column}
 }
 </style>
 </head>
 <body>
 
 <header>
-<a href="#" class="logo" style="text-decoration:none">NAKAMA <span>DISTRICT.</span></a>
+<a href="#" class="logo">NAKAMA <span>DISTRICT.</span></a>
 <nav>
 <a href="#universes">ANIME</a>
 <a href="#featured">FEATURED</a>
@@ -184,7 +170,7 @@ header{padding:17px 5%}.logo{font-size:15px}nav{gap:11px}nav a{font-size:9px}
 </div>
 
 <div class="toolbar">
-<div class="count" id="count">SHOWING 12 PRODUCTS</div>
+<div class="count" id="count">SHOWING PRODUCTS</div>
 <select class="sort" id="sort">
 <option value="featured">SORT: FEATURED</option>
 <option value="low">PRICE: LOW TO HIGH</option>
@@ -193,31 +179,10 @@ header{padding:17px 5%}.logo{font-size:15px}nav{gap:11px}nav a{font-size:9px}
 </select>
 </div>
 
-<div class="compare-section" id="compareSection">
-<div class="section-head"><div>
-<div class="eyebrow">THE SHOWDOWN</div>
-<h2>Compare Your Picks.</h2>
-<p class="muted" id="compareCount">0 of 3 products selected</p>
-</div></div>
-<div class="compare-table-wrap">
-<table class="compare-table">
-<thead><tr>
-<th>PRODUCT</th><th>ANIME</th><th>PRICE</th><th>SELLER</th><th>AVAILABILITY</th><th>LINK</th><th></th>
-</tr></thead>
-<tbody id="compareBody"></tbody>
-</table>
-</div>
-<p class="compare-note">These are comparisons between selected catalogue products, not necessarily identical products sold by different retailers. Prices and availability may change. Verify them with the seller.</p>
-<div class="compare-actions">
-<span class="compare-note">Select up to 3 products.</span>
-<button id="clearCompare">CLEAR ALL</button>
-</div>
-</div>
-
 <div class="grid" id="grid"></div>
 
 <p class="disclaimer">
-Prices are catalogue snapshots from retailer listings researched on 16 December 2026. They may change. Stock labels are unverified until checked against the retailer's current listing. Action Nook lists a ₹499 minimum order. Always check the retailer's final price, shipping, stock and terms before ordering. NAKAMA DISTRICT is an independent merchandise discovery platform and is not affiliated with these stores.
+Prices are catalogue snapshots and may change. Stock labels are not live updates. Always check the retailer's final price, shipping, stock and terms before ordering. NAKAMA DISTRICT is an independent merchandise discovery platform and is not affiliated with these stores.
 </p>
 </section>
 
@@ -235,178 +200,131 @@ Prices are catalogue snapshots from retailer listings researched on 16 December 
 <span>DISCOVER YOUR NEXT FAVOURITE.</span>
 </footer>
 
+<script src="products.js"></script>
 <script>
-const products=[
-{anime:"Naruto",category:"NARUTO · FIGURE",name:"Itachi Uchiha Akatsuki Figure",description:"16 cm collectible figure",price:899,seller:"Baka Store",emoji:"🍥",image:"https://bakastore.in/wp-content/uploads/2026/12/gzy-000291-1.jpg",url:"https://bakastore.in/product/itachi-uchiha-akatsuki-action-figure-naruto-006/"},
-{anime:"One Piece",category:"ONE PIECE · FIGURE",name:"Roronoa Zoro Figure",description:"Anime collectible figure",price:1499,seller:"Baka Store",emoji:"☠️",image:"https://bakastore.in/wp-content/uploads/2026/12/roronoa-zoro-three-sword-style-collector-figure-one-piece-20-5-cm-1.jpg",url:"https://bakastore.in/product-category/series-franchises/"},
-{anime:"Jujutsu Kaisen",category:"JUJUTSU KAISEN · FIGURE",name:"Gojo Satoru Collector Figure",description:"31 cm collectible figure",price:1999,seller:"Baka Store",emoji:"👁️",image:"https://bakastore.in/wp-content/uploads/2026/12/gojo-satoru-collector-figure-jujutsu-kaisen-31-cm-1.jpg",url:"https://bakastore.in/product-category/series-franchises/"},
-{anime:"Demon Slayer",category:"DEMON SLAYER · ACCESSORY",name:"Demon Slayer Keychain",description:"Anime-themed keychain",price:276,seller:"Flipkart",emoji:"🌸",url:"https://www.flipkart.com/search?q=demon+slayer+keychain"},
-{anime:"Naruto",category:"NARUTO · MYSTERY FIGURE",name:"Naruto Chibi Mystery Box",description:"One randomly selected 6.5 cm mini figure",price:149,seller:"Action Nook",emoji:"🍥",image:"https://cdn.shopify.com/s/files/1/0687/7413/3934/files/E4EE1A01-04B9-46EC-8203-3AEEA2F58E5C.png?v=1783897576&width=800",url:"https://actionnook.in/product/naruto-chibi-mystery-box-figures-set-6-5-cm-premium-mini-anime-collectibles"},
-{anime:"Demon Slayer",category:"DEMON SLAYER · FIGURE SET",name:"Demon Slayer Chibi Set of 6",description:"Six character mini-figures",price:1999,seller:"Action Nook",emoji:"🌸",image:"https://cdn.shopify.com/s/files/1/0687/7413/3934/files/138FB3B1-B821-4807-B7A0-6BE915358502.png?v=1793712441&width=800",url:"https://actionnook.in/product/demon-slayer-chibi-anime-figure-set-of-6-kimetsu-no-yaiba"},
-{anime:"Demon Slayer",category:"DEMON SLAYER · FIGURE",name:"Nezuko Kamado Figure",description:"15 cm PVC collectible with display base",price:225,seller:"Action Nook",emoji:"🎋",url:"https://actionnook.in/product/nezuko-kamado-action-figure-demon-slayer-15cm-pvc-anime-collectible"},
-{anime:"Dragon Ball Z",category:"DRAGON BALL Z · FIGURE",name:"Super Saiyan 2 Son Gohan",description:"Premium collectible with interchangeable head",price:2599,seller:"Action Nook",emoji:"⚡",image:"https://cdn.shopify.com/s/files/1/0687/7413/3934/files/43A858A4-C2C0-40DE-AA28-91FCDF5E061E.png?v=1787695666&width=800",url:"https://actionnook.in/product/dragon-ball-z-super-saiyan-2-son-gohan-premium-collectible-figure-with-interchangeable-head-27-cm"},
-{anime:"Dragon Ball Z",category:"DRAGON BALL Z · LED FIGURE",name:"Super Saiyan God Goku",description:"35 cm collectible with LED display base",price:3299,seller:"Action Nook",emoji:"🔥",image:"https://cdn.shopify.com/s/files/1/0687/7413/3934/files/IMG-9265.png?v=1788031480&width=800",url:"https://actionnook.in/product/dragon-ball-z-super-saiyan-god-goku-led-premium-collectible-figure-35-cm"},
-{anime:"Dragon Ball Z",category:"DRAGON BALL Z · FIGURE",name:"Super Saiyan Vegeta",description:"35 cm premium collectible figure",price:2999,seller:"Action Nook",emoji:"💥",image:"https://cdn.shopify.com/s/files/1/0687/7413/3934/files/8736A4E2-BC66-41EB-87F9-D63C718EDE0A.png?v=1787695723&width=800",url:"https://actionnook.in/product/premium-dragon-ball-z-super-saiyan-vegeta-collectible-figure-35-cm-anime-statue"},
-{anime:"One Piece",category:"ONE PIECE · FIGURE",name:"Gear 5 Luffy Premium Figure",description:"40 cm collectible display figure",price:3499,seller:"Action Nook",emoji:"☠️",image:"https://cdn.shopify.com/s/files/1/0687/7413/3934/files/0F219AB5-35EA-42AC-A934-1B161D16EFE9.png?v=1787695779&width=800",url:"https://actionnook.in/product/gear-5-luffy-one-piece-premium-figure-40cm-action-nook"},
-{anime:"One Piece",category:"ONE PIECE · FIGURE",name:"Sanji Kicking Flame Attack",description:"15 cm collectible with flame-effect display",price:599,seller:"Action Nook",emoji:"🔥",image:"https://cdn.shopify.com/s/files/1/0687/7413/3934/files/DC76DFDB-D794-405A-9244-5DDEC1E16042.png?v=1790075508&width=800",url:"https://actionnook.in/product/sanji-kicking-flame-attack-15-cm-one-piece-premium-anime-collectible-figure-statue"}
-];
+const products = window.NAKAMA_PRODUCTS || [];
 
-let selected="all";
-let compared=[];
-const grid=document.getElementById("grid");
-const search=document.getElementById("search");
-const sort=document.getElementById("sort");
-const count=document.getElementById("count");
-const buttons=document.querySelectorAll(".filters button");
+let selected = "all";
+const grid = document.getElementById("grid");
+const search = document.getElementById("search");
+const sort = document.getElementById("sort");
+const count = document.getElementById("count");
+const buttons = document.querySelectorAll(".filters button");
 
 function money(value){
-return "₹"+value.toLocaleString("en-IN");
+return "₹" + Number(value).toLocaleString("en-IN");
 }
 
-function productCard(p,index){
-const art=p.image
-?`<img loading="lazy" src="${p.image}" alt="${p.name}" onerror="this.parentElement.textContent='${p.emoji}'">`
-:p.emoji;
-const isCompared=compared.includes(index);
+function productCard(p){
+const image = p.image
+? `<img loading="lazy" src="${p.image}" alt="${p.name}">`
+: p.anime === "Demon Slayer" ? "🌸" : "🎌";
 
-return `<article class="card">
-<div class="art">${art}</div>
+const firstOffer = p.offers && p.offers[0];
+const price = firstOffer ? money(firstOffer.price) : "Price unavailable";
+const seller = firstOffer ? firstOffer.store : "No retailer listed";
+
+return `
+<article class="card">
+<a class="product-link" href="product.html?id=${encodeURIComponent(p.id)}">
+<div class="art">${image}</div>
 <div class="info">
-<div class="category">${p.category}</div>
+<div class="category">${p.anime.toUpperCase()}</div>
 <h3>${p.name}</h3>
 <p>${p.description}</p>
-<div class="price">${money(p.price)}</div>
-<div class="seller">Seller: ${p.seller}</div>
-<div class="stock unknown">AVAILABILITY UNVERIFIED</div>
-<span class="stock-note">Stock not yet checked</span>
-<a class="deal" href="${p.url}" target="_blank" rel="noopener">VIEW DEAL ↗</a>
-<button class="compare-btn ${isCompared?"selected":""}" data-compare="${index}">
-${isCompared?"✓ ADDED TO COMPARE":"+ COMPARE"}
-</button>
-</div></article>`;
+<div class="price">${price}</div>
+<div class="seller">Retailer: ${seller}</div>
+<div class="stock unknown">CHECK RETAILER</div>
+<span class="stock-note">View product page for retailer listings</span>
+</div>
+</a>
+<a class="deal" href="product.html?id=${encodeURIComponent(p.id)}">COMPARE RETAILERS ↗</a>
+</article>`;
 }
 
 function featureCard(p){
-const art=p.image
-?`<img loading="lazy" src="${p.image}" alt="${p.name}" onerror="this.parentElement.textContent='${p.emoji}'">`
-:p.emoji;
-return `<a class="feature-card" href="${p.url}" target="_blank" rel="noopener">
-<div class="feature-art">${art}</div>
+const image = p.image
+? `<img loading="lazy" src="${p.image}" alt="${p.name}">`
+: "🎌";
+const firstOffer = p.offers && p.offers[0];
+
+return `
+<a class="feature-card" href="product.html?id=${encodeURIComponent(p.id)}">
+<div class="feature-art">${image}</div>
 <div class="feature-info">
 <small>${p.anime.toUpperCase()}</small>
 <h3>${p.name}</h3>
-<p>${p.seller}</p>
-<div class="feature-price">${money(p.price)}</div>
-</div></a>`;
+<p>${firstOffer ? firstOffer.store : "Retailer details coming soon"}</p>
+<div class="feature-price">${firstOffer ? money(firstOffer.price) : "Price unavailable"}</div>
+</div>
+</a>`;
 }
 
 function renderHighlights(){
-document.getElementById("featuredGrid").innerHTML=[products[0],products[2],products[10],products[8]].map(featureCard).join("");
-document.getElementById("freshGrid").innerHTML=[products[4],products[5],products[6],products[11]].map(featureCard).join("");
+document.getElementById("featuredGrid").innerHTML =
+[products[0],products[2],products[10],products[8]].filter(Boolean).map(featureCard).join("");
+
+document.getElementById("freshGrid").innerHTML =
+[products[4],products[5],products[6],products[11]].filter(Boolean).map(featureCard).join("");
 }
 
 function renderProducts(){
-const q=search.value.toLowerCase().trim();
-let visible=products.map((p,index)=>({...p,index})).filter(p=>{
-const matchesAnime=selected==="all"||p.anime===selected;
-const matchesText=(p.name+" "+p.description+" "+p.anime+" "+p.seller).toLowerCase().includes(q);
-return matchesAnime&&matchesText;
-});
-const mode=sort.value;
-if(mode==="low")visible.sort((a,b)=>a.price-b.price);
-if(mode==="high")visible.sort((a,b)=>b.price-a.price);
-if(mode==="az")visible.sort((a,b)=>a.name.localeCompare(b.name));
+const q = search.value.toLowerCase().trim();
 
-grid.innerHTML=visible.length
-?visible.map(p=>productCard(p,p.index)).join("")
-:`<div class="empty">No matching products found. Try another search.</div>`;
-count.textContent="SHOWING "+visible.length+" PRODUCT"+(visible.length===1?"":"S");
-}
-
-function renderCompare(){
-const section=document.getElementById("compareSection");
-const body=document.getElementById("compareBody");
-document.getElementById("compareCount").textContent=compared.length+" of 3 products selected";
-section.classList.toggle("visible",compared.length>0);
-
-body.innerHTML=compared.map(index=>{
-const p=products[index];
-return `<tr>
-<td>${p.name}</td>
-<td>${p.anime}</td>
-<td>${money(p.price)}</td>
-<td>${p.seller}</td>
-<td>Unverified</td>
-<td><a class="text-link" href="${p.url}" target="_blank" rel="noopener">VIEW ↗</a></td>
-<td><button class="remove-compare" data-remove="${index}">REMOVE</button></td>
-</tr>`;
-}).join("");
-}
-
-function toggleCompare(index){
-if(compared.includes(index)){
-compared=compared.filter(item=>item!==index);
-}else{
-if(compared.length>=3){
-alert("You can compare up to 3 products at a time.");
-return;
-}
-compared.push(index);
-}
-renderProducts();
-renderCompare();
-}
-
-grid.addEventListener("click",event=>{
-const button=event.target.closest("[data-compare]");
-if(button)toggleCompare(Number(button.dataset.compare));
+let visible = products.filter(p => {
+const matchesAnime = selected === "all" || p.anime === selected;
+const matchesText = (p.name + " " + p.description + " " + p.anime).toLowerCase().includes(q);
+return matchesAnime && matchesText;
 });
 
-document.getElementById("compareBody").addEventListener("click",event=>{
-const button=event.target.closest("[data-remove]");
-if(button)toggleCompare(Number(button.dataset.remove));
-});
+const mode = sort.value;
+if(mode === "low") visible.sort((a,b) => (a.offers?.[0]?.price || 0) - (b.offers?.[0]?.price || 0));
+if(mode === "high") visible.sort((a,b) => (b.offers?.[0]?.price || 0) - (a.offers?.[0]?.price || 0));
+if(mode === "az") visible.sort((a,b) => a.name.localeCompare(b.name));
 
-document.getElementById("clearCompare").addEventListener("click",()=>{
-compared=[];
-renderProducts();
-renderCompare();
-});
+grid.innerHTML = visible.length
+? visible.map(productCard).join("")
+: `<div class="empty">No matching products found. Try another search.</div>`;
+
+count.textContent = "SHOWING " + visible.length + " PRODUCT" + (visible.length === 1 ? "" : "S");
+}
 
 function chooseAnime(anime){
-selected=anime;
-buttons.forEach(b=>b.classList.toggle("active",b.dataset.filter===anime));
-search.value="";
+selected = anime;
+buttons.forEach(b => b.classList.toggle("active", b.dataset.filter === anime));
+search.value = "";
 renderProducts();
 }
 
-buttons.forEach(button=>{
-button.addEventListener("click",()=>{
-selected=button.dataset.filter;
-buttons.forEach(b=>b.classList.toggle("active",b===button));
+buttons.forEach(button => {
+button.addEventListener("click", () => {
+selected = button.dataset.filter;
+buttons.forEach(b => b.classList.toggle("active", b === button));
 renderProducts();
 });
 });
 
-document.querySelectorAll("[data-anime-choice]").forEach(tile=>{
-tile.addEventListener("click",()=>{
-chooseAnime(tile.dataset.animeChoice);
-});
+document.querySelectorAll("[data-anime-choice]").forEach(tile => {
+tile.addEventListener("click", () => chooseAnime(tile.dataset.animeChoice));
 });
 
-document.getElementById("searchButton").addEventListener("click",renderProducts);
-search.addEventListener("input",renderProducts);
-search.addEventListener("keydown",event=>{
-if(event.key==="Enter"){
+document.getElementById("searchButton").addEventListener("click", renderProducts);
+search.addEventListener("input", renderProducts);
+search.addEventListener("keydown", event => {
+if(event.key === "Enter"){
 renderProducts();
 document.getElementById("products").scrollIntoView({behavior:"smooth"});
 }
 });
-sort.addEventListener("change",renderProducts);
+sort.addEventListener("change", renderProducts);
 
+if(products.length){
 renderHighlights();
 renderProducts();
-renderCompare();
+}else{
+grid.innerHTML = '<div class="empty">Catalogue could not load. Check that products.js is in the same folder as index.html.</div>';
+count.textContent = "CATALOGUE UNAVAILABLE";
+}
 </script>
 </body>
 </html>
