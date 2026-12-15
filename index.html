@@ -4,29 +4,54 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>NAKAMA DISTRICT | Anime Underground</title>
+<title>NAKAMA DISTRICT | The Anime Underground</title>
+<meta name="description" content="Discover anime figures, collectibles and merchandise from stores across India.">
 <style>
 *{box-sizing:border-box}
+html{scroll-behavior:smooth}
 body{margin:0;background:#09080d;color:#f5f0ff;font-family:Arial,sans-serif}
-header{padding:22px 7%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #302438}
+a{color:inherit}
+header{padding:19px 7%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #302438;background:#0c0a11;position:sticky;top:0;z-index:10}
 .logo{font-size:19px;font-weight:900;letter-spacing:2px}
 .logo span{color:#b58aff}
-nav a{color:#bbb;text-decoration:none;margin-left:20px;font-size:12px}
-.hero{text-align:center;padding:85px 20px;background:radial-gradient(ellipse at top,#42205e,#09080d 70%)}
-.tag{font-size:10px;letter-spacing:4px;color:#d1aaff;font-weight:bold}
-h1{font-size:clamp(45px,8vw,85px);letter-spacing:-4px;margin:22px 0}
+nav{display:flex;gap:23px}
+nav a{color:#bbb;text-decoration:none;font-size:11px;letter-spacing:1px}
+nav a:hover{color:#c9a4ff}
+.hero{text-align:center;padding:100px 20px 85px;background:radial-gradient(ellipse at 50% 0%,#51236d 0%,#21122d 35%,#09080d 75%);border-bottom:1px solid #302438}
+.tag,.eyebrow{color:#c9a4ff;font-size:10px;letter-spacing:4px;font-weight:bold}
+h1{font-size:clamp(48px,9vw,94px);letter-spacing:-5px;line-height:.95;margin:25px 0}
 h1 span{color:#b58aff}
-.hero p{color:#aaa;line-height:1.7}
-.search{max-width:600px;margin:30px auto;display:flex;padding:6px;background:#17131e;border:1px solid #624578;border-radius:8px}
-.search input{flex:1;min-width:0;background:transparent;border:0;outline:0;color:white;padding:13px}
+.hero p{color:#b9adbf;line-height:1.8;font-size:14px}
+.search{max-width:620px;margin:30px auto 0;display:flex;padding:6px;background:#17131e;border:1px solid #624578;border-radius:8px}
+.search input{flex:1;min-width:0;background:transparent;border:0;outline:0;color:white;padding:13px;font-size:13px}
 .search button,.deal{background:#b58aff;color:#160d20;border:0;border-radius:5px;padding:12px 18px;font-weight:bold;cursor:pointer;text-decoration:none}
-main{padding:55px 7%}
-.eyebrow{color:#bd96ff;font-size:10px;letter-spacing:3px;font-weight:bold}
-h2{font-size:29px;margin:12px 0}
-.muted{color:#999;font-size:13px}
+.search button:hover,.deal:hover{background:#d1b4ff}
+.hero-note{font-size:10px!important;letter-spacing:2px;color:#8e7d9c!important;margin-top:25px}
+main{padding:0 7%}
+section.content-section{padding:65px 0;border-bottom:1px solid #28212f}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:15px;margin-bottom:25px}
+h2{font-size:29px;margin:10px 0}
+.muted{color:#999;font-size:13px;line-height:1.7}
+.text-link{color:#c9a4ff;text-decoration:none;font-size:11px;letter-spacing:1px}
+.anime-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:13px}
+.anime-tile{min-height:135px;display:flex;flex-direction:column;justify-content:end;padding:17px;border:1px solid #40304b;border-radius:9px;text-decoration:none;position:relative;overflow:hidden;background:linear-gradient(145deg,#382044,#17111e);transition:.2s}
+.anime-tile:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 80% 20%,#b58aff44,transparent 55%)}
+.anime-tile:hover{transform:translateY(-4px);border-color:#b58aff}
+.anime-tile strong{position:relative;font-size:14px;letter-spacing:1px}
+.anime-tile small{position:relative;color:#c4b4d0;font-size:10px;margin-top:6px}
+.feature-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.feature-card{background:#15121c;border:1px solid #30283a;border-radius:9px;overflow:hidden;text-decoration:none;transition:.2s}
+.feature-card:hover{transform:translateY(-4px);border-color:#a77bd2}
+.feature-art{height:150px;background:linear-gradient(140deg,#43205a,#17111e);display:grid;place-items:center;font-size:42px;overflow:hidden}
+.feature-art img{width:100%;height:100%;object-fit:contain;padding:8px}
+.feature-info{padding:13px}
+.feature-info small{font-size:9px;color:#bd96ff;letter-spacing:2px;font-weight:bold}
+.feature-info h3{font-size:13px;margin:9px 0}
+.feature-info p{font-size:11px;color:#aaa;margin:0}
+.feature-price{font-weight:bold;font-size:16px;margin-top:12px}
 .filters{display:flex;flex-wrap:wrap;gap:9px;margin:25px 0}
-.filters button{padding:10px 16px;background:#17131e;color:#ddd;border:1px solid #393142;border-radius:25px;cursor:pointer}
-.filters button.active,.filters button:hover{background:#b58aff;color:#160d20}
+.filters button{padding:10px 16px;background:#17131e;color:#ddd;border:1px solid #393142;border-radius:25px;cursor:pointer;font-size:11px}
+.filters button.active,.filters button:hover{background:#b58aff;color:#160d20;border-color:#b58aff}
 .toolbar{display:flex;justify-content:space-between;align-items:center;gap:15px;margin:22px 0}
 .count{font-size:12px;color:#aaa}
 .sort{background:#17131e;color:#eee;border:1px solid #624578;padding:11px 14px;border-radius:6px;outline:none;cursor:pointer}
@@ -40,52 +65,116 @@ h2{font-size:29px;margin:12px 0}
 .info{padding:16px}
 .category{font-size:10px;color:#bd96ff;font-weight:bold;letter-spacing:2px}
 .info h3{font-size:15px;margin:10px 0}
-.info p{font-size:12px;color:#aaa;line-height:1.5}
+.info p{font-size:12px;color:#aaa;line-height:1.5;min-height:32px}
 .price{font-size:20px;font-weight:bold;margin:14px 0}
 .seller{font-size:11px;color:#a99bb8;margin-bottom:12px}
 .stock{display:inline-flex;align-items:center;gap:7px;padding:7px 10px;border-radius:5px;font-size:10px;font-weight:bold;letter-spacing:.7px;margin-bottom:12px}
-.stock::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.stock:before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
 .stock.unknown{background:#29252f;color:#c3b9ce;border:1px solid #49404f}
 .stock.available{background:#123323;color:#6ee7a2;border:1px solid #246b46}
 .stock.unavailable{background:#381b24;color:#ff8292;border:1px solid #773442}
 .stock-note{display:block;font-size:10px;color:#82798d;margin-top:-6px;margin-bottom:13px}
-.deal{display:block;text-align:center;font-size:12px}
-.disclaimer{font-size:11px;color:#82798d;margin-top:25px;line-height:1.7}
-.empty{grid-column:1/-1;padding:30px;text-align:center;color:#aaa}
-footer{border-top:1px solid #302438;padding:30px 7%;color:#888;font-size:11px}
-@media(max-width:1000px){.grid{grid-template-columns:repeat(3,1fr)}}
-@media(max-width:750px){.grid{grid-template-columns:repeat(2,1fr)}}
+.deal{display:block;text-align:center;font-size:11px;padding:12px}
+.empty{grid-column:1/-1;padding:35px;text-align:center;color:#aaa;background:#15121c;border:1px solid #30283a;border-radius:9px}
+.disclaimer{font-size:11px;color:#82798d;margin-top:25px;line-height:1.8}
+.about-box{padding:30px;border:1px solid #40304b;border-radius:10px;background:linear-gradient(120deg,#21132d,#111018)}
+footer{border-top:1px solid #302438;padding:30px 7%;color:#888;font-size:11px;display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+@media(max-width:1000px){.grid,.feature-grid{grid-template-columns:repeat(3,1fr)}.anime-grid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:750px){.grid,.feature-grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:520px){
-header{padding:20px 5%}
-nav a{margin-left:8px;font-size:10px}
-.grid{grid-template-columns:1fr}
-main{padding:40px 5%}
+header{padding:17px 5%}
+.logo{font-size:15px}
+nav{gap:11px}
+nav a{font-size:9px}
+.hero{padding:75px 17px}
+h1{letter-spacing:-3px}
+main{padding:0 5%}
+.content-section{padding:45px 0!important}
+.anime-grid{grid-template-columns:repeat(2,1fr)}
+.anime-tile{min-height:110px}
+.grid,.feature-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.art{height:155px}
+.info{padding:11px}
+.info h3{font-size:13px}
+.info p{font-size:11px}
+.price{font-size:17px}
+.stock{font-size:8px;padding:6px}
 .toolbar{align-items:flex-start;flex-direction:column}
 .sort{width:100%}
+.section-head{align-items:start;flex-direction:column}
 }
 </style>
 </head>
 <body>
 
 <header>
-<div class="logo">NAKAMA <span>DISTRICT.</span></div>
-<nav><a href="#products">DISCOVER</a><a href="#about">ABOUT</a></nav>
+<a href="#" class="logo" style="text-decoration:none">NAKAMA <span>DISTRICT.</span></a>
+<nav>
+<a href="#universes">ANIME</a>
+<a href="#featured">FEATURED</a>
+<a href="#products">DISCOVER</a>
+<a href="#about">ABOUT</a>
+</nav>
 </header>
 
 <section class="hero">
 <div class="tag">NOT JUST MERCH. IT'S CULTURE.</div>
-<h1>ENTER THE<br><span>DISTRICT.</span></h1>
-<p>Discover anime merchandise from across the internet.<br>Your favourite fandom, one destination.</p>
+<h1>YOUR FANDOM.<br><span>YOUR DISTRICT.</span></h1>
+<p>Discover anime figures, collectibles and hidden gems<br>from stores across the internet.</p>
 <div class="search">
 <input id="search" placeholder="Search Gojo, Naruto, figures, T-shirts...">
 <button onclick="filterProducts()">SEARCH</button>
 </div>
+<p class="hero-note">DISCOVER · COMPARE · COLLECT</p>
 </section>
 
-<main id="products">
+<main>
+
+<section class="content-section" id="universes">
+<div class="section-head">
+<div>
+<div class="eyebrow">PICK YOUR WORLD</div>
+<h2>Enter Your Universe.</h2>
+<p class="muted">Find merchandise from the anime you love.</p>
+</div>
+</div>
+<div class="anime-grid">
+<a class="anime-tile" href="#products" onclick="chooseAnime('Naruto')"><strong>NARUTO</strong><small>THE HIDDEN LEAF</small></a>
+<a class="anime-tile" href="#products" onclick="chooseAnime('One Piece')"><strong>ONE PIECE</strong><small>THE GRAND LINE</small></a>
+<a class="anime-tile" href="#products" onclick="chooseAnime('Jujutsu Kaisen')"><strong>JUJUTSU KAISEN</strong><small>CURSED ENERGY</small></a>
+<a class="anime-tile" href="#products" onclick="chooseAnime('Demon Slayer')"><strong>DEMON SLAYER</strong><small>THE CORPS</small></a>
+<a class="anime-tile" href="#products" onclick="chooseAnime('Dragon Ball Z')"><strong>DRAGON BALL Z</strong><small>POWER UP</small></a>
+</div>
+</section>
+
+<section class="content-section" id="featured">
+<div class="section-head">
+<div>
+<div class="eyebrow">HANDPICKED FOR THE DISTRICT</div>
+<h2>The Most Wanted.</h2>
+<p class="muted">A few standout picks from our catalogue.</p>
+</div>
+<a href="#products" class="text-link">EXPLORE ALL ↗</a>
+</div>
+<div class="feature-grid" id="featuredGrid"></div>
+</section>
+
+<section class="content-section" id="fresh">
+<div class="section-head">
+<div>
+<div class="eyebrow">JUST ADDED TO THE DISTRICT</div>
+<h2>Fresh Finds.</h2>
+<p class="muted">Explore more collectibles in our catalogue.</p>
+</div>
+<a href="#products" class="text-link">SEE COLLECTION ↗</a>
+</div>
+<div class="feature-grid" id="freshGrid"></div>
+</section>
+
+<section class="content-section" id="products">
 <div class="eyebrow">THE COLLECTION</div>
 <h2>Find Your Next Favourite.</h2>
-<p class="muted">Explore merchandise from different anime universes.</p>
+<p class="muted">Explore merchandise from different anime universes and stores.</p>
 
 <div class="filters">
 <button class="active" data-filter="all">ALL</button>
@@ -106,288 +195,210 @@ main{padding:40px 5%}
 </select>
 </div>
 
-<div class="grid" id="grid">
-
-<article class="card" data-anime="Naruto">
-<div class="art">
-<img loading="lazy" src="https://bakastore.in/wp-content/uploads/2026/12/gzy-000291-1.jpg" alt="Itachi Uchiha figure" onerror="this.parentElement.textContent='🍥'">
-</div>
-<div class="info">
-<div class="category">NARUTO · FIGURE</div>
-<h3>Itachi Uchiha Akatsuki Figure</h3>
-<p>16 cm collectible figure</p>
-<div class="price">₹899</div>
-<div class="seller">Seller: Baka Store</div>
-<div class="stock unknown">AVAILABILITY UNVERIFIED</div>
-<span class="stock-note">Stock not yet checked</span>
-<a class="deal" href="https://bakastore.in/product/itachi-uchiha-akatsuki-action-figure-naruto-006/" target="_blank" rel="noopener">VIEW DEAL ↗</a>
-</div>
-</article>
-
-<article class="card" data-anime="One Piece">
-<div class="art">
-<img loading="lazy" src="https://bakastore.in/wp-content/uploads/2026/12/roronoa-zoro-three-sword-style-collector-figure-one-piece-20-5-cm-1.jpg" alt="Zoro figure" onerror="this.parentElement.textContent='☠️'">
-</div>
-<div class="info">
-<div class="category">ONE PIECE · FIGURE</div>
-<h3>Roronoa Zoro Figure</h3>
-<p>Anime collectible figure</p>
-<div class="price">₹1,499</div>
-<div class="seller">Seller: Baka Store</div>
-<div class="stock unknown">AVAILABILITY UNVERIFIED</div>
-<span class="stock-note">Stock not yet checked</span>
-<a class="deal" href="https://bakastore.in/product-category/series-franchises/" target="_blank" rel="noopener">VIEW STORE ↗</a>
-</div>
-</article>
-
-<article class="card" data-anime="Jujutsu Kaisen">
-<div class="art">
-<img loading="lazy" src="https://bakastore.in/wp-content/uploads/2026/12/gojo-satoru-collector-figure-jujutsu-kaisen-31-cm-1.jpg" alt="Gojo Satoru figure" onerror="this.parentElement.textContent='👁️'">
-</div>
-<div class="info">
-<div class="category">JUJUTSU KAISEN · FIGURE</div>
-<h3>Gojo Satoru Collector Figure</h3>
-<p>31 cm collectible figure</p>
-<div class="price">₹1,999</div>
-<div class="seller">Seller: Baka Store</div>
-<div class="stock unknown">AVAILABILITY UNVERIFIED</div>
-<span class="stock-note">Stock not yet checked</span>
-<a class="deal" href="https://bakastore.in/product-category/series-franchises/" target="_blank" rel="noopener">VIEW STORE ↗</a>
-</div>
-</article>
-
-<article class="card" data-anime="Demon Slayer">
-<div class="art">🌸</div>
-<div class="info">
-<div class="category">DEMON SLAYER · ACCESSORY</div>
-<h3>Demon Slayer Keychain</h3>
-<p>Anime-themed keychain</p>
-<div class="price">₹276</div>
-<div class="seller">Seller: Flipkart</div>
-<div class="stock unknown">AVAILABILITY UNVERIFIED</div>
-<span class="stock-note">Stock not yet checked</span>
-<a class="deal" href="https://www.flipkart.com/search?q=demon+slayer+keychain" target="_blank" rel="noopener">FIND LISTING ↗</a>
-</div>
-</article>
-
-<article class="card" data-anime="Naruto">
-<div class="art">
-<img loading="lazy" src="https://cdn.shopify.com/s/files/1/0687/7413/3934/files/E4EE1A01-04B9-46EC-8203-3AEEA2F58E5C.png?v=1783897576&width=800" alt="Naruto chibi mystery box figure" onerror="this.parentElement.textContent='🍥'">
-</div>
-<div class="info">
-<div class="category">NARUTO · MYSTERY FIGURE</div>
-<h3>Naruto Chibi Mystery Box</h3>
-<p>One randomly selected 6.5 cm mini figure</p>
-<div class="price">₹149</div>
-<div class="seller">Seller: Action Nook</div>
-<div class="stock unknown">AVAILABILITY UNVERIFIED</div>
-<span class="stock-note">Stock not yet checked</span>
-<a class="deal" href="https://actionnook.in/product/naruto-chibi-mystery-box-figures-set-6-5-cm-premium-mini-anime-collectibles" target="_blank" rel="noopener">VIEW DEAL ↗</a>
-</div>
-</article>
-
-<article class="card" data-anime="Demon Slayer">
-<div class="art">
-<img loading="lazy" src="https://cdn.shopify.com/s/files/1/0687/7413/3934/files/138FB3B1-B821-4807-B7A0-6BE915358502.png?v=1793712441&width=800" alt="Demon Slayer chibi figure set" onerror="this.parentElement.textContent='🌸'">
-</div>
-<div class="info">
-<div class="category">DEMON SLAYER · FIGURE SET</div>
-<h3>Demon Slayer Chibi Set of 6</h3>
-<p>Six character mini-figures</p>
-<div class="price">₹1,999</div>
-<div class="seller">Seller: Action Nook</div>
-<div class="stock unknown">AVAILABILITY UNVERIFIED</div>
-<span class="stock-note">Stock not yet checked</span>
-<a class="deal" href="https://actionnook.in/product/demon-slayer-chibi-anime-figure-set-of-6-kimetsu-no-yaiba" target="_blank" rel="noopener">VIEW DEAL ↗</a>
-</div>
-</article>
-
-<article class="card" data-anime="Demon Slayer">
-<div class="art">🎋</div>
-<div class="info">
-<div class="category">DEMON SLAYER · FIGURE</div>
-<h3>Nezuko Kamado Figure</h3>
-<p>15 cm PVC collectible with display base</p>
-<div class="price">₹225</div>
-<div class="seller">Seller: Action Nook</div>
-<div class="stock unknown">AVAILABILITY UNVERIFIED</div>
-<span class="stock-note">Stock not yet checked</span>
-<a class="deal" href="https://actionnook.in/product/nezuko-kamado-action-figure-demon-slayer-15cm-pvc-anime-collectible" target="_blank" rel="noopener">VIEW DEAL ↗</a>
-</div>
-</article>
-
-<article class="card" data-anime="Dragon Ball Z">
-<div class="art">
-<img loading="lazy" src="https://cdn.shopify.com/s/files/1/0687/7413/3934/files/43A858A4-C2C0-40DE-AA28-91FCDF5E061E.png?v=1787695666&width=800" alt="Son Gohan collectible figure" onerror="this.parentElement.textContent='⚡'">
-</div>
-<div class="info">
-<div class="category">DRAGON BALL Z · FIGURE</div>
-<h3>Super Saiyan 2 Son Gohan</h3>
-<p>Premium collectible with interchangeable head</p>
-<div class="price">₹2,599</div>
-<div class="seller">Seller: Action Nook</div>
-<div class="stock unknown">AVAILABILITY UNVERIFIED</div>
-<span class="stock-note">Stock not yet checked</span>
-<a class="deal" href="https://actionnook.in/product/dragon-ball-z-super-saiyan-2-son-gohan-premium-collectible-figure-with-interchangeable-head-27-cm" target="_blank" rel="noopener">VIEW DEAL ↗</a>
-</div>
-</article>
-
-<article class="card" data-anime="Dragon Ball Z">
-<div class="art">
-<img loading="lazy" src="https://cdn.shopify.com/s/files/1/0687/7413/3934/files/IMG-9265.png?v=1788031480&width=800" alt="Super Saiyan God Goku figure" onerror="this.parentElement.textContent='🔥'">
-</div>
-<div class="info">
-<div class="category">DRAGON BALL Z · LED FIGURE</div>
-<h3>Super Saiyan God Goku</h3>
-<p>35 cm collectible with LED display base</p>
-<div class="price">₹3,299</div>
-<div class="seller">Seller: Action Nook</div>
-<div class="stock unknown">AVAILABILITY UNVERIFIED</div>
-<span class="stock-note">Stock not yet checked</span>
-<a class="deal" href="https://actionnook.in/product/dragon-ball-z-super-saiyan-god-goku-led-premium-collectible-figure-35-cm" target="_blank" rel="noopener">VIEW DEAL ↗</a>
-</div>
-</article>
-
-<article class="card" data-anime="Dragon Ball Z">
-<div class="art">
-<img loading="lazy" src="https://cdn.shopify.com/s/files/1/0687/7413/3934/files/8736A4E2-BC66-41EB-87F9-D63C718EDE0A.png?v=1787695723&width=800" alt="Super Saiyan Vegeta figure" onerror="this.parentElement.textContent='💥'">
-</div>
-<div class="info">
-<div class="category">DRAGON BALL Z · FIGURE</div>
-<h3>Super Saiyan Vegeta</h3>
-<p>35 cm premium collectible figure</p>
-<div class="price">₹2,999</div>
-<div class="seller">Seller: Action Nook</div>
-<div class="stock unknown">AVAILABILITY UNVERIFIED</div>
-<span class="stock-note">Stock not yet checked</span>
-<a class="deal" href="https://actionnook.in/product/premium-dragon-ball-z-super-saiyan-vegeta-collectible-figure-35-cm-anime-statue" target="_blank" rel="noopener">VIEW DEAL ↗</a>
-</div>
-</article>
-
-<article class="card" data-anime="One Piece">
-<div class="art">
-<img loading="lazy" src="https://cdn.shopify.com/s/files/1/0687/7413/3934/files/0F219AB5-35EA-42AC-A934-1B161D16EFE9.png?v=1787695779&width=800" alt="Gear 5 Luffy figure" onerror="this.parentElement.textContent='☠️'">
-</div>
-<div class="info">
-<div class="category">ONE PIECE · FIGURE</div>
-<h3>Gear 5 Luffy Premium Figure</h3>
-<p>40 cm collectible display figure</p>
-<div class="price">₹3,499</div>
-<div class="seller">Seller: Action Nook</div>
-<div class="stock unknown">AVAILABILITY UNVERIFIED</div>
-<span class="stock-note">Stock not yet checked</span>
-<a class="deal" href="https://actionnook.in/product/gear-5-luffy-one-piece-premium-figure-40cm-action-nook" target="_blank" rel="noopener">VIEW DEAL ↗</a>
-</div>
-</article>
-
-<article class="card" data-anime="One Piece">
-<div class="art">
-<img loading="lazy" src="https://cdn.shopify.com/s/files/1/0687/7413/3934/files/DC76DFDB-D794-405A-9244-5DDEC1E16042.png?v=1790075508&width=800" alt="Sanji figure" onerror="this.parentElement.textContent='🔥'">
-</div>
-<div class="info">
-<div class="category">ONE PIECE · FIGURE</div>
-<h3>Sanji Kicking Flame Attack</h3>
-<p>15 cm collectible with flame-effect display</p>
-<div class="price">₹599</div>
-<div class="seller">Seller: Action Nook</div>
-<div class="stock unknown">AVAILABILITY UNVERIFIED</div>
-<span class="stock-note">Stock not yet checked</span>
-<a class="deal" href="https://actionnook.in/product/sanji-kicking-flame-attack-15-cm-one-piece-premium-anime-collectible-figure-statue" target="_blank" rel="noopener">VIEW DEAL ↗</a>
-</div>
-</article>
-
-</div>
+<div class="grid" id="grid"></div>
 
 <p class="disclaimer">
-Prices were collected from retailer listings during research on 16 December 2026. They may change, and availability can change without notice. Stock labels are unverified until checked against the retailer's current listing. Action Nook lists a ₹499 minimum order. Always check the retailer's final price, shipping, stock and terms before ordering. NAKAMA DISTRICT is an independent merchandise discovery platform and is not affiliated with these stores.
+Prices are catalogue snapshots from retailer listings researched on 16 December 2026. They may change. Stock labels are unverified until checked against the retailer's current listing. Action Nook lists a ₹499 minimum order. Always check the retailer's final price, shipping, stock and terms before ordering. NAKAMA DISTRICT is an independent merchandise discovery platform and is not affiliated with these stores.
 </p>
+</section>
 
-<section id="about">
+<section class="content-section" id="about">
+<div class="about-box">
 <div class="eyebrow">OUR WORLD</div>
 <h2>Built for the fandom.</h2>
-<p class="muted">One place to discover anime merchandise from specialist stores and mainstream marketplaces.</p>
+<p class="muted">One place to discover anime merchandise from specialist stores and mainstream marketplaces. We're here to help fans find their next favourite collectible.</p>
+</div>
 </section>
+
 </main>
 
-<footer>© 2026 NAKAMA DISTRICT · WELCOME TO THE UNDERGROUND.</footer>
+<footer>
+<span>© 2026 NAKAMA DISTRICT · WELCOME TO THE UNDERGROUND.</span>
+<span>DISCOVER YOUR NEXT FAVOURITE.</span>
+</footer>
 
 <script>
+const products=[
+{
+anime:"Naruto",category:"NARUTO · FIGURE",name:"Itachi Uchiha Akatsuki Figure",
+description:"16 cm collectible figure",price:899,seller:"Baka Store",emoji:"🍥",
+image:"https://bakastore.in/wp-content/uploads/2026/12/gzy-000291-1.jpg",
+url:"https://bakastore.in/product/itachi-uchiha-akatsuki-action-figure-naruto-006/"
+},
+{
+anime:"One Piece",category:"ONE PIECE · FIGURE",name:"Roronoa Zoro Figure",
+description:"Anime collectible figure",price:1499,seller:"Baka Store",emoji:"☠️",
+image:"https://bakastore.in/wp-content/uploads/2026/12/roronoa-zoro-three-sword-style-collector-figure-one-piece-20-5-cm-1.jpg",
+url:"https://bakastore.in/product-category/series-franchises/"
+},
+{
+anime:"Jujutsu Kaisen",category:"JUJUTSU KAISEN · FIGURE",name:"Gojo Satoru Collector Figure",
+description:"31 cm collectible figure",price:1999,seller:"Baka Store",emoji:"👁️",
+image:"https://bakastore.in/wp-content/uploads/2026/12/gojo-satoru-collector-figure-jujutsu-kaisen-31-cm-1.jpg",
+url:"https://bakastore.in/product-category/series-franchises/"
+},
+{
+anime:"Demon Slayer",category:"DEMON SLAYER · ACCESSORY",name:"Demon Slayer Keychain",
+description:"Anime-themed keychain",price:276,seller:"Flipkart",emoji:"🌸",
+url:"https://www.flipkart.com/search?q=demon+slayer+keychain"
+},
+{
+anime:"Naruto",category:"NARUTO · MYSTERY FIGURE",name:"Naruto Chibi Mystery Box",
+description:"One randomly selected 6.5 cm mini figure",price:149,seller:"Action Nook",emoji:"🍥",
+image:"https://cdn.shopify.com/s/files/1/0687/7413/3934/files/E4EE1A01-04B9-46EC-8203-3AEEA2F58E5C.png?v=1783897576&width=800",
+url:"https://actionnook.in/product/naruto-chibi-mystery-box-figures-set-6-5-cm-premium-mini-anime-collectibles"
+},
+{
+anime:"Demon Slayer",category:"DEMON SLAYER · FIGURE SET",name:"Demon Slayer Chibi Set of 6",
+description:"Six character mini-figures",price:1999,seller:"Action Nook",emoji:"🌸",
+image:"https://cdn.shopify.com/s/files/1/0687/7413/3934/files/138FB3B1-B821-4807-B7A0-6BE915358502.png?v=1793712441&width=800",
+url:"https://actionnook.in/product/demon-slayer-chibi-anime-figure-set-of-6-kimetsu-no-yaiba"
+},
+{
+anime:"Demon Slayer",category:"DEMON SLAYER · FIGURE",name:"Nezuko Kamado Figure",
+description:"15 cm PVC collectible with display base",price:225,seller:"Action Nook",emoji:"🎋",
+url:"https://actionnook.in/product/nezuko-kamado-action-figure-demon-slayer-15cm-pvc-anime-collectible"
+},
+{
+anime:"Dragon Ball Z",category:"DRAGON BALL Z · FIGURE",name:"Super Saiyan 2 Son Gohan",
+description:"Premium collectible with interchangeable head",price:2599,seller:"Action Nook",emoji:"⚡",
+image:"https://cdn.shopify.com/s/files/1/0687/7413/3934/files/43A858A4-C2C0-40DE-AA28-91FCDF5E061E.png?v=1787695666&width=800",
+url:"https://actionnook.in/product/dragon-ball-z-super-saiyan-2-son-gohan-premium-collectible-figure-with-interchangeable-head-27-cm"
+},
+{
+anime:"Dragon Ball Z",category:"DRAGON BALL Z · LED FIGURE",name:"Super Saiyan God Goku",
+description:"35 cm collectible with LED display base",price:3299,seller:"Action Nook",emoji:"🔥",
+image:"https://cdn.shopify.com/s/files/1/0687/7413/3934/files/IMG-9265.png?v=1788031480&width=800",
+url:"https://actionnook.in/product/dragon-ball-z-super-saiyan-god-goku-led-premium-collectible-figure-35-cm"
+},
+{
+anime:"Dragon Ball Z",category:"DRAGON BALL Z · FIGURE",name:"Super Saiyan Vegeta",
+description:"35 cm premium collectible figure",price:2999,seller:"Action Nook",emoji:"💥",
+image:"https://cdn.shopify.com/s/files/1/0687/7413/3934/files/8736A4E2-BC66-41EB-87F9-D63C718EDE0A.png?v=1787695723&width=800",
+url:"https://actionnook.in/product/premium-dragon-ball-z-super-saiyan-vegeta-collectible-figure-35-cm-anime-statue"
+},
+{
+anime:"One Piece",category:"ONE PIECE · FIGURE",name:"Gear 5 Luffy Premium Figure",
+description:"40 cm collectible display figure",price:3499,seller:"Action Nook",emoji:"☠️",
+image:"https://cdn.shopify.com/s/files/1/0687/7413/3934/files/0F219AB5-35EA-42AC-A934-1B161D16EFE9.png?v=1787695779&width=800",
+url:"https://actionnook.in/product/gear-5-luffy-one-piece-premium-figure-40cm-action-nook"
+},
+{
+anime:"One Piece",category:"ONE PIECE · FIGURE",name:"Sanji Kicking Flame Attack",
+description:"15 cm collectible with flame-effect display",price:599,seller:"Action Nook",emoji:"🔥",
+image:"https://cdn.shopify.com/s/files/1/0687/7413/3934/files/DC76DFDB-D794-405A-9244-5DDEC1E16042.png?v=1790075508&width=800",
+url:"https://actionnook.in/product/sanji-kicking-flame-attack-15-cm-one-piece-premium-anime-collectible-figure-statue"
+}
+];
+
 let selected="all";
-const buttons=document.querySelectorAll(".filters button");
 const grid=document.getElementById("grid");
 const search=document.getElementById("search");
 const sort=document.getElementById("sort");
 const count=document.getElementById("count");
-const originalCards=Array.from(grid.querySelectorAll(".card"));
+const buttons=document.querySelectorAll(".filters button");
 
-function getPrice(card){
-return Number(card.querySelector(".price").textContent.replace(/[^\d]/g,""));
+function money(value){
+return "₹"+value.toLocaleString("en-IN");
 }
 
-function sortProducts(){
+function productCard(p){
+const art=p.image
+?`<img loading="lazy" src="${p.image}" alt="${p.name}" onerror="this.parentElement.textContent='${p.emoji}'">`
+:p.emoji;
+
+return `
+<article class="card" data-anime="${p.anime}">
+<div class="art">${art}</div>
+<div class="info">
+<div class="category">${p.category}</div>
+<h3>${p.name}</h3>
+<p>${p.description}</p>
+<div class="price">${money(p.price)}</div>
+<div class="seller">Seller: ${p.seller}</div>
+<div class="stock unknown">AVAILABILITY UNVERIFIED</div>
+<span class="stock-note">Stock not yet checked</span>
+<a class="deal" href="${p.url}" target="_blank" rel="noopener">VIEW DEAL ↗</a>
+</div>
+</article>`;
+}
+
+function featureCard(p){
+const art=p.image
+?`<img loading="lazy" src="${p.image}" alt="${p.name}" onerror="this.parentElement.textContent='${p.emoji}'">`
+:p.emoji;
+
+return `
+<a class="feature-card" href="${p.url}" target="_blank" rel="noopener">
+<div class="feature-art">${art}</div>
+<div class="feature-info">
+<small>${p.anime.toUpperCase()}</small>
+<h3>${p.name}</h3>
+<p>${p.seller}</p>
+<div class="feature-price">${money(p.price)}</div>
+</div>
+</a>`;
+}
+
+function renderHighlights(){
+document.getElementById("featuredGrid").innerHTML=
+[products[0],products[2],products[10],products[8]].map(featureCard).join("");
+
+document.getElementById("freshGrid").innerHTML=
+[products[4],products[5],products[6],products[11]].map(featureCard).join("");
+}
+
+function renderProducts(){
+const q=search.value.toLowerCase().trim();
+let visible=products.filter(p=>{
+const matchesAnime=selected==="all"||p.anime===selected;
+const matchesText=(p.name+" "+p.description+" "+p.anime+" "+p.seller).toLowerCase().includes(q);
+return matchesAnime&&matchesText;
+});
+
 const mode=sort.value;
-let cards=Array.from(grid.querySelectorAll(".card"));
+if(mode==="low")visible.sort((a,b)=>a.price-b.price);
+if(mode==="high")visible.sort((a,b)=>b.price-a.price);
+if(mode==="az")visible.sort((a,b)=>a.name.localeCompare(b.name));
 
-if(mode==="featured"){
-cards.sort((a,b)=>originalCards.indexOf(a)-originalCards.indexOf(b));
-}else if(mode==="low"){
-cards.sort((a,b)=>getPrice(a)-getPrice(b));
-}else if(mode==="high"){
-cards.sort((a,b)=>getPrice(b)-getPrice(a));
-}else if(mode==="az"){
-cards.sort((a,b)=>a.querySelector("h3").textContent.localeCompare(b.querySelector("h3").textContent));
+grid.innerHTML=visible.length
+?visible.map(productCard).join("")
+:`<div class="empty">No matching products found. Try another search.</div>`;
+
+count.textContent="SHOWING "+visible.length+" PRODUCT"+(visible.length===1?"":"S");
 }
 
-cards.forEach(card=>grid.appendChild(card));
+function filterProducts(){
+renderProducts();
+}
+
+function chooseAnime(anime){
+selected=anime;
+buttons.forEach(b=>b.classList.toggle("active",b.dataset.filter===anime));
+search.value="";
+renderProducts();
 }
 
 buttons.forEach(button=>{
 button.addEventListener("click",()=>{
 selected=button.dataset.filter;
 buttons.forEach(b=>b.classList.toggle("active",b===button));
-filterProducts();
+renderProducts();
 });
 });
 
-function filterProducts(){
-const q=search.value.toLowerCase().trim();
-let visible=0;
-
-document.querySelectorAll(".card").forEach(card=>{
-const matchesAnime=selected==="all"||card.dataset.anime===selected;
-const matchesText=card.innerText.toLowerCase().includes(q);
-const show=matchesAnime&&matchesText;
-
-card.style.display=show?"":"none";
-if(show)visible++;
-});
-
-count.textContent="SHOWING "+visible+" PRODUCT"+(visible===1?"":"S");
-
-let empty=document.getElementById("empty");
-
-if(!visible){
-if(!empty){
-empty=document.createElement("div");
-empty.id="empty";
-empty.className="empty";
-grid.appendChild(empty);
-}
-empty.textContent="No matching products found. Try another search.";
-}else if(empty){
-empty.remove();
-}
-
-sortProducts();
-}
-
-sort.addEventListener("change",sortProducts);
-
+search.addEventListener("input",renderProducts);
 search.addEventListener("keydown",e=>{
-if(e.key==="Enter")filterProducts();
+if(e.key==="Enter"){
+renderProducts();
+document.getElementById("products").scrollIntoView({behavior:"smooth"});
+}
 });
 
-filterProducts();
+sort.addEventListener("change",renderProducts);
+
+renderHighlights();
+renderProducts();
 </script>
 
 </body>
