@@ -14,7 +14,7 @@ a{color:inherit;text-decoration:none}
 header{padding:19px 7%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #302438;background:#0c0a11;position:sticky;top:0;z-index:10}
 .logo{font-size:19px;font-weight:900;letter-spacing:2px}
 .logo span{color:#b58aff}
-nav{display:flex;gap:23px}
+nav{display:flex;gap:22px}
 nav a{color:#bbb;font-size:11px;letter-spacing:1px}
 nav a:hover{color:#c9a4ff}
 .hero{text-align:center;padding:90px 20px 75px;background:radial-gradient(ellipse at 50% 0%,#51236d,#21122d 38%,#09080d 78%);border-bottom:1px solid #302438}
@@ -31,17 +31,17 @@ h1 span{color:#b58aff}
 .suggestion{display:flex;justify-content:space-between;gap:12px;padding:13px 16px;border-bottom:1px solid #302438;cursor:pointer}
 .suggestion:last-child{border-bottom:0}
 .suggestion:hover{background:#30203e}
-.suggestion small{color:#b58aff;font-size:10px;letter-spacing:1px}
+.suggestion small{color:#b58aff;font-size:10px;letter-spacing:1px;white-space:nowrap}
 .suggestion strong{font-size:13px}
 .hero-note{font-size:10px!important;letter-spacing:2px;color:#8e7d9c!important;margin-top:25px}
 main{padding:0 7%}
-section{padding:60px 0;border-bottom:1px solid #28212f}
+section{padding:58px 0;border-bottom:1px solid #28212f}
 h2{font-size:29px;margin:10px 0}
 .muted{color:#999;font-size:13px;line-height:1.7}
-.anime-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:13px;margin-top:25px}
-.anime-tile{min-height:180px;display:flex;flex-direction:column;justify-content:end;padding:17px;border:1px solid #40304b;border-radius:9px;position:relative;overflow:hidden;background:linear-gradient(145deg,#382044,#17111e);background-size:cover;background-position:center;transition:.2s}
+.anime-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:13px;margin-top:25px}
+.anime-tile{min-height:165px;display:flex;flex-direction:column;justify-content:end;padding:17px;border:1px solid #40304b;border-radius:9px;position:relative;overflow:hidden;background:linear-gradient(145deg,#382044,#17111e);background-size:cover;background-position:center;transition:.2s}
 .anime-tile:before{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#09080df5,#09080d22)}
-.anime-tile:hover{transform:translateY(-4px);border-color:#b58aff}
+.anime-tile:hover,.category-tile:hover{transform:translateY(-4px);border-color:#b58aff}
 .anime-tile strong,.anime-tile small{position:relative}
 .anime-tile strong{font-size:14px;letter-spacing:1px}
 .anime-tile small{color:#e0d3eb;font-size:10px;margin-top:6px}
@@ -50,6 +50,11 @@ h2{font-size:29px;margin:10px 0}
 .jjk{background-image:url('https://bakastore.in/wp-content/uploads/2026/12/gojo-satoru-collector-figure-jujutsu-kaisen-31-cm-1.jpg')}
 .demon{background-image:url('https://cdn.shopify.com/s/files/1/0687/7413/3934/files/138FB3B1-B821-4807-B7A0-6BE915358502.png?v=1793712441&width=800')}
 .dbz{background-image:url('https://cdn.shopify.com/s/files/1/0687/7413/3934/files/43A858A4-C2C0-40DE-AA28-91FCDF5E061E.png?v=1787695666&width=800')}
+.category-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:13px;margin-top:25px}
+.category-tile{min-height:125px;padding:18px;border:1px solid #40304b;border-radius:9px;background:linear-gradient(145deg,#21172c,#111018);display:flex;flex-direction:column;justify-content:space-between;transition:.2s}
+.category-icon{font-size:25px}
+.category-tile strong{font-size:13px}
+.category-tile small{color:#a99bb8;font-size:10px}
 .toolbar{display:flex;justify-content:space-between;align-items:center;gap:15px;margin:25px 0}
 .count{font-size:12px;color:#aaa}
 .sort{background:#17131e;color:#eee;border:1px solid #624578;padding:11px;border-radius:6px}
@@ -64,14 +69,21 @@ h2{font-size:29px;margin:10px 0}
 .info p{font-size:12px;color:#aaa;line-height:1.5;min-height:32px}
 .price{font-size:19px;font-weight:bold;margin:13px 0}
 .seller{font-size:11px;color:#a99bb8;margin-bottom:13px}
+.stock{font-size:10px;color:#b9adbf;margin:0 0 12px}
 .deal{display:block;text-align:center;background:#b58aff;color:#160d20;padding:12px;font-size:11px;font-weight:bold}
 .empty{grid-column:1/-1;padding:30px;text-align:center;color:#aaa;background:#15121c;border:1px solid #30283a;border-radius:9px}
 .disclaimer{font-size:11px;color:#82798d;margin-top:25px;line-height:1.8}
 .about-box{padding:30px;border:1px solid #40304b;border-radius:10px;background:linear-gradient(120deg,#21132d,#111018)}
 footer{border-top:1px solid #302438;padding:30px 7%;color:#888;font-size:11px;display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
-@media(max-width:1000px){.grid{grid-template-columns:repeat(3,1fr)}.anime-grid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:1000px){.grid{grid-template-columns:repeat(3,1fr)}}
 @media(max-width:700px){.grid{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:520px){header{padding:16px 5%}.logo{font-size:15px}nav{gap:10px}nav a{font-size:9px}.hero{padding:70px 16px}h1{letter-spacing:-3px}main{padding:0 5%}section{padding:43px 0}.anime-grid{grid-template-columns:repeat(2,1fr)}.anime-tile{min-height:135px}.grid{gap:10px}.art{height:150px}.info{padding:11px}.toolbar{align-items:stretch;flex-direction:column}.sort{width:100%}}
+@media(max-width:520px){
+ header{padding:16px 5%}.logo{font-size:15px}nav{gap:10px}nav a{font-size:9px}
+ .hero{padding:70px 16px}h1{letter-spacing:-3px}main{padding:0 5%}
+ section{padding:43px 0}.anime-grid,.category-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .anime-tile{min-height:135px}.grid{gap:10px}.art{height:150px}.info{padding:11px}
+ .toolbar{align-items:stretch;flex-direction:column}.sort{width:100%}
+}
 </style>
 </head>
 <body>
@@ -79,6 +91,7 @@ footer{border-top:1px solid #302438;padding:30px 7%;color:#888;font-size:11px;di
 <a href="index.html" class="logo">NAKAMA <span>DISTRICT.</span></a>
 <nav>
 <a href="#universes">ANIME</a>
+<a href="#categories">CATEGORIES</a>
 <a href="#products">DISCOVER</a>
 <a href="#about">ABOUT</a>
 </nav>
@@ -87,10 +100,10 @@ footer{border-top:1px solid #302438;padding:30px 7%;color:#888;font-size:11px;di
 <section class="hero">
 <div class="tag">NOT JUST MERCH. IT'S CULTURE.</div>
 <h1>YOUR FANDOM.<br><span>YOUR DISTRICT.</span></h1>
-<p>Discover anime figures, collectibles and hidden gems<br>from stores across the internet.</p>
+<p>Discover anime figures, collectibles and hidden gems<br>from stores across India.</p>
 <div class="search-wrap">
 <div class="search">
-<input id="search" autocomplete="off" placeholder="Search an anime, character or product...">
+<input id="search" autocomplete="off" placeholder="Search an anime, character, category or product...">
 <button id="searchButton">SEARCH</button>
 </div>
 <div class="suggestions" id="suggestions"></div>
@@ -109,6 +122,24 @@ footer{border-top:1px solid #302438;padding:30px 7%;color:#888;font-size:11px;di
 <a class="anime-tile jjk" href="anime.html?anime=Jujutsu%20Kaisen"><strong>JUJUTSU KAISEN</strong><small>CURSED ENERGY ↗</small></a>
 <a class="anime-tile demon" href="anime.html?anime=Demon%20Slayer"><strong>DEMON SLAYER</strong><small>THE CORPS ↗</small></a>
 <a class="anime-tile dbz" href="anime.html?anime=Dragon%20Ball%20Z"><strong>DRAGON BALL Z</strong><small>POWER UP ↗</small></a>
+<a class="anime-tile" href="anime.html?anime=Attack%20on%20Titan"><strong>ATTACK ON TITAN</strong><small>THE SURVEY CORPS ↗</small></a>
+<a class="anime-tile" href="anime.html?anime=Haikyuu%21%21"><strong>HAIKYUU!!</strong><small>FLY HIGH ↗</small></a>
+</div>
+</section>
+
+<section id="categories">
+<div class="eyebrow">SHOP YOUR WAY</div>
+<h2>Explore the Categories.</h2>
+<p class="muted">From shelf pieces to everyday fandom gear.</p>
+<div class="category-grid">
+<a class="category-tile" href="anime.html?category=Figurines"><span class="category-icon">🗿</span><strong>Figurines</strong><small>Figures & collectibles ↗</small></a>
+<a class="category-tile" href="anime.html?category=Keychains"><span class="category-icon">🔑</span><strong>Keychains</strong><small>Charms & bag tags ↗</small></a>
+<a class="category-tile" href="anime.html?category=Apparel"><span class="category-icon">👕</span><strong>Apparel</strong><small>Tees & clothing ↗</small></a>
+<a class="category-tile" href="anime.html?category=Posters%20%26%20Prints"><span class="category-icon">🖼️</span><strong>Posters & Prints</strong><small>Wall art & prints ↗</small></a>
+<a class="category-tile" href="anime.html?category=Pins%20%26%20Stickers"><span class="category-icon">📌</span><strong>Pins & Stickers</strong><small>Badges & stickers ↗</small></a>
+<a class="category-tile" href="anime.html?category=Plushies"><span class="category-icon">🧸</span><strong>Plushies</strong><small>Soft toys & plush ↗</small></a>
+<a class="category-tile" href="anime.html?category=Desk%20Collectibles"><span class="category-icon">💡</span><strong>Desk Collectibles</strong><small>Desk display pieces ↗</small></a>
+<a class="category-tile" href="anime.html?category=Mystery%20Boxes"><span class="category-icon">🎁</span><strong>Mystery Boxes</strong><small>Surprise collectibles ↗</small></a>
 </div>
 </section>
 
@@ -126,7 +157,7 @@ footer{border-top:1px solid #302438;padding:30px 7%;color:#888;font-size:11px;di
 </select>
 </div>
 <div class="grid" id="grid"></div>
-<p class="disclaimer">Prices are catalogue snapshots and may change. Stock labels are not live updates. Always confirm the final price and stock on the retailer's website. NAKAMA DISTRICT is an independent merchandise discovery platform.</p>
+<p class="disclaimer">Prices are catalogue snapshots and may change. Stock information is based on the retailer listing when checked and is not live. Always confirm the final price, size, shipping and availability on the retailer's website. NAKAMA DISTRICT is an independent merchandise discovery platform.</p>
 </section>
 
 <section id="about">
@@ -137,6 +168,7 @@ footer{border-top:1px solid #302438;padding:30px 7%;color:#888;font-size:11px;di
 </div>
 </section>
 </main>
+
 <footer>
 <span>© 2026 NAKAMA DISTRICT · WELCOME TO THE UNDERGROUND.</span>
 <span>DISCOVER YOUR NEXT FAVOURITE.</span>
@@ -151,80 +183,97 @@ const grid=document.getElementById("grid");
 const count=document.getElementById("count");
 const sort=document.getElementById("sort");
 
-const animeOptions=["Naruto","One Piece","Jujutsu Kaisen","Demon Slayer","Dragon Ball Z"];
-const characterOptions=[
-{label:"Itachi Uchiha",anime:"Naruto"},
-{label:"Naruto Uzumaki",anime:"Naruto"},
-{label:"Roronoa Zoro",anime:"One Piece"},
-{label:"Monkey D. Luffy",anime:"One Piece"},
-{label:"Sanji",anime:"One Piece"},
-{label:"Gojo Satoru",anime:"Jujutsu Kaisen"},
-{label:"Nezuko Kamado",anime:"Demon Slayer"},
-{label:"Son Gohan",anime:"Dragon Ball Z"},
-{label:"Goku",anime:"Dragon Ball Z"},
-{label:"Vegeta",anime:"Dragon Ball Z"}
+const categories=[
+"Figurines","Keychains","Apparel","Posters & Prints",
+"Pins & Stickers","Plushies","Desk Collectibles","Mystery Boxes"
 ];
-const productOptions=products.map(p=>({label:p.name,type:"product",id:p.id}));
+
+const animeOptions=[...new Set(products.map(p=>p.anime).filter(Boolean))];
+const characterOptions=[...new Set(products.map(p=>p.character).filter(Boolean))];
 
 function money(n){return "₹"+Number(n).toLocaleString("en-IN")}
+function safe(value){
+return String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+function getOffer(p){return (p.offers||[]).find(o=>Number(o.price)>0)||(p.offers||[])[0]}
 function productCard(p){
-const offer=p.offers&&p.offers[0];
+const offer=getOffer(p);
+const price=offer&&Number(offer.price)>0?money(offer.price):"Price unavailable";
+const stock=offer?.stock||"Check retailer";
 return `<article class="card">
 <a href="product.html?id=${encodeURIComponent(p.id)}">
-<div class="art">${p.image?`<img loading="lazy" src="${p.image}" alt="">`:"🎌"}</div>
-<div class="info"><div class="category">${p.anime.toUpperCase()}</div>
-<h3>${p.name}</h3><p>${p.description||""}</p>
-<div class="price">${offer?money(offer.price):"Price unavailable"}</div>
-<div class="seller">${offer?offer.store:"No retailer listed"}</div></div>
-</a><a class="deal" href="product.html?id=${encodeURIComponent(p.id)}">VIEW PRODUCT & COMPARE ↗</a>
+<div class="art">${p.image?`<img loading="lazy" src="${safe(p.image)}" alt="${safe(p.name)}">`:"🎌"}</div>
+<div class="info">
+<div class="category">${safe(p.category||"ANIME MERCH").toUpperCase()}</div>
+<h3>${safe(p.name)}</h3>
+<p>${safe(p.description||"")}</p>
+<div class="price">${price}</div>
+<div class="seller">${safe(offer?.store||"No retailer listed")}</div>
+<div class="stock">${safe(stock)}</div>
+</div>
+</a>
+<a class="deal" href="product.html?id=${encodeURIComponent(p.id)}">VIEW PRODUCT & COMPARE ↗</a>
 </article>`;
 }
 function render(){
 let list=[...products];
 const q=search.value.trim().toLowerCase();
-if(q)list=list.filter(p=>(p.name+" "+p.description+" "+p.anime).toLowerCase().includes(q));
-if(sort.value==="low")list.sort((a,b)=>(a.offers?.[0]?.price||Infinity)-(b.offers?.[0]?.price||Infinity));
-if(sort.value==="high")list.sort((a,b)=>(b.offers?.[0]?.price||0)-(a.offers?.[0]?.price||0));
+if(q){
+list=list.filter(p=>{
+const text=[
+p.name,p.description,p.anime,p.character,p.category,
+...(p.categories||[]),...(p.tags||[])
+].join(" ").toLowerCase();
+return text.includes(q);
+});
+}
+if(sort.value==="low")list.sort((a,b)=>(getOffer(a)?.price||Infinity)-(getOffer(b)?.price||Infinity));
+if(sort.value==="high")list.sort((a,b)=>(getOffer(b)?.price||0)-(getOffer(a)?.price||0));
 if(sort.value==="az")list.sort((a,b)=>a.name.localeCompare(b.name));
 grid.innerHTML=list.length?list.map(productCard).join(""):'<div class="empty">No matching products. Try another search.</div>';
 count.textContent="SHOWING "+list.length+" PRODUCT"+(list.length===1?"":"S");
 }
 function goTo(option){
 if(option.type==="anime")location.href="anime.html?anime="+encodeURIComponent(option.label);
-else if(option.type==="character")location.href="anime.html?anime="+encodeURIComponent(option.anime)+"&q="+encodeURIComponent(option.label);
+else if(option.type==="character")location.href="anime.html?character="+encodeURIComponent(option.label);
+else if(option.type==="category")location.href="anime.html?category="+encodeURIComponent(option.label);
 else if(option.type==="product")location.href="product.html?id="+encodeURIComponent(option.id);
-else location.href="anime.html?q="+encodeURIComponent(option.label);
 }
 function showSuggestions(){
 const q=search.value.trim().toLowerCase();
-if(!q){suggestions.classList.remove("show");return}
+if(!q){suggestions.classList.remove("show");suggestions.innerHTML="";return}
 const matches=[
 ...animeOptions.filter(x=>x.toLowerCase().includes(q)).map(label=>({label,type:"anime"})),
-...characterOptions.filter(x=>x.label.toLowerCase().includes(q)).map(x=>({...x,type:"character"})),
-...productOptions.filter(x=>x.label.toLowerCase().includes(q))
-].slice(0,8);
-suggestions.innerHTML=matches.length?matches.map((x,i)=>`<div class="suggestion" data-index="${i}"><strong>${x.label}</strong><small>${x.type==="anime"?"ANIME":x.type==="character"?"CHARACTER":"PRODUCT"}</small></div>`).join(""):'<div class="suggestion"><strong>No suggestions found</strong></div>';
+...characterOptions.filter(x=>x.toLowerCase().includes(q)).map(label=>({label,type:"character"})),
+...categories.filter(x=>x.toLowerCase().includes(q)).map(label=>({label,type:"category"})),
+...products.filter(p=>p.name.toLowerCase().includes(q)).map(p=>({label:p.name,type:"product",id:p.id}))
+].filter((x,i,a)=>a.findIndex(y=>y.type===x.type&&y.label===x.label)===i).slice(0,9);
+suggestions.innerHTML=matches.length?matches.map((x,i)=>`<div class="suggestion" data-index="${i}"><strong>${safe(x.label)}</strong><small>${x.type.toUpperCase()}</small></div>`).join(""):'<div class="suggestion"><strong>No suggestions found</strong></div>';
 suggestions.classList.add("show");
 suggestions.querySelectorAll("[data-index]").forEach(el=>el.addEventListener("click",()=>goTo(matches[Number(el.dataset.index)])));
+}
+function submitSearch(){
+const first=suggestions.querySelector("[data-index]");
+if(first){first.click();return}
+const q=search.value.trim();
+if(q)location.href="anime.html?q="+encodeURIComponent(q);
+else document.getElementById("products").scrollIntoView({behavior:"smooth"});
 }
 search.addEventListener("input",()=>{render();showSuggestions()});
 search.addEventListener("focus",showSuggestions);
 search.addEventListener("keydown",e=>{
-if(e.key==="Enter"){
-const first=suggestions.querySelector("[data-index]");
-if(first)first.click();
-else{render();suggestions.classList.remove("show");document.getElementById("products").scrollIntoView({behavior:"smooth"})}
-}
+if(e.key==="Enter")submitSearch();
 if(e.key==="Escape")suggestions.classList.remove("show");
 });
-document.getElementById("searchButton").addEventListener("click",()=>{
-const first=suggestions.querySelector("[data-index]");
-if(first)first.click();
-else{render();suggestions.classList.remove("show");document.getElementById("products").scrollIntoView({behavior:"smooth"})}
+document.getElementById("searchButton").addEventListener("click",submitSearch);
+document.addEventListener("click",e=>{
+if(!e.target.closest(".search-wrap"))suggestions.classList.remove("show");
 });
-document.addEventListener("click",e=>{if(!e.target.closest(".search-wrap"))suggestions.classList.remove("show")});
 sort.addEventListener("change",render);
-render();
+if(!products.length){
+grid.innerHTML='<div class="empty">Catalogue could not load. Check that products.js is in the same folder.</div>';
+count.textContent="CATALOGUE UNAVAILABLE";
+}else render();
 </script>
 </body>
 </html>
