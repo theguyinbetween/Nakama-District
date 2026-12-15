@@ -17,10 +17,12 @@ main{width:min(1100px,88%);margin:45px auto}
 .crumb{color:#a99db9;font-size:13px;margin-bottom:24px}
 .product{display:grid;grid-template-columns:1fr 1fr;gap:42px;align-items:start}
 .photo{background:#15121c;border:1px solid #30283b;border-radius:18px;overflow:hidden;min-height:340px;display:grid;place-items:center}
-.photo img{width:100%;max-height:520px;object-fit:contain}
+.photo img{width:100%;max-height:520px;object-fit:contain;padding:12px}
 .photo .no-image{color:#a99db9;font-size:50px}
 .info h1{font-size:clamp(28px,4vw,43px);margin:8px 0 12px}
 .tag{color:#c59aff;text-transform:uppercase;letter-spacing:2px;font-size:12px}
+.meta{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0}
+.pill{font-size:10px;color:#d8c7e9;border:1px solid #51405f;padding:7px 10px;border-radius:30px}
 .description{color:#bcb2c9;line-height:1.7}
 .panel{background:#15121c;border:1px solid #30283b;border-radius:15px;padding:20px;margin-top:25px}
 .panel h2{font-size:19px;margin:0 0 8px}
@@ -28,15 +30,24 @@ main{width:min(1100px,88%);margin:45px auto}
 .offer{display:grid;grid-template-columns:1.3fr 1fr auto;gap:12px;align-items:center;padding:17px 0;border-top:1px solid #30283b}
 .store{font-weight:700}
 .price{font-size:21px;font-weight:800}
-.stock{font-size:12px;color:#bcb2c9;margin-top:5px}
+.stock{font-size:12px;color:#bcb2c9;margin-top:5px;line-height:1.5}
+.checked{font-size:10px;color:#82778f;margin-top:4px}
 .visit{background:#a66cff;color:#10091b;padding:11px 15px;border-radius:8px;font-weight:800;font-size:12px;white-space:nowrap}
 .lowest{display:inline-block;background:#253c2e;color:#a8f0bd;padding:5px 8px;border-radius:5px;font-size:11px;margin-top:6px}
 .alternative{padding:13px 0;border-top:1px solid #30283b}
 .alternative strong{display:block;margin-bottom:5px}
-.alternative span{font-size:13px;color:#bcb2c9}
+.alternative span{font-size:13px;color:#bcb2c9;line-height:1.6}
 .empty{padding:18px;background:#211b29;border-radius:10px;color:#c5b8d4;line-height:1.6}
+.category-link{display:inline-block;margin-top:18px;color:#c9a4ff;font-size:12px}
 footer{text-align:center;padding:35px;color:#82778f;font-size:12px}
-@media(max-width:700px){.product{grid-template-columns:1fr;gap:25px}.photo{min-height:260px}.offer{grid-template-columns:1fr auto}.offer .price{grid-column:1}.offer .visit{grid-column:2;grid-row:1/3}.offer .stock{grid-column:1}}
+@media(max-width:700px){
+ .product{grid-template-columns:1fr;gap:25px}
+ .photo{min-height:260px}
+ .offer{grid-template-columns:1fr auto}
+ .offer .price{grid-column:1}
+ .offer .visit{grid-column:2;grid-row:1/3}
+ .offer .stock{grid-column:1}
+}
 </style>
 </head>
 <body>
@@ -44,14 +55,19 @@ footer{text-align:center;padding:35px;color:#82778f;font-size:12px}
 <a class="logo" href="index.html">NAKAMA <span>DISTRICT</span></a>
 <a class="back" href="index.html">← Back to catalogue</a>
 </header>
+
 <main>
 <div class="crumb"><a href="index.html">Home</a> / Product details</div>
+
 <section class="product">
 <div class="photo" id="photo"><span class="no-image">🎌</span></div>
 <div class="info">
 <div class="tag" id="productAnime"></div>
 <h1 id="productName">Loading product...</h1>
+<div class="meta" id="meta"></div>
 <p class="description" id="productDescription"></p>
+<a class="category-link" id="categoryLink" href="index.html">Explore this category ↗</a>
+
 <div class="panel">
 <h2>Retailer price comparison</h2>
 <p class="muted" id="retailerCount"></p>
@@ -60,12 +76,14 @@ footer{text-align:center;padding:35px;color:#82778f;font-size:12px}
 </div>
 </div>
 </section>
+
 <section class="panel">
 <h2>Similar alternatives</h2>
 <p class="muted">These are related products, not confirmed identical versions of the product above. They are not included in the price comparison.</p>
 <div id="alternatives"></div>
 </section>
 </main>
+
 <footer>NAKAMA DISTRICT · YOUR FANDOM. YOUR DISTRICT.</footer>
 
 <script src="products.js"></script>
@@ -79,6 +97,15 @@ const name=document.getElementById("productName");
 const description=document.getElementById("productDescription");
 const offersBox=document.getElementById("offers");
 const alternativesBox=document.getElementById("alternatives");
+const meta=document.getElementById("meta");
+
+function addPill(text){
+if(!text)return;
+const el=document.createElement("span");
+el.className="pill";
+el.textContent=text;
+meta.appendChild(el);
+}
 
 if(!product){
 name.textContent="Product not found";
@@ -86,11 +113,22 @@ description.textContent="This product link may be incorrect. Return to the catal
 document.getElementById("retailerCount").textContent="";
 offersBox.innerHTML='<div class="empty">We could not find that product in the catalogue.</div>';
 alternativesBox.textContent="";
+meta.textContent="";
 }else{
 document.title=product.name+" | NAKAMA DISTRICT";
 name.textContent=product.name;
 description.textContent=product.description||"";
-document.getElementById("productAnime").textContent=product.anime;
+document.getElementById("productAnime").textContent=product.anime||"Anime merchandise";
+
+addPill(product.category||"Merchandise");
+if(product.character)addPill(product.character);
+
+const categoryLink=document.getElementById("categoryLink");
+if(product.category){
+categoryLink.href="anime.html?category="+encodeURIComponent(product.category);
+}else{
+categoryLink.style.display="none";
+}
 
 const photo=document.getElementById("photo");
 if(product.image){
@@ -122,15 +160,25 @@ const store=document.createElement("div");
 const storeName=document.createElement("div");
 storeName.className="store";
 storeName.textContent=offer.store||"Retailer";
+
 const stock=document.createElement("div");
 stock.className="stock";
 stock.textContent=offer.stock||"Stock not verified";
+
 store.append(storeName,stock);
+
+if(offer.checkedAt){
+const checked=document.createElement("div");
+checked.className="checked";
+checked.textContent="Listing checked: "+offer.checkedAt;
+store.appendChild(checked);
+}
 
 const price=document.createElement("div");
 price.className="price";
 price.textContent=offer.price?money(offer.price):"Price unavailable";
-if(lowest!==null&&Number(offer.price)===lowest&&offers.length>1){
+
+if(lowest!==null&&Number(offer.price)===lowest&&valid.length>1){
 const badge=document.createElement("div");
 badge.className="lowest";
 badge.textContent="LOWEST LISTED PRICE";
@@ -151,16 +199,20 @@ offersBox.appendChild(row);
 
 const alternatives=product.alternatives||[];
 alternativesBox.replaceChildren();
+
 if(!alternatives.length){
 alternativesBox.innerHTML='<div class="empty">No similar alternatives have been added yet.</div>';
 }else{
 alternatives.forEach(item=>{
 const row=document.createElement("div");
 row.className="alternative";
+
 const title=document.createElement("strong");
-title.textContent=item.name;
+title.textContent=item.name||"Related product";
+
 const detail=document.createElement("span");
-detail.textContent=(item.store||"Retailer")+" · "+money(item.price)+" · Different size or version";
+detail.textContent=(item.store||"Retailer")+" · "+(item.price?money(item.price):"Price unavailable")+" · Different size or version";
+
 row.append(title,detail);
 alternativesBox.appendChild(row);
 });
