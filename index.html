@@ -1,0 +1,291 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NAKAMA DISTRICT | Anime Culture, Discovered</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+
+:root {
+  --bg: #09090d;
+  --panel: #13131b;
+  --muted: #9999a9;
+  --accent: #a78bfa;
+  --white: #f7f5ff;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--white);
+  font-family: Inter, sans-serif;
+}
+header {
+  height: 76px;
+  padding: 0 7%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid #242431;
+}
+.logo { font-weight: 900; letter-spacing: 2px; font-size: 19px; }
+.logo span { color: var(--accent); }
+nav { display: flex; gap: 28px; }
+nav a { color: #c5c3d0; text-decoration: none; font-size: 13px; }
+nav a:hover { color: white; }
+.hero {
+  padding: 105px 7% 85px;
+  text-align: center;
+  background: radial-gradient(ellipse at 50% 0%, #30204f 0%, #11101a 42%, #09090d 75%);
+}
+.tag {
+  color: #c4b5fd;
+  font-size: 11px;
+  letter-spacing: 3px;
+  font-weight: 700;
+}
+h1 {
+  font-size: clamp(42px, 7vw, 82px);
+  line-height: 1.04;
+  margin: 24px 0 18px;
+  letter-spacing: -4px;
+}
+h1 span { color: var(--accent); }
+.hero p { color: #aaa7bb; font-size: 15px; line-height: 1.8; }
+.search {
+  display: flex;
+  max-width: 590px;
+  margin: 35px auto 0;
+  background: #1b1a26;
+  border: 1px solid #48405d;
+  border-radius: 10px;
+  padding: 6px;
+}
+.search input {
+  flex: 1;
+  min-width: 0;
+  padding: 13px;
+  background: transparent;
+  border: 0;
+  outline: 0;
+  color: white;
+  font-size: 14px;
+}
+.search button {
+  border: 0;
+  border-radius: 7px;
+  background: var(--accent);
+  color: #171020;
+  font-weight: 800;
+  padding: 0 22px;
+  cursor: pointer;
+}
+section { padding: 65px 7%; }
+.section-top {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 15px;
+  margin-bottom: 25px;
+}
+h2 { font-size: 27px; margin: 0; }
+.sub { color: var(--muted); font-size: 13px; margin-top: 8px; }
+.filters { display: flex; flex-wrap: wrap; gap: 9px; margin-bottom: 28px; }
+.filter {
+  padding: 9px 15px;
+  border: 1px solid #343342;
+  border-radius: 30px;
+  background: transparent;
+  color: #c8c5d3;
+  cursor: pointer;
+}
+.filter.active, .filter:hover {
+  background: #a78bfa;
+  border-color: #a78bfa;
+  color: #171020;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+}
+.product {
+  background: var(--panel);
+  border: 1px solid #292837;
+  border-radius: 13px;
+  overflow: hidden;
+  transition: .2s;
+}
+.product:hover { transform: translateY(-5px); border-color: #8065bb; }
+.art {
+  height: 190px;
+  display: grid;
+  place-items: center;
+  font-size: 55px;
+  background: linear-gradient(140deg, #30204c, #171725 65%, #3a2346);
+}
+.product:nth-child(2) .art { background: linear-gradient(140deg,#173a43,#171725,#382c51); }
+.product:nth-child(3) .art { background: linear-gradient(140deg,#48232e,#171725,#45315a); }
+.product:nth-child(4) .art { background: linear-gradient(140deg,#273b28,#171725,#42314f); }
+.info { padding: 17px; }
+.category { color: #b9a4f5; font-size: 10px; letter-spacing: 1.5px; font-weight: 800; }
+.info h3 { font-size: 16px; margin: 9px 0; }
+.info p { color: var(--muted); font-size: 12px; line-height: 1.6; min-height: 38px; }
+.info a {
+  display: block;
+  text-align: center;
+  margin-top: 15px;
+  padding: 11px;
+  background: #272333;
+  color: white;
+  border-radius: 7px;
+  text-decoration: none;
+  font-size: 12px;
+  font-weight: 700;
+}
+.info a:hover { background: #a78bfa; color: #171020; }
+.empty { color: var(--muted); grid-column: 1/-1; padding: 35px; text-align: center; }
+.note { color: #777486; font-size: 11px; margin-top: 22px; }
+footer {
+  padding: 35px 7%;
+  border-top: 1px solid #242431;
+  color: #888597;
+  font-size: 12px;
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+}
+@media(max-width: 850px) {
+  .grid { grid-template-columns: repeat(2, 1fr); }
+  nav { gap: 13px; }
+}
+@media(max-width: 520px) {
+  header { padding: 0 5%; }
+  nav a:not(:last-child) { display: none; }
+  .hero { padding: 75px 5%; }
+  section { padding: 48px 5%; }
+  .grid { grid-template-columns: 1fr; }
+  .art { height: 210px; }
+  footer { flex-direction: column; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">NAKAMA <span>DISTRICT.</span></div>
+  <nav>
+    <a href="#discover">Discover</a>
+    <a href="#categories">Categories</a>
+    <a href="#about">About</a>
+  </nav>
+</header>
+
+<div class="hero">
+  <div class="tag">WELCOME TO THE UNDERGROUND</div>
+  <h1>YOUR ANIME.<br><span>YOUR DISTRICT.</span></h1>
+  <p>Discover anime merchandise from across the internet.<br>
+  Find your next favourite piece of anime culture.</p>
+  <div class="search">
+    <input id="searchInput" type="text" placeholder="Search anime, characters or merchandise...">
+    <button onclick="searchProducts()">SEARCH</button>
+  </div>
+</div>
+
+<section id="discover">
+  <div class="section-top">
+    <div>
+      <h2>Explore the District</h2>
+      <div class="sub">A first look at what's out there.</div>
+    </div>
+  </div>
+
+  <div class="filters" id="categories">
+    <button class="filter active" onclick="filterProducts('all',this)">All</button>
+    <button class="filter" onclick="filterProducts('Figures',this)">Figures</button>
+    <button class="filter" onclick="filterProducts('Clothing',this)">Clothing</button>
+    <button class="filter" onclick="filterProducts('Accessories',this)">Accessories</button>
+    <button class="filter" onclick="filterProducts('Posters',this)">Posters</button>
+  </div>
+
+  <div class="grid" id="productGrid">
+    <article class="product" data-category="Figures">
+      <div class="art">⚔️</div>
+      <div class="info">
+        <div class="category">FIGURES</div>
+        <h3>Anime Collectibles</h3>
+        <p>Discover figures inspired by your favourite series.</p>
+        <a href="#about">Coming soon</a>
+      </div>
+    </article>
+    <article class="product" data-category="Clothing">
+      <div class="art">👕</div>
+      <div class="info">
+        <div class="category">CLOTHING</div>
+        <h3>Anime Streetwear</h3>
+        <p>Explore anime-inspired fashion and everyday fits.</p>
+        <a href="#about">Coming soon</a>
+      </div>
+    </article>
+    <article class="product" data-category="Accessories">
+      <div class="art">🎴</div>
+      <div class="info">
+        <div class="category">ACCESSORIES</div>
+        <h3>Fan Accessories</h3>
+        <p>Find collectibles and accessories for your setup.</p>
+        <a href="#about">Coming soon</a>
+      </div>
+    </article>
+    <article class="product" data-category="Posters">
+      <div class="art">🌙</div>
+      <div class="info">
+        <div class="category">POSTERS</div>
+        <h3>Anime Wall Art</h3>
+        <p>Give your space a little more anime character.</p>
+        <a href="#about">Coming soon</a>
+      </div>
+    </article>
+  </div>
+  <div class="note">Concept preview: these are sample categories, not verified products or live stock listings.</div>
+</section>
+
+<section id="about">
+  <h2>More than a store.</h2>
+  <p class="sub">NAKAMA DISTRICT is being built as a discovery platform for anime fans in India. Find merchandise, compare sellers and discover your next favourite piece.</p>
+</section>
+
+<footer>
+  <div>© 2026 NAKAMA DISTRICT</div>
+  <div>BUILT FOR THE FANDOM.</div>
+</footer>
+
+<script>
+function filterProducts(category, button) {
+  document.querySelectorAll('.filter').forEach(b => b.classList.remove('active'));
+  button.classList.add('active');
+  document.querySelectorAll('.product').forEach(card => {
+    card.style.display = category === 'all' || card.dataset.category === category ? '' : 'none';
+  });
+}
+function searchProducts() {
+  const query = document.getElementById('searchInput').value.toLowerCase().trim();
+  let visible = 0;
+  document.querySelectorAll('.product').forEach(card => {
+    const match = card.innerText.toLowerCase().includes(query);
+    card.style.display = match ? '' : 'none';
+    if (match) visible++;
+  });
+  document.querySelectorAll('.filter').forEach(b => b.classList.remove('active'));
+  if (!visible) {
+    document.getElementById('productGrid').innerHTML = '<div class="empty">No matches yet. Try another search.</div>';
+  }
+}
+document.getElementById('searchInput').addEventListener('keydown', e => {
+  if (e.key === 'Enter') searchProducts();
+});
+</script>
+
+</body>
+</html>
