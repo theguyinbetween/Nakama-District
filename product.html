@@ -4,7 +4,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#09080d">
 <title>Product Details | NAKAMA DISTRICT</title>
+
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#09080d;color:#f5f0ff;font-family:Arial,sans-serif}
@@ -42,6 +44,17 @@ main{width:min(1100px,88%);margin:45px auto}
 .price-label.low{background:#253c2e;color:#a8f0bd}
 .price-label.mid{background:#44391e;color:#f4d36b}
 .price-label.high{background:#452727;color:#ffaaaa}
+.delivery{grid-column:1/-1;background:#100e16;border:1px solid #30283b;border-radius:10px;padding:13px;margin-top:3px}
+.delivery-top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.delivery-title{font-size:12px;font-weight:700;color:#e9dcf8}
+.delivery-pin{font-size:11px;color:#a99db9}
+.delivery-status{display:inline-block;padding:6px 9px;border-radius:6px;font-size:10px;font-weight:700}
+.delivery-status.unverified{background:#3a321e;color:#f4d36b}
+.delivery-status.verified{background:#203a2b;color:#9beab3}
+.delivery-status.unavailable{background:#402525;color:#ffaaaa}
+.delivery-status.temporarily_unavailable{background:#30283b;color:#d8c7e9}
+.delivery-details{font-size:11px;color:#bcb2c9;line-height:1.7;margin-top:8px}
+.delivery-details a{color:#c9a4ff;text-decoration:underline}
 .alternative{padding:13px 0;border-top:1px solid #30283b}
 .alternative strong{display:block;margin-bottom:5px}
 .alternative span{font-size:13px;color:#bcb2c9;line-height:1.6}
@@ -54,16 +67,20 @@ main{width:min(1100px,88%);margin:45px auto}
 .dot.yellow{background:#f4d36b}
 .dot.red{background:#ff8585}
 footer{text-align:center;padding:35px;color:#82778f;font-size:12px}
+
 @media(max-width:700px){
+ main{margin:28px auto}
  .product{grid-template-columns:1fr;gap:25px}
  .photo{min-height:260px}
  .offer{grid-template-columns:1fr auto}
  .offer .price{grid-column:1}
  .offer .visit{grid-column:2;grid-row:1/3}
  .offer .stock{grid-column:1}
+ .delivery{grid-column:1/-1}
 }
 </style>
 </head>
+
 <body>
 <header>
 <a class="logo" href="index.html">NAKAMA <span>DISTRICT</span></a>
@@ -74,7 +91,10 @@ footer{text-align:center;padding:35px;color:#82778f;font-size:12px}
 <div class="crumb"><a href="index.html">Home</a> / Product details</div>
 
 <section class="product">
-<div class="photo" id="photo"><span class="no-image">🎌</span></div>
+<div class="photo" id="photo">
+<span class="no-image">🎌</span>
+</div>
+
 <div class="info">
 <div class="tag" id="productAnime"></div>
 <h1 id="productName">Loading product...</h1>
@@ -85,20 +105,42 @@ footer{text-align:center;padding:35px;color:#82778f;font-size:12px}
 <div class="panel">
 <h2>Retailer price comparison</h2>
 <p class="muted" id="retailerCount"></p>
+
+<div class="delivery">
+<div class="delivery-top">
+<span class="delivery-title">HYDERABAD DELIVERY PILOT</span>
+<span class="delivery-pin">Test PIN: 500001</span>
+</div>
+<p class="muted">
+Delivery information is checked separately for each retailer.
+"Not checked" does not mean delivery is unavailable.
+</p>
+</div>
+
 <div class="legend">
 <span><i class="dot green"></i> Lowest</span>
 <span><i class="dot yellow"></i> Middle</span>
 <span><i class="dot red"></i> Highest</span>
 </div>
+
 <div id="offers"></div>
-<p class="muted">Colours compare listed prices for this exact product only. Different sizes, editions or versions are not mixed into the comparison. Prices and availability can change, so confirm them with the retailer before ordering.</p>
+
+<p class="muted">
+Colours compare listed prices for this exact product only.
+Different sizes, editions or versions are not mixed into the comparison.
+Prices and availability can change, so confirm them with the retailer before ordering.
+Delivery status is only confirmed when the retailer's PIN-code checker explicitly confirms it.
+</p>
 </div>
 </div>
 </section>
 
 <section class="panel">
 <h2>Similar alternatives</h2>
-<p class="muted">These are related products, not confirmed identical versions of the product above. They are not included in the price comparison.</p>
+<p class="muted">
+These are related products, not confirmed identical versions of the product above.
+They are not included in the price comparison.
+</p>
 <div id="alternatives"></div>
 </section>
 </main>
@@ -107,180 +149,376 @@ footer{text-align:center;padding:35px;color:#82778f;font-size:12px}
 
 <script src="products.js"></script>
 <script>
-const id=new URLSearchParams(location.search).get("id");
-const products=window.NAKAMA_PRODUCTS||[];
-const product=products.find(p=>p.id===id);
-const money=n=>"₹"+Number(n).toLocaleString("en-IN");
+const TEST_PIN = "500001";
 
-const name=document.getElementById("productName");
-const description=document.getElementById("productDescription");
-const offersBox=document.getElementById("offers");
-const alternativesBox=document.getElementById("alternatives");
-const meta=document.getElementById("meta");
+const id = new URLSearchParams(location.search).get("id");
+const products = window.NAKAMA_PRODUCTS || [];
+const product = products.find(p => p.id === id);
 
-function addPill(text){
- if(!text)return;
- const el=document.createElement("span");
- el.className="pill";
- el.textContent=text;
- meta.appendChild(el);
+const money = n => "₹" + Number(n).toLocaleString("en-IN");
+
+const name = document.getElementById("productName");
+const description = document.getElementById("productDescription");
+const offersBox = document.getElementById("offers");
+const alternativesBox = document.getElementById("alternatives");
+const meta = document.getElementById("meta");
+
+function addPill(text) {
+  if (!text) return;
+
+  const el = document.createElement("span");
+  el.className = "pill";
+  el.textContent = text;
+  meta.appendChild(el);
 }
 
-function isDirectProductUrl(url){
- if(!url)return false;
- try{
-  const parsed=new URL(url);
-  const path=parsed.pathname.toLowerCase();
-  return path.includes("/product/") ||
-         path.includes("/products/") ||
-         path.endsWith(".html");
- }catch{
-  return false;
- }
-}
+function isDirectProductUrl(url) {
+  if (!url) return false;
 
-function getPriceRanks(offers){
- const valid=offers
-  .map((offer,index)=>({offer,index,price:Number(offer.price)}))
-  .filter(item=>Number.isFinite(item.price)&&item.price>0);
+  try {
+    const parsed = new URL(url);
+    const path = parsed.pathname.toLowerCase();
 
- const distinct=[...new Set(valid.map(item=>item.price))]
-  .sort((a,b)=>a-b);
-
- const ranks={};
- valid.forEach(item=>{
-  let rank="";
-  if(distinct.length>1){
-   const position=distinct.indexOf(item.price);
-   if(position===0)rank="low";
-   else if(position===distinct.length-1)rank="high";
-   else rank="mid";
+    return path.includes("/product/") ||
+           path.includes("/products/") ||
+           path.endsWith(".html");
+  } catch {
+    return false;
   }
-  ranks[item.index]=rank;
- });
- return ranks;
 }
 
-if(!product){
- name.textContent="Product not found";
- description.textContent="This product link may be incorrect. Return to the catalogue and choose a product again.";
- document.getElementById("retailerCount").textContent="";
- offersBox.innerHTML='<div class="empty">We could not find that product in the catalogue.</div>';
- alternativesBox.textContent="";
- meta.textContent="";
-}else{
- document.title=product.name+" | NAKAMA DISTRICT";
- name.textContent=product.name;
- description.textContent=product.description||"";
- document.getElementById("productAnime").textContent=product.anime||"Anime merchandise";
+function getPriceRanks(offers) {
+  const valid = offers
+    .map((offer, index) => ({
+      offer,
+      index,
+      price: Number(offer.price)
+    }))
+    .filter(item =>
+      Number.isFinite(item.price) && item.price > 0
+    );
 
- addPill(product.category||"Merchandise");
- if(product.character)addPill(product.character);
+  const distinct = [...new Set(valid.map(item => item.price))]
+    .sort((a, b) => a - b);
 
- const categoryLink=document.getElementById("categoryLink");
- if(product.category){
-  categoryLink.href="anime.html?category="+encodeURIComponent(product.category);
- }else{
-  categoryLink.style.display="none";
- }
+  const ranks = {};
 
- const photo=document.getElementById("photo");
- if(product.image){
-  const img=document.createElement("img");
-  img.src=product.image;
-  img.alt=product.name;
-  img.onerror=()=>{photo.innerHTML='<span class="no-image">🎌</span>'};
-  photo.replaceChildren(img);
- }
+  valid.forEach(item => {
+    let rank = "";
 
- const offers=product.offers||[];
- document.getElementById("retailerCount").textContent=
-  offers.length===0?"No retailer listings yet.":
-  offers.length===1?"1 retailer listing currently in the catalogue. More exact matches may be added when verified.":
-  offers.length+" retailer listings for this product.";
+    if (distinct.length > 1) {
+      const position = distinct.indexOf(item.price);
 
- const ranks=getPriceRanks(offers);
- offersBox.replaceChildren();
+      if (position === 0) rank = "low";
+      else if (position === distinct.length - 1) rank = "high";
+      else rank = "mid";
+    }
 
- if(!offers.length){
-  offersBox.innerHTML='<div class="empty">No retailer listings have been added yet.</div>';
- }else{
-  offers.forEach((offer,index)=>{
-   const row=document.createElement("div");
-   row.className="offer";
-
-   const store=document.createElement("div");
-   const storeName=document.createElement("div");
-   storeName.className="store";
-   storeName.textContent=offer.store||"Retailer";
-
-   const stock=document.createElement("div");
-   stock.className="stock";
-   stock.textContent=offer.stock||"Stock not verified";
-   store.append(storeName,stock);
-
-   if(offer.checkedAt){
-    const checked=document.createElement("div");
-    checked.className="checked";
-    checked.textContent="Listing checked: "+offer.checkedAt;
-    store.appendChild(checked);
-   }
-
-   const price=document.createElement("div");
-   const validPrice=Number.isFinite(Number(offer.price))&&Number(offer.price)>0;
-   const rank=ranks[index]||"";
-   price.className="price"+(rank?" "+rank:"");
-   price.textContent=validPrice?money(offer.price):"Price unavailable";
-
-   if(rank){
-    const badge=document.createElement("div");
-    badge.className="price-label "+rank;
-    badge.textContent=rank==="low"?"LOWEST LISTED PRICE":
-                      rank==="mid"?"MID-RANGE PRICE":
-                      "HIGHEST LISTED PRICE";
-    price.appendChild(badge);
-   }
-
-   const link=document.createElement("a");
-   const direct=isDirectProductUrl(offer.url);
-   link.className="visit"+(!offer.url?" unavailable":!direct?" browse":"");
-   link.textContent=!offer.url?"LINK UNAVAILABLE":
-                    direct?"VISIT STORE":"BROWSE STORE";
-
-   if(offer.url){
-    link.href=offer.url;
-    link.target="_blank";
-    link.rel="noopener noreferrer";
-   }else{
-    link.removeAttribute("href");
-    link.setAttribute("aria-disabled","true");
-   }
-
-   row.append(store,price,link);
-   offersBox.appendChild(row);
+    ranks[item.index] = rank;
   });
- }
 
- const alternatives=product.alternatives||[];
- alternativesBox.replaceChildren();
+  return ranks;
+}
 
- if(!alternatives.length){
-  alternativesBox.innerHTML='<div class="empty">No similar alternatives have been added yet.</div>';
- }else{
-  alternatives.forEach(item=>{
-   const row=document.createElement("div");
-   row.className="alternative";
+function getDeliveryStatus(delivery) {
+  if (!delivery || delivery.pincode !== TEST_PIN) {
+    return "unverified";
+  }
 
-   const title=document.createElement("strong");
-   title.textContent=item.name||"Related product";
+  const allowed = [
+    "verified",
+    "unverified",
+    "unavailable",
+    "temporarily_unavailable"
+  ];
 
-   const detail=document.createElement("span");
-   detail.textContent=(item.store||"Retailer")+" · "+(item.price?money(item.price):"Price unavailable")+" · Different size or version";
+  return allowed.includes(delivery.status)
+    ? delivery.status
+    : "unverified";
+}
 
-   row.append(title,detail);
-   alternativesBox.appendChild(row);
-  });
- }
+function getDeliveryLabel(status) {
+  const labels = {
+    verified: "Delivery verified",
+    unverified: "Not checked",
+    unavailable: "Unavailable for this PIN",
+    temporarily_unavailable: "Temporarily unavailable"
+  };
+
+  return labels[status] || "Not checked";
+}
+
+function createDeliveryPanel(offer) {
+  const delivery = offer.delivery || {};
+  const status = getDeliveryStatus(delivery);
+
+  const panel = document.createElement("div");
+  panel.className = "delivery";
+
+  const top = document.createElement("div");
+  top.className = "delivery-top";
+
+  const title = document.createElement("span");
+  title.className = "delivery-title";
+  title.textContent = "DELIVERY TO HYDERABAD";
+
+  const badge = document.createElement("span");
+  badge.className = "delivery-status " + status;
+  badge.textContent = getDeliveryLabel(status);
+
+  top.append(title, badge);
+  panel.appendChild(top);
+
+  const details = document.createElement("div");
+  details.className = "delivery-details";
+
+  const pinLine = document.createElement("div");
+  pinLine.textContent = "PIN code: " + TEST_PIN;
+  details.appendChild(pinLine);
+
+  if (status === "verified") {
+    if (delivery.estimatedDays !== null &&
+        delivery.estimatedDays !== undefined &&
+        delivery.estimatedDays !== "") {
+      const eta = document.createElement("div");
+      eta.textContent = "Estimated delivery: " +
+        delivery.estimatedDays + " days";
+      details.appendChild(eta);
+    }
+
+    if (delivery.deliveryFee !== null &&
+        delivery.deliveryFee !== undefined &&
+        delivery.deliveryFee !== "") {
+      const fee = document.createElement("div");
+      fee.textContent = "Delivery fee: " +
+        money(delivery.deliveryFee);
+      details.appendChild(fee);
+    }
+
+    if (delivery.method) {
+      const method = document.createElement("div");
+      method.textContent = "Delivery method: " + delivery.method;
+      details.appendChild(method);
+    }
+  }
+
+  if (delivery.checkedAt) {
+    const checked = document.createElement("div");
+    checked.textContent = "Last checked: " + delivery.checkedAt;
+    details.appendChild(checked);
+  }
+
+  const note = document.createElement("div");
+  note.textContent = delivery.notes ||
+    (status === "unverified"
+      ? "Delivery has not been checked yet."
+      : "");
+  if (note.textContent) details.appendChild(note);
+
+  if (delivery.evidenceUrl && status !== "unverified") {
+    try {
+      const evidenceUrl = new URL(delivery.evidenceUrl);
+
+      if (evidenceUrl.protocol === "https:" ||
+          evidenceUrl.protocol === "http:") {
+        const evidence = document.createElement("a");
+        evidence.href = evidenceUrl.href;
+        evidence.target = "_blank";
+        evidence.rel = "noopener noreferrer";
+        evidence.textContent = "Verification evidence";
+        details.appendChild(evidence);
+      }
+    } catch {
+      // Ignore invalid evidence URLs.
+    }
+  }
+
+  panel.appendChild(details);
+  return panel;
+}
+
+if (!product) {
+  name.textContent = "Product not found";
+
+  description.textContent =
+    "This product link may be incorrect. Return to the catalogue and choose a product again.";
+
+  document.getElementById("retailerCount").textContent = "";
+
+  const error = document.createElement("div");
+  error.className = "empty";
+  error.textContent =
+    "We could not find that product in the catalogue.";
+
+  offersBox.replaceChildren(error);
+  alternativesBox.textContent = "";
+  meta.textContent = "";
+
+} else {
+  document.title = product.name + " | NAKAMA DISTRICT";
+
+  name.textContent = product.name;
+  description.textContent = product.description || "";
+
+  document.getElementById("productAnime").textContent =
+    product.anime || "Anime merchandise";
+
+  addPill(product.category || "Merchandise");
+
+  if (product.character) {
+    addPill(product.character);
+  }
+
+  const categoryLink = document.getElementById("categoryLink");
+
+  if (product.category) {
+    categoryLink.href =
+      "anime.html?category=" + encodeURIComponent(product.category);
+  } else {
+    categoryLink.style.display = "none";
+  }
+
+  const photo = document.getElementById("photo");
+
+  if (product.image) {
+    const img = document.createElement("img");
+    img.src = product.image;
+    img.alt = product.name;
+
+    img.onerror = () => {
+      const fallback = document.createElement("span");
+      fallback.className = "no-image";
+      fallback.textContent = "🎌";
+      photo.replaceChildren(fallback);
+    };
+
+    photo.replaceChildren(img);
+  }
+
+  const offers = product.offers || [];
+
+  document.getElementById("retailerCount").textContent =
+    offers.length === 0
+      ? "No retailer listings yet."
+      : offers.length === 1
+        ? "1 retailer listing currently in the catalogue. More exact matches may be added when verified."
+        : offers.length + " retailer listings for this product.";
+
+  const ranks = getPriceRanks(offers);
+  offersBox.replaceChildren();
+
+  if (!offers.length) {
+    const empty = document.createElement("div");
+    empty.className = "empty";
+    empty.textContent =
+      "No retailer listings have been added yet.";
+    offersBox.appendChild(empty);
+
+  } else {
+    offers.forEach((offer, index) => {
+      const row = document.createElement("div");
+      row.className = "offer";
+
+      const store = document.createElement("div");
+
+      const storeName = document.createElement("div");
+      storeName.className = "store";
+      storeName.textContent = offer.store || "Retailer";
+
+      const stock = document.createElement("div");
+      stock.className = "stock";
+      stock.textContent = offer.stock || "Stock not verified";
+
+      store.append(storeName, stock);
+
+      if (offer.checkedAt) {
+        const checked = document.createElement("div");
+        checked.className = "checked";
+        checked.textContent = "Listing checked: " + offer.checkedAt;
+        store.appendChild(checked);
+      }
+
+      const price = document.createElement("div");
+      const validPrice =
+        Number.isFinite(Number(offer.price)) &&
+        Number(offer.price) > 0;
+
+      const rank = ranks[index] || "";
+
+      price.className = "price" + (rank ? " " + rank : "");
+      price.textContent = validPrice
+        ? money(offer.price)
+        : "Price unavailable";
+
+      if (rank) {
+        const badge = document.createElement("div");
+        badge.className = "price-label " + rank;
+
+        badge.textContent =
+          rank === "low" ? "LOWEST LISTED PRICE" :
+          rank === "mid" ? "MID-RANGE PRICE" :
+          "HIGHEST LISTED PRICE";
+
+        price.appendChild(badge);
+      }
+
+      const link = document.createElement("a");
+      const direct = isDirectProductUrl(offer.url);
+
+      link.className =
+        "visit" +
+        (!offer.url ? " unavailable" : !direct ? " browse" : "");
+
+      link.textContent =
+        !offer.url ? "LINK UNAVAILABLE" :
+        direct ? "VISIT STORE" :
+        "BROWSE STORE";
+
+      if (offer.url) {
+        link.href = offer.url;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+      } else {
+        link.removeAttribute("href");
+        link.setAttribute("aria-disabled", "true");
+      }
+
+      row.append(store, price, link);
+      row.appendChild(createDeliveryPanel(offer));
+
+      offersBox.appendChild(row);
+    });
+  }
+
+  const alternatives = product.alternatives || [];
+  alternativesBox.replaceChildren();
+
+  if (!alternatives.length) {
+    const empty = document.createElement("div");
+    empty.className = "empty";
+    empty.textContent =
+      "No similar alternatives have been added yet.";
+    alternativesBox.appendChild(empty);
+
+  } else {
+    alternatives.forEach(item => {
+      const row = document.createElement("div");
+      row.className = "alternative";
+
+      const title = document.createElement("strong");
+      title.textContent = item.name || "Related product";
+
+      const detail = document.createElement("span");
+      detail.textContent =
+        (item.store || "Retailer") +
+        " · " +
+        (item.price ? money(item.price) : "Price unavailable") +
+        " · Different size or version";
+
+      row.append(title, detail);
+      alternativesBox.appendChild(row);
+    });
+  }
 }
 </script>
 </body>
