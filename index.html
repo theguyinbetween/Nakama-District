@@ -237,6 +237,45 @@ header{
 }
 .product-info h3{font-size:14px;margin:7px 0;line-height:1.35}
 .product-description{color:var(--muted);font-size:11px;min-height:33px}
+
+/* SHIPPING LABELS */
+.shipping-badge{
+  display:inline-block;
+  margin-top:9px;
+  padding:6px 8px;
+  border-radius:5px;
+  font-size:9px;
+  font-weight:900;
+  letter-spacing:.4px;
+  border:1px solid var(--border);
+  background:rgba(149,101,255,.08);
+  color:#c4a7ff;
+}
+.shipping-badge.hyderabad{
+  color:#80d9ff;
+  border-color:rgba(128,217,255,.3);
+  background:rgba(128,217,255,.08);
+}
+.shipping-badge.pan_india{
+  color:#80e6a7;
+  border-color:rgba(128,230,167,.3);
+  background:rgba(128,230,167,.08);
+}
+.shipping-badge.regional_india{
+  color:#ffd166;
+  border-color:rgba(255,209,102,.3);
+  background:rgba(255,209,102,.08);
+}
+.shipping-badge.marketplace{
+  color:#d0c4e6;
+}
+.shipping-note{
+  color:var(--muted);
+  font-size:10px;
+  margin:14px 0 20px;
+  line-height:1.6;
+}
+
 .product-meta{
   display:flex;align-items:flex-start;justify-content:space-between;
   gap:8px;margin:13px 0 5px;
@@ -519,6 +558,10 @@ footer{border-top:1px solid var(--border);background:#08070b;padding:45px 0 25px
         <button class="filter-btn" data-filter="Jujutsu Kaisen">JUJUTSU KAISEN</button>
         <button class="filter-btn" data-filter="Demon Slayer">DEMON SLAYER</button>
         <button class="filter-btn" data-filter="Dragon Ball Z">DRAGON BALL Z</button>
+        <button class="filter-btn" data-filter="shipping:hyderabad">HYDERABAD</button>
+        <button class="filter-btn" data-filter="shipping:pan_india">PAN-INDIA CLAIMED</button>
+        <button class="filter-btn" data-filter="shipping:regional_india">SHIPPING INDICATED</button>
+        <button class="filter-btn" data-filter="shipping:unverified">OTHER LISTINGS</button>
       </div>
       <select class="sort-select" id="sortSelect" aria-label="Sort products">
         <option value="featured">Sort: Featured</option>
@@ -527,6 +570,13 @@ footer{border-top:1px solid var(--border);background:#08070b;padding:45px 0 25px
         <option value="az">Name: A to Z</option>
       </select>
     </div>
+
+    <p class="shipping-note">
+      Shipping labels describe retailer or platform coverage, not guaranteed
+      delivery of every product. Product-specific delivery has not been confirmed
+      unless explicitly marked as verified. Always check availability, delivery
+      charges and coverage with the retailer before purchasing.
+    </p>
 
     <div class="price-legend">
       <span><i class="price-dot green"></i> Lowest listed price</span>
@@ -826,14 +876,69 @@ footer{border-top:1px solid var(--border);background:#08070b;padding:45px 0 25px
     return categories.some(value => value === category.toLowerCase());
   }
 
+  // Determine the catalogue label without confusing retailer policy
+  // with verified delivery of an individual product.
+  function getShippingInfo(product, offer){
+    const availability = window.NAKAMA_AVAILABILITY;
+
+    // Baka Store's shipping indication applies only to the Itachi listing.
+    if(offer?.store === "Baka Store"){
+      if(product.id === "itachi-uchiha"){
+        return {
+          group:"regional_india",
+          label:"Shipping indicated"
+        };
+      }
+
+      return {
+        group:"unverified",
+        label:"Shipping policy not verified"
+      };
+    }
+
+    if(!availability){
+      return {
+        group:"unverified",
+        label:"Shipping policy not verified"
+      };
+    }
+
+    return {
+      group:availability.getCatalogueGroup(offer),
+      label:availability.getCatalogueLabel(offer)
+    };
+  }
+
   function getFilteredProducts(){
     let result = products.filter(product => {
-      const animeMatch = activeFilter === "all" ||
-        String(product.anime || "").toLowerCase() === activeFilter.toLowerCase();
 
-      const categoryMatch = matchesCategory(product, activeFilter);
-      const filterMatch = activeFilter === "all" || animeMatch || categoryMatch;
-      const searchMatch = !activeSearch || getSearchText(product).includes(activeSearch);
+      const offer = getBestOffer(product);
+      const shipping = getShippingInfo(product,offer);
+
+      let filterMatch = true;
+
+      if(activeFilter.startsWith("shipping:")){
+        const requestedGroup = activeFilter.replace("shipping:","");
+
+        if(requestedGroup === "unverified"){
+          filterMatch =
+            shipping.group === "unverified" ||
+            shipping.group === "marketplace";
+        }else{
+          filterMatch = shipping.group === requestedGroup;
+        }
+
+      }else if(activeFilter !== "all"){
+        const animeMatch =
+          String(product.anime || "").toLowerCase() === activeFilter.toLowerCase();
+
+        const categoryMatch = matchesCategory(product,activeFilter);
+
+        filterMatch = animeMatch || categoryMatch;
+      }
+
+      const searchMatch =
+        !activeSearch || getSearchText(product).includes(activeSearch);
 
       return filterMatch && searchMatch;
     });
@@ -862,6 +967,7 @@ footer{border-top:1px solid var(--border);background:#08070b;padding:45px 0 25px
   function productCard(product){
     const offer = getBestOffer(product);
     const rank = getPriceRank(product,offer);
+    const shipping = getShippingInfo(product,offer);
 
     const image = product.image || "";
     const name = safe(product.name || "Anime collectible");
@@ -881,6 +987,12 @@ footer{border-top:1px solid var(--border);background:#08070b;padding:45px 0 25px
     const priceLabel = rank.label
       ? `<div class="price-note ${rank.className}">${rank.label}</div>`
       : "";
+
+    const shippingMarkup = `
+      <div class="shipping-badge ${safe(shipping.group)}">
+        ${safe(shipping.label)}
+      </div>
+    `;
 
     const imageMarkup = image
       ? `<img src="${safe(image)}" alt="${name}" loading="lazy"
@@ -902,6 +1014,7 @@ footer{border-top:1px solid var(--border);background:#08070b;padding:45px 0 25px
           <div class="product-anime">${anime}</div>
           <h3>${name}</h3>
           <div class="product-description">${description}</div>
+          ${shippingMarkup}
           <div class="product-meta">
             <div class="product-price ${rank.className}">${safe(price)}</div>
             <div class="product-store">${store}</div>
