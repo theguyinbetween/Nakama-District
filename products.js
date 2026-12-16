@@ -446,9 +446,179 @@ window.NAKAMA_PRODUCTS = [
       { store: "Bear Hugs", price: 1699, stock: "Check selected style and size with retailer", checkedAt: "16 Dec 2026", url: "https://bearhugs.in/products/naruto-ninja-plush-dolls" }
     ],
     alternatives: []
+  },
+
+  // ─────────────── NEW: ACTION NOOK ───────────────
+  {
+    id: "aot-chibi-set-6",
+    name: "Attack on Titan Chibi Figure Set of 6",
+    anime: "Attack on Titan",
+    character: "Survey Corps",
+    category: "Figurines",
+    categories: ["Figurines"],
+    description: "Six approximately 10 cm Attack on Titan chibi figures with individual display bases. Base retail price shown; promotional discounts are not included.",
+    image: "",
+    tags: ["aot", "eren", "levi", "chibi", "set of six"],
+    offers: [
+      { store: "Action Nook", price: 1499, stock: "Check retailer for current availability", checkedAt: "16 Dec 2026", url: "https://actionnook.in/product/attack-on-titan-chibi-figure-set-of-6-10-cm-each" }
+    ],
+    alternatives: []
+  },
+  {
+    id: "ken-kaneki-red-kagune",
+    name: "Ken Kaneki Red Kagune Figure",
+    anime: "Tokyo Ghoul",
+    character: "Ken Kaneki",
+    category: "Figurines",
+    categories: ["Figurines"],
+    description: "Ken Kaneki collectible figure featuring a red Kagune design. Base retail price shown; promotional discounts are not included.",
+    image: "",
+    tags: ["tokyo ghoul", "kaneki", "kagune"],
+    offers: [
+      { store: "Action Nook", price: 1399, stock: "Check retailer for current availability", checkedAt: "16 Dec 2026", url: "https://www.actionnook.in/" }
+    ],
+    alternatives: []
+  },
+  {
+    id: "luffy-gear-4-haki",
+    name: "Monkey D. Luffy Gear 4 Haki Figure",
+    anime: "One Piece",
+    character: "Monkey D. Luffy",
+    category: "Figurines",
+    categories: ["Figurines"],
+    description: "Gear 4 Haki Luffy collectible figure, listed at approximately 20 cm. Base retail price shown; promotional discounts are not included.",
+    image: "",
+    tags: ["one piece", "luffy", "gear 4", "haki"],
+    offers: [
+      { store: "Action Nook", price: 1099, stock: "Check retailer for current availability", checkedAt: "16 Dec 2026", url: "https://www.actionnook.in/" }
+    ],
+    alternatives: []
+  },
+  {
+    id: "sung-jinwoo-shadow-monarch",
+    name: "Sung Jinwoo Shadow Monarch Figure",
+    anime: "Solo Leveling",
+    character: "Sung Jinwoo",
+    category: "Figurines",
+    categories: ["Figurines"],
+    description: "Shadow Monarch-themed Sung Jinwoo collectible figure, listed at approximately 21 cm. Base retail price shown; promotional discounts are not included.",
+    image: "",
+    tags: ["solo leveling", "sung jinwoo", "shadow monarch"],
+    offers: [
+      { store: "Action Nook", price: 1099, stock: "Check retailer for current availability", checkedAt: "16 Dec 2026", url: "https://www.actionnook.in/" }
+    ],
+    alternatives: []
+  },
+
+  // ─────────────── NEW: ADAWWRABLY ───────────────
+  {
+    id: "hinata-haikyuu-sitting",
+    name: "Hinata Haikyuu Sitting Figure",
+    anime: "Haikyuu!!",
+    character: "Shoyo Hinata",
+    category: "Figurines",
+    categories: ["Figurines"],
+    description: "12 cm PVC Hinata figure in a sitting pose with a water bottle accessory. Base retail price shown; promotional discounts are not included.",
+    image: "",
+    tags: ["haikyuu", "hinata", "karasuno", "volleyball"],
+    offers: [
+      { store: "Adawwrably", price: 999, stock: "Only 2 left when checked", checkedAt: "16 Dec 2026", url: "https://adawwrably.in/product/hinata-haikyuu-sitting-figure/" }
+    ],
+    alternatives: []
+  },
+  {
+    id: "gojo-satoru-standing",
+    name: "Gojo Satoru Standing Figure",
+    anime: "Jujutsu Kaisen",
+    character: "Satoru Gojo",
+    category: "Figurines",
+    categories: ["Figurines"],
+    description: "17 cm PVC Gojo Satoru figure in a standing pose. This is a separate product from the existing 31 cm Gojo figure. Base retail price shown; promotional discounts are not included.",
+    image: "",
+    tags: ["jujutsu kaisen", "gojo", "satoru gojo"],
+    offers: [
+      { store: "Adawwrably", price: 1499, stock: "Only 2 left when checked", checkedAt: "16 Dec 2026", url: "https://adawwrably.in/product/gojo-satoru-standing-figure/" }
+    ],
+    alternatives: []
+  },
+  {
+    id: "zenitsu-plushie-keychain",
+    name: "Zenitsu Demon Slayer Plushie Keychain",
+    anime: "Demon Slayer",
+    character: "Zenitsu Agatsuma",
+    category: "Plushies",
+    categories: ["Plushies", "Keychains"],
+    description: "Zenitsu plushie keychain made with minky fabric and PP cotton filling, approximately 5–8 inches. Base retail price shown; promotional discounts are not included.",
+    image: "",
+    tags: ["demon slayer", "zenitsu", "plushie", "keychain"],
+    offers: [
+      { store: "Adawwrably", price: 499, stock: "Only 4 left when checked", checkedAt: "16 Dec 2026", url: "https://adawwrably.in/product/zenitsu-demon-slayer-plushie-keychain/" }
+    ],
+    alternatives: []
+  },
+  {
+    id: "tanjiro-vibration-stars",
+    name: "Tanjiro Kamado Vibration Stars Figure",
+    anime: "Demon Slayer",
+    character: "Tanjiro Kamado",
+    category: "Figurines",
+    categories: ["Figurines"],
+    description: "Approximately 25 cm PVC Bandai Namco Banpresto Vibration Stars Tanjiro Kamado figure. Base retail price shown; promotional discounts are not included.",
+    image: "",
+    tags: ["demon slayer", "tanjiro", "banpresto", "vibration stars"],
+    offers: [
+      { store: "Adawwrably", price: 3999, stock: "Only 1 left when checked", checkedAt: "16 Dec 2026", url: "https://adawwrably.in/product/demon-slayer-kimetsu-no-yaiba-vibration-stars-tanjiro-kamado-figure/" }
+    ],
+    alternatives: []
+  },
+  {
+    id: "jujutsu-kaisen-duotone-poster",
+    name: "Jujutsu Kaisen Duotone Poster",
+    anime: "Jujutsu Kaisen",
+    character: "Jujutsu Kaisen characters",
+    category: "Posters & Prints",
+    categories: ["Posters & Prints"],
+    description: "A3 Jujutsu Kaisen duotone poster printed on 300 GSM paper. Base retail price shown; promotional discounts are not included.",
+    image: "",
+    tags: ["jujutsu kaisen", "poster", "wall art", "gojo"],
+    offers: [
+      { store: "Adawwrably", price: 199, stock: "Check retailer for current availability", checkedAt: "16 Dec 2026", url: "https://adawwrably.in/product/jujutsu-kaisen-duotone-poster/" }
+    ],
+    alternatives: []
+  },
+
+  // ─────────────── NEW: BLINKIT ───────────────
+  {
+    id: "death-note-pendant-necklace",
+    name: "Offo Death Note Anime Pendant Necklace",
+    anime: "Death Note",
+    character: "Death Note",
+    category: "Jewellery",
+    categories: ["Jewellery", "Accessories"],
+    description: "Offo Death Note-themed anime pendant necklace. Base retail price has not yet been confirmed.",
+    image: "",
+    tags: ["death note", "offo", "necklace", "pendant"],
+    offers: [
+      { store: "Blinkit", price: null, stock: "Stock and local availability not verified", checkedAt: "16 Dec 2026", url: "https://blinkit.com/prn/offo-death-note-anime-pendant-necklace-silver/prid/1426999" }
+    ],
+    alternatives: []
+  },
+  {
+    id: "naruto-volume-01",
+    name: "Naruto Volume 01 Manga",
+    anime: "Naruto",
+    character: "Naruto Uzumaki",
+    category: "Manga & Books",
+    categories: ["Manga & Books"],
+    description: "Naruto manga, Volume 01. Base retail price has not yet been confirmed.",
+    image: "",
+    tags: ["naruto", "manga", "volume 1", "book"],
+    offers: [
+      { store: "Blinkit", price: null, stock: "Stock and local availability not verified", checkedAt: "16 Dec 2026", url: "https://blinkit.com/prn/naruto-01/prid/508493" }
+    ],
+    alternatives: []
   }
 ];
-
 
 
 // ───────────── NAKAMA DISTRICT AVAILABILITY SYSTEM ─────────────
@@ -497,6 +667,15 @@ window.NAKAMA_RETAILERS = {
     panIndiaStatus: "unverified",
     hyderabadStatus: "unverified",
     note: "Shipping policy awaiting confirmation."
+  },
+
+  "Adawwrably": {
+    type: "specialist",
+    catalogueGroup: "unverified",
+    catalogueLabel: "Shipping policy not verified",
+    panIndiaStatus: "unverified",
+    hyderabadStatus: "unverified",
+    note: "Shipping policy and product-specific Hyderabad delivery are awaiting confirmation."
   },
 
   "Flipkart": {
@@ -623,4 +802,3 @@ window.NAKAMA_AVAILABILITY = {
 window.NAKAMA_DELIVERY = window.NAKAMA_AVAILABILITY;
 
 window.NAKAMA_AVAILABILITY.initialise();
-
