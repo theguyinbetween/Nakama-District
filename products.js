@@ -1,4 +1,3 @@
-
 window.NAKAMA_PRODUCTS = [
   // ─────────────── NARUTO ───────────────
   {
@@ -457,7 +456,7 @@ window.NAKAMA_PRODUCTS = [
     category: "Figurines",
     categories: ["Figurines"],
     description: "Six approximately 10 cm Attack on Titan chibi figures with individual display bases. Base retail price shown; promotional discounts are not included.",
-    image: "",
+    image: "https://cdn.shopify.com/s/files/1/0687/7413/3934/files/A43E6D1B-B2B5-4ABF-9E1F-9356E3D3ABB2.png?v=1793712712&width=800",
     tags: ["aot", "eren", "levi", "chibi", "set of six"],
     offers: [
       { store: "Action Nook", price: 1499, stock: "Check retailer for current availability", checkedAt: "16 Dec 2026", url: "https://actionnook.in/product/attack-on-titan-chibi-figure-set-of-6-10-cm-each" }
@@ -472,10 +471,10 @@ window.NAKAMA_PRODUCTS = [
     category: "Figurines",
     categories: ["Figurines"],
     description: "Ken Kaneki collectible figure featuring a red Kagune design. Base retail price shown; promotional discounts are not included.",
-    image: "",
+    image: "https://cdn.shopify.com/s/files/1/0687/7413/3934/files/F40256EE-854F-4971-994E-572233689277.png?v=1793711427&width=800",
     tags: ["tokyo ghoul", "kaneki", "kagune"],
     offers: [
-      { store: "Action Nook", price: 1399, stock: "Check retailer for current availability", checkedAt: "16 Dec 2026", url: "https://www.actionnook.in/" }
+      { store: "Action Nook", price: 1399, stock: "Check retailer for current availability", checkedAt: "16 Dec 2026", url: "https://actionnook.in/product/ken-kaneki-tokyo-ghoul-red-kagune-action-figure-25-cm" }
     ],
     alternatives: []
   },
@@ -487,10 +486,10 @@ window.NAKAMA_PRODUCTS = [
     category: "Figurines",
     categories: ["Figurines"],
     description: "Gear 4 Haki Luffy collectible figure, listed at approximately 20 cm. Base retail price shown; promotional discounts are not included.",
-    image: "",
+    image: "https://cdn.shopify.com/s/files/1/0687/7413/3934/files/0BEE21FF-6A40-4908-9E79-C188822F5CDB.png?v=1793711216&width=800",
     tags: ["one piece", "luffy", "gear 4", "haki"],
     offers: [
-      { store: "Action Nook", price: 1099, stock: "Check retailer for current availability", checkedAt: "16 Dec 2026", url: "https://www.actionnook.in/" }
+      { store: "Action Nook", price: 1099, stock: "Check retailer for current availability", checkedAt: "16 Dec 2026", url: "https://actionnook.in/product/monkey-d-luffy-gear-4-haki-action-figure-20-cm-one-piece" }
     ],
     alternatives: []
   },
@@ -502,10 +501,10 @@ window.NAKAMA_PRODUCTS = [
     category: "Figurines",
     categories: ["Figurines"],
     description: "Shadow Monarch-themed Sung Jinwoo collectible figure, listed at approximately 21 cm. Base retail price shown; promotional discounts are not included.",
-    image: "",
+    image: "https://cdn.shopify.com/s/files/1/0687/7413/3934/files/77093DC6-248E-4F06-A723-E3770EC42A4C.png?v=1793710297&width=800",
     tags: ["solo leveling", "sung jinwoo", "shadow monarch"],
     offers: [
-      { store: "Action Nook", price: 1099, stock: "Check retailer for current availability", checkedAt: "16 Dec 2026", url: "https://www.actionnook.in/" }
+      { store: "Action Nook", price: 1099, stock: "Check retailer for current availability", checkedAt: "16 Dec 2026", url: "https://actionnook.in/product/sung-jinwoo-shadow-monarch-action-figure-21-cm-solo-leveling" }
     ],
     alternatives: []
   },
@@ -519,7 +518,7 @@ window.NAKAMA_PRODUCTS = [
     category: "Figurines",
     categories: ["Figurines"],
     description: "12 cm PVC Hinata figure in a sitting pose with a water bottle accessory. Base retail price shown; promotional discounts are not included.",
-    image: "",
+    image: "https://adawwrably.in/wp-content/uploads/2025/09/Hinata-Haikyuu-Sitting-Figure-scaled-150x188.jpg",
     tags: ["haikyuu", "hinata", "karasuno", "volleyball"],
     offers: [
       { store: "Adawwrably", price: 999, stock: "Only 2 left when checked", checkedAt: "16 Dec 2026", url: "https://adawwrably.in/product/hinata-haikyuu-sitting-figure/" }
@@ -534,7 +533,7 @@ window.NAKAMA_PRODUCTS = [
     category: "Figurines",
     categories: ["Figurines"],
     description: "17 cm PVC Gojo Satoru figure in a standing pose. This is a separate product from the existing 31 cm Gojo figure. Base retail price shown; promotional discounts are not included.",
-    image: "",
+    image: "https://adawwrably.in/wp-content/uploads/2025/09/Gojo-Satoru-Standing-Figure-3-scaled-150x188.jpg",
     tags: ["jujutsu kaisen", "gojo", "satoru gojo"],
     offers: [
       { store: "Adawwrably", price: 1499, stock: "Only 2 left when checked", checkedAt: "16 Dec 2026", url: "https://adawwrably.in/product/gojo-satoru-standing-figure/" }
@@ -549,7 +548,7 @@ window.NAKAMA_PRODUCTS = [
     category: "Plushies",
     categories: ["Plushies", "Keychains"],
     description: "Zenitsu plushie keychain made with minky fabric and PP cotton filling, approximately 5–8 inches. Base retail price shown; promotional discounts are not included.",
-    image: "",
+    image: "https://adawwrably.in/wp-content/uploads/2025/08/Zenitsu-Demon-Slayer-Plushie-Keychain-scaled-150x188.jpg",
     tags: ["demon slayer", "zenitsu", "plushie", "keychain"],
     offers: [
       { store: "Adawwrably", price: 499, stock: "Only 4 left when checked", checkedAt: "16 Dec 2026", url: "https://adawwrably.in/product/zenitsu-demon-slayer-plushie-keychain/" }
@@ -564,7 +563,7 @@ window.NAKAMA_PRODUCTS = [
     category: "Figurines",
     categories: ["Figurines"],
     description: "Approximately 25 cm PVC Bandai Namco Banpresto Vibration Stars Tanjiro Kamado figure. Base retail price shown; promotional discounts are not included.",
-    image: "",
+    image: "https://adawwrably.in/wp-content/uploads/2025/07/1-13-scaled-150x188.jpg",
     tags: ["demon slayer", "tanjiro", "banpresto", "vibration stars"],
     offers: [
       { store: "Adawwrably", price: 3999, stock: "Only 1 left when checked", checkedAt: "16 Dec 2026", url: "https://adawwrably.in/product/demon-slayer-kimetsu-no-yaiba-vibration-stars-tanjiro-kamado-figure/" }
@@ -579,7 +578,7 @@ window.NAKAMA_PRODUCTS = [
     category: "Posters & Prints",
     categories: ["Posters & Prints"],
     description: "A3 Jujutsu Kaisen duotone poster printed on 300 GSM paper. Base retail price shown; promotional discounts are not included.",
-    image: "",
+    image: "https://adawwrably.in/wp-content/uploads/2025/03/54-1-scaled-150x188.webp",
     tags: ["jujutsu kaisen", "poster", "wall art", "gojo"],
     offers: [
       { store: "Adawwrably", price: 199, stock: "Check retailer for current availability", checkedAt: "16 Dec 2026", url: "https://adawwrably.in/product/jujutsu-kaisen-duotone-poster/" }
@@ -596,7 +595,7 @@ window.NAKAMA_PRODUCTS = [
     category: "Jewellery",
     categories: ["Jewellery", "Accessories"],
     description: "Offo Death Note-themed anime pendant necklace. Base retail price has not yet been confirmed.",
-    image: "",
+    image: "https://cdn.grofers.com/da/cms-assets/cms/product/638ed1dc9e76475980ff75fd5b2b92ca.jpg",
     tags: ["death note", "offo", "necklace", "pendant"],
     offers: [
       { store: "Blinkit", price: null, stock: "Stock and local availability not verified", checkedAt: "16 Dec 2026", url: "https://blinkit.com/prn/offo-death-note-anime-pendant-necklace-silver/prid/1426999" }
@@ -611,7 +610,7 @@ window.NAKAMA_PRODUCTS = [
     category: "Manga & Books",
     categories: ["Manga & Books"],
     description: "Naruto manga, Volume 01. Base retail price has not yet been confirmed.",
-    image: "",
+    image: "https://cdn.grofers.com/da/cms-assets/cms/product/5fdc5906-92ef-4faa-bbfb-92cf19d6303d.jpg",
     tags: ["naruto", "manga", "volume 1", "book"],
     offers: [
       { store: "Blinkit", price: null, stock: "Stock and local availability not verified", checkedAt: "16 Dec 2026", url: "https://blinkit.com/prn/naruto-01/prid/508493" }
@@ -619,8 +618,6 @@ window.NAKAMA_PRODUCTS = [
     alternatives: []
   }
 ];
-
-
 // ───────────── NAKAMA DISTRICT AVAILABILITY SYSTEM ─────────────
 
 window.NAKAMA_RETAILERS = {
