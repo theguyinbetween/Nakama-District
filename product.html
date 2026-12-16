@@ -53,6 +53,12 @@ main{width:min(1100px,88%);margin:45px auto}
 .delivery-status.verified{background:#203a2b;color:#9beab3}
 .delivery-status.unavailable{background:#402525;color:#ffaaaa}
 .delivery-status.temporarily_unavailable{background:#30283b;color:#d8c7e9}
+.delivery-status.claimed,.delivery-status.shipping_indicated{background:#30283b;color:#d8c7e9}
+.delivery-status.not_applicable{background:#211b29;color:#a99db9}
+.availability-line{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:9px 0;border-bottom:1px solid #30283b;font-size:11px}
+.availability-line:last-of-type{border-bottom:0}
+.availability-name{color:#cfc2dc}
+.availability-note{color:#a99db9;font-size:11px;line-height:1.6;margin-top:9px}
 .delivery-details{font-size:11px;color:#bcb2c9;line-height:1.7;margin-top:8px}
 .delivery-details a{color:#c9a4ff;text-decoration:underline}
 .alternative{padding:13px 0;border-top:1px solid #30283b}
@@ -108,12 +114,12 @@ footer{text-align:center;padding:35px;color:#82778f;font-size:12px}
 
 <div class="delivery">
 <div class="delivery-top">
-<span class="delivery-title">HYDERABAD DELIVERY PILOT</span>
-<span class="delivery-pin">Test PIN: 500001</span>
+<span class="delivery-title">NAKAMA DELIVERY CHECK</span>
+<span class="delivery-pin">Hyderabad test PIN: 500001</span>
 </div>
 <p class="muted">
-Delivery information is checked separately for each retailer.
-"Not checked" does not mean delivery is unavailable.
+We distinguish product-specific delivery from the retailer's general shipping policy.
+"Not verified" does not mean delivery is unavailable.
 </p>
 </div>
 
@@ -129,7 +135,7 @@ Delivery information is checked separately for each retailer.
 Colours compare listed prices for this exact product only.
 Different sizes, editions or versions are not mixed into the comparison.
 Prices and availability can change, so confirm them with the retailer before ordering.
-Delivery status is only confirmed when the retailer's PIN-code checker explicitly confirms it.
+A delivery status is verified only when supported by product-specific evidence.
 </p>
 </div>
 </div>
@@ -165,7 +171,6 @@ const meta = document.getElementById("meta");
 
 function addPill(text) {
   if (!text) return;
-
   const el = document.createElement("span");
   el.className = "pill";
   el.textContent = text;
@@ -220,37 +225,56 @@ function getPriceRanks(offers) {
   return ranks;
 }
 
-function getDeliveryStatus(delivery) {
-  if (!delivery || delivery.pincode !== TEST_PIN) {
-    return "unverified";
-  }
-
-  const allowed = [
-    "verified",
-    "unverified",
-    "unavailable",
-    "temporarily_unavailable"
-  ];
-
-  return allowed.includes(delivery.status)
-    ? delivery.status
-    : "unverified";
-}
-
-function getDeliveryLabel(status) {
+function getStatusLabel(status) {
   const labels = {
-    verified: "Delivery verified",
-    unverified: "Not checked",
-    unavailable: "Unavailable for this PIN",
-    temporarily_unavailable: "Temporarily unavailable"
+    verified: "Verified",
+    claimed: "Shipping claimed",
+    shipping_indicated: "Shipping indicated",
+    unverified: "Not verified",
+    unavailable: "Unavailable",
+    temporarily_unavailable: "Temporarily unavailable",
+    not_applicable: "Not applicable"
   };
 
-  return labels[status] || "Not checked";
+  return labels[status] || "Not verified";
+}
+
+function getStatusClass(status) {
+  const allowed = [
+    "verified",
+    "claimed",
+    "shipping_indicated",
+    "unverified",
+    "unavailable",
+    "temporarily_unavailable",
+    "not_applicable"
+  ];
+
+  return allowed.includes(status) ? status : "unverified";
+}
+
+function createAvailabilityLine(label, status) {
+  const line = document.createElement("div");
+  line.className = "availability-line";
+
+  const name = document.createElement("span");
+  name.className = "availability-name";
+  name.textContent = label;
+
+  const badge = document.createElement("span");
+  badge.className = "delivery-status " + getStatusClass(status);
+  badge.textContent = getStatusLabel(status);
+
+  line.append(name, badge);
+  return line;
 }
 
 function createDeliveryPanel(offer) {
   const delivery = offer.delivery || {};
-  const status = getDeliveryStatus(delivery);
+  const shipping = offer.shipping || {};
+
+  const retailers = window.NAKAMA_RETAILERS || {};
+  const retailer = retailers[offer.store] || {};
 
   const panel = document.createElement("div");
   panel.className = "delivery";
@@ -260,81 +284,164 @@ function createDeliveryPanel(offer) {
 
   const title = document.createElement("span");
   title.className = "delivery-title";
-  title.textContent = "DELIVERY TO HYDERABAD";
+  title.textContent = "DELIVERY & SHIPPING";
 
-  const badge = document.createElement("span");
-  badge.className = "delivery-status " + status;
-  badge.textContent = getDeliveryLabel(status);
+  const pin = document.createElement("span");
+  pin.className = "delivery-pin";
+  pin.textContent = "Test PIN: " + TEST_PIN;
 
-  top.append(title, badge);
+  top.append(title, pin);
   panel.appendChild(top);
+
+  let hyderabadStatus =
+    shipping.hyderabadProductStatus || "unverified";
+
+  // Support the previous delivery verification structure.
+  if (
+    !shipping.hyderabadProductStatus &&
+    delivery.pincode === TEST_PIN
+  ) {
+    hyderabadStatus = delivery.status || "unverified";
+  }
+
+  const panIndiaStatus =
+    shipping.panIndiaProductStatus || "unverified";
+
+  const retailerHyderabad =
+    retailer.hyderabadStatus || "unverified";
+
+  const retailerPanIndia =
+    retailer.panIndiaStatus || "unverified";
+
+  panel.appendChild(
+    createAvailabilityLine(
+      "This product · Hyderabad",
+      hyderabadStatus
+    )
+  );
+
+  panel.appendChild(
+    createAvailabilityLine(
+      "This product · Pan-India",
+      panIndiaStatus
+    )
+  );
+
+  panel.appendChild(
+    createAvailabilityLine(
+      "Retailer · Hyderabad policy",
+      retailerHyderabad
+    )
+  );
+
+  panel.appendChild(
+    createAvailabilityLine(
+      "Retailer · Pan-India policy",
+      retailerPanIndia
+    )
+  );
 
   const details = document.createElement("div");
   details.className = "delivery-details";
 
-  const pinLine = document.createElement("div");
-  pinLine.textContent = "PIN code: " + TEST_PIN;
-  details.appendChild(pinLine);
-
-  if (status === "verified") {
-    if (delivery.estimatedDays !== null &&
-        delivery.estimatedDays !== undefined &&
-        delivery.estimatedDays !== "") {
+  if (
+    hyderabadStatus === "verified" &&
+    delivery.pincode === TEST_PIN
+  ) {
+    if (
+      delivery.estimatedDays !== null &&
+      delivery.estimatedDays !== undefined &&
+      delivery.estimatedDays !== ""
+    ) {
       const eta = document.createElement("div");
-      eta.textContent = "Estimated delivery: " +
+      eta.textContent =
+        "Estimated Hyderabad delivery: " +
         delivery.estimatedDays + " days";
       details.appendChild(eta);
     }
 
-    if (delivery.deliveryFee !== null &&
-        delivery.deliveryFee !== undefined &&
-        delivery.deliveryFee !== "") {
+    if (
+      delivery.deliveryFee !== null &&
+      delivery.deliveryFee !== undefined &&
+      delivery.deliveryFee !== ""
+    ) {
       const fee = document.createElement("div");
-      fee.textContent = "Delivery fee: " +
-        money(delivery.deliveryFee);
+      fee.textContent =
+        "Delivery fee: " + money(delivery.deliveryFee);
       details.appendChild(fee);
     }
 
     if (delivery.method) {
       const method = document.createElement("div");
-      method.textContent = "Delivery method: " + delivery.method;
+      method.textContent =
+        "Delivery method: " + delivery.method;
       details.appendChild(method);
     }
   }
 
   if (delivery.checkedAt) {
     const checked = document.createElement("div");
-    checked.textContent = "Last checked: " + delivery.checkedAt;
+    checked.textContent =
+      "Hyderabad last checked: " + delivery.checkedAt;
     details.appendChild(checked);
   }
 
-  const note = document.createElement("div");
-  note.textContent = delivery.notes ||
-    (status === "unverified"
-      ? "Delivery has not been checked yet."
-      : "");
-  if (note.textContent) details.appendChild(note);
+  if (shipping.checkedAt) {
+    const checked = document.createElement("div");
+    checked.textContent =
+      "Product shipping last checked: " + shipping.checkedAt;
+    details.appendChild(checked);
+  }
 
-  if (delivery.evidenceUrl && status !== "unverified") {
-    try {
-      const evidenceUrl = new URL(delivery.evidenceUrl);
+  const notes = document.createElement("div");
+  notes.className = "availability-note";
 
-      if (evidenceUrl.protocol === "https:" ||
-          evidenceUrl.protocol === "http:") {
-        const evidence = document.createElement("a");
-        evidence.href = evidenceUrl.href;
-        evidence.target = "_blank";
-        evidence.rel = "noopener noreferrer";
-        evidence.textContent = "Verification evidence";
-        details.appendChild(evidence);
-      }
-    } catch {
-      // Ignore invalid evidence URLs.
-    }
+  notes.textContent =
+    shipping.notes ||
+    delivery.notes ||
+    retailer.note ||
+    "Product-specific delivery has not yet been confirmed.";
+
+  details.appendChild(notes);
+
+  if (delivery.evidenceUrl) {
+    addEvidenceLink(
+      details,
+      delivery.evidenceUrl,
+      "Hyderabad verification evidence"
+    );
+  }
+
+  if (shipping.evidenceUrl) {
+    addEvidenceLink(
+      details,
+      shipping.evidenceUrl,
+      "Product shipping evidence"
+    );
   }
 
   panel.appendChild(details);
   return panel;
+}
+
+function addEvidenceLink(container, url, label) {
+  try {
+    const evidenceUrl = new URL(url);
+
+    if (
+      evidenceUrl.protocol === "https:" ||
+      evidenceUrl.protocol === "http:"
+    ) {
+      const evidence = document.createElement("a");
+      evidence.href = evidenceUrl.href;
+      evidence.target = "_blank";
+      evidence.rel = "noopener noreferrer";
+      evidence.textContent = label;
+      container.appendChild(evidence);
+    }
+  } catch {
+    // Ignore invalid evidence URLs.
+  }
 }
 
 if (!product) {
