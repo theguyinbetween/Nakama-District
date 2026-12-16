@@ -210,6 +210,39 @@ header{
   background:var(--surface);color:white;border:1px solid var(--border);
   border-radius:7px;padding:10px;font-size:11px;
 }
+
+/* RETAILER FILTERS */
+.retailer-filter-section{
+  margin:18px 0 12px;
+}
+.retailer-filter-title{
+  color:var(--purple2);
+  font-size:10px;
+  font-weight:900;
+  letter-spacing:1.5px;
+  margin-bottom:10px;
+}
+.retailer-filter-row{
+  display:flex;
+  gap:8px;
+  flex-wrap:wrap;
+}
+.retailer-filter-btn{
+  border:1px solid var(--border);
+  background:var(--surface);
+  color:#c9c2d3;
+  padding:9px 13px;
+  border-radius:7px;
+  font-size:11px;
+  font-weight:700;
+}
+.retailer-filter-btn.active,
+.retailer-filter-btn:hover{
+  background:rgba(149,101,255,.18);
+  border-color:var(--purple);
+  color:white;
+}
+
 .product-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:17px}
 .product-card{
   min-width:0;overflow:hidden;border-radius:11px;
@@ -571,6 +604,15 @@ footer{border-top:1px solid var(--border);background:#08070b;padding:45px 0 25px
       </select>
     </div>
 
+    <div class="retailer-filter-section">
+      <div class="retailer-filter-title">SHOP BY RETAILER</div>
+      <div class="retailer-filter-row" id="retailerFilterRow">
+        <button class="retailer-filter-btn active" data-retailer="all">
+          ALL STORES
+        </button>
+      </div>
+    </div>
+
     <p class="shipping-note">
       Shipping labels describe retailer or platform coverage, not guaranteed
       delivery of every product. Product-specific delivery has not been confirmed
@@ -761,9 +803,11 @@ footer{border-top:1px solid var(--border);background:#08070b;padding:45px 0 25px
   const searchInput = document.getElementById("searchInput");
   const sortSelect = document.getElementById("sortSelect");
   const filterRow = document.getElementById("filterRow");
+  const retailerFilterRow = document.getElementById("retailerFilterRow");
 
   let activeFilter = "all";
   let activeSearch = "";
+  let activeRetailer = "all";
 
   function safe(value){
     return String(value ?? "").replace(/[&<>"']/g, char => ({
@@ -800,6 +844,18 @@ footer{border-top:1px solid var(--border);background:#08070b;padding:45px 0 25px
     return Array.isArray(product.offers) && product.offers.length
       ? product.offers[0]
       : {};
+  }
+
+  // Use the selected retailer's own offer when a retailer filter is active.
+  function getDisplayOffer(product){
+    if(activeRetailer !== "all"){
+      const matchingOffers = getOffers(product)
+        .filter(offer => offer.store === activeRetailer);
+
+      if(matchingOffers.length) return matchingOffers[0];
+    }
+
+    return getBestOffer(product);
   }
 
   function getPriceRank(product, offer){
@@ -912,8 +968,14 @@ footer{border-top:1px solid var(--border);background:#08070b;padding:45px 0 25px
   function getFilteredProducts(){
     let result = products.filter(product => {
 
-      const offer = getBestOffer(product);
+      const offer = getDisplayOffer(product);
       const shipping = getShippingInfo(product,offer);
+
+      const retailerMatch =
+        activeRetailer === "all" ||
+        (product.offers || []).some(offer =>
+          offer.store === activeRetailer
+        );
 
       let filterMatch = true;
 
@@ -940,20 +1002,20 @@ footer{border-top:1px solid var(--border);background:#08070b;padding:45px 0 25px
       const searchMatch =
         !activeSearch || getSearchText(product).includes(activeSearch);
 
-      return filterMatch && searchMatch;
+      return filterMatch && searchMatch && retailerMatch;
     });
 
     const sort = sortSelect.value;
 
     if(sort === "low"){
       result.sort((a,b) =>
-        (Number(getBestOffer(a).price) || Infinity) -
-        (Number(getBestOffer(b).price) || Infinity)
+        (Number(getDisplayOffer(a).price) || Infinity) -
+        (Number(getDisplayOffer(b).price) || Infinity)
       );
     }else if(sort === "high"){
       result.sort((a,b) =>
-        (Number(getBestOffer(b).price) || 0) -
-        (Number(getBestOffer(a).price) || 0)
+        (Number(getDisplayOffer(b).price) || 0) -
+        (Number(getDisplayOffer(a).price) || 0)
       );
     }else if(sort === "az"){
       result.sort((a,b) =>
@@ -965,7 +1027,7 @@ footer{border-top:1px solid var(--border);background:#08070b;padding:45px 0 25px
   }
 
   function productCard(product){
-    const offer = getBestOffer(product);
+    const offer = getDisplayOffer(product);
     const rank = getPriceRank(product,offer);
     const shipping = getShippingInfo(product,offer);
 
@@ -1030,6 +1092,41 @@ footer{border-top:1px solid var(--border);background:#08070b;padding:45px 0 25px
     `;
   }
 
+  // Automatically create filters from retailers present in products.js.
+  function renderRetailerFilters(){
+    const retailers = [...new Set(
+      products.flatMap(product =>
+        (product.offers || [])
+          .map(offer => offer.store)
+          .filter(Boolean)
+      )
+    )].sort((a,b) => a.localeCompare(b));
+
+    const buttons = [
+      `<button class="retailer-filter-btn ${activeRetailer === "all" ? "active" : ""}"
+        data-retailer="all">ALL STORES</button>`,
+
+      ...retailers.map(retailer => `
+        <button class="retailer-filter-btn ${activeRetailer === retailer ? "active" : ""}"
+          data-retailer="${safe(retailer)}">
+          ${safe(retailer.toUpperCase())}
+        </button>
+      `)
+    ];
+
+    retailerFilterRow.innerHTML = buttons.join("");
+  }
+
+  retailerFilterRow.addEventListener("click",event => {
+    const button = event.target.closest("[data-retailer]");
+    if(!button) return;
+
+    activeRetailer = button.dataset.retailer;
+
+    renderRetailerFilters();
+    renderProducts();
+  });
+
   function renderProducts(){
     const result = getFilteredProducts();
 
@@ -1067,12 +1164,14 @@ footer{border-top:1px solid var(--border);background:#08070b;padding:45px 0 25px
       const category = card.dataset.category;
       activeFilter = category;
       activeSearch = "";
+      activeRetailer = "all";
       searchInput.value = "";
 
       document.querySelectorAll(".filter-btn").forEach(button => {
         button.classList.toggle("active",button.dataset.filter === "all");
       });
 
+      renderRetailerFilters();
       renderProducts();
     });
   });
@@ -1138,6 +1237,7 @@ footer{border-top:1px solid var(--border);background:#08070b;padding:45px 0 25px
       </div>
     `;
   }else{
+    renderRetailerFilters();
     renderProducts();
   }
 
