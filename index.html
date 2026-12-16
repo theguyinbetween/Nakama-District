@@ -86,6 +86,13 @@ header{position:sticky;top:0;z-index:100;background:rgba(9,8,13,.91);backdrop-fi
 .category-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
 .category-card{padding:19px;border:1px solid var(--border);background:var(--surface);border-radius:10px;transition:.2s}
 .category-card:hover{border-color:var(--purple);background:var(--surface2);transform:translateY(-3px)}
+.category-card.active{
+ border-color:var(--purple);
+ background:linear-gradient(145deg,rgba(149,101,255,.22),rgba(149,101,255,.07));
+ box-shadow:0 0 0 1px rgba(149,101,255,.25),0 8px 25px rgba(117,68,200,.13);
+}
+.category-card.active .cat-icon,
+.category-card.active strong{color:var(--purple2)}
 .category-card .cat-icon{font-size:25px}
 .category-card strong{display:block;margin-top:9px;font-size:13px}
 .category-card small{color:var(--muted);font-size:10px}
@@ -484,7 +491,7 @@ footer{border-top:1px solid var(--border);background:#08070b;padding:45px 0 25px
   let result=products.filter(product=>{
    const offer=getDisplayOffer(product);
    const shipping=getShippingInfo(product,offer);
-   const retailerMatch=activeRetailer==="all"||(product.offers||[]).some(item=>item.store===activeRetailer);
+   const retailerMatch=activeRetailer==="all"||getOffers(product).some(item=>item.store===activeRetailer);
    let filterMatch=true;
 
    if(activeFilter.startsWith("shipping:")){
@@ -533,8 +540,16 @@ footer{border-top:1px solid var(--border);background:#08070b;padding:45px 0 25px
   </article>`;
  }
 
+ // Only retailers with at least one valid, priced offer get a filter button.
  function renderRetailerFilters(){
-  const retailers=[...new Set(products.flatMap(product=>(product.offers||[]).map(offer=>offer.store).filter(Boolean)))].sort((a,b)=>a.localeCompare(b));
+  const retailers=[...new Set(
+   products.flatMap(product=>getOffers(product).map(offer=>offer.store).filter(Boolean))
+  )].sort((a,b)=>a.localeCompare(b));
+
+  if(activeRetailer!=="all"&&!retailers.includes(activeRetailer)){
+   activeRetailer="all";
+  }
+
   retailerFilterRow.innerHTML=[
    `<button class="retailer-filter-btn ${activeRetailer==="all"?"active":""}" data-retailer="all">ALL STORES</button>`,
    ...retailers.map(retailer=>`<button class="retailer-filter-btn ${activeRetailer===retailer?"active":""}" data-retailer="${safe(retailer)}">${safe(retailer.toUpperCase())}</button>`)
@@ -550,9 +565,20 @@ footer{border-top:1px solid var(--border);background:#08070b;padding:45px 0 25px
   productGrid.innerHTML=result.map(productCard).join("");
  }
 
+ // Keep category cards and catalogue filters visually in sync.
+ function syncCategoryCards(){
+  document.querySelectorAll("[data-category]").forEach(card=>{
+   card.classList.toggle("active",card.dataset.category===activeFilter);
+   card.setAttribute("aria-pressed",String(card.dataset.category===activeFilter));
+  });
+ }
+
  function setFilter(value){
   activeFilter=value;
-  document.querySelectorAll(".filter-btn").forEach(button=>button.classList.toggle("active",button.dataset.filter===value));
+  document.querySelectorAll(".filter-btn").forEach(button=>
+   button.classList.toggle("active",button.dataset.filter===value)
+  );
+  syncCategoryCards();
   renderProducts();
  }
 
@@ -721,27 +747,38 @@ footer{border-top:1px solid var(--border);background:#08070b;padding:45px 0 25px
    }))
    .sort((a,b)=>a.name.localeCompare(b.name));
 
-  comingGrid.innerHTML=comingStores.map(store=>`
-   <article class="store-card">
-    <div class="store-top">
-     <div class="store-mark">${safe(getStoreInitials(store.name))}</div>
-     <div>
-      <h3>${safe(store.name)}</h3>
-      <div class="store-count">DIRECTORY ENTRY</div>
-      <div class="store-type">${safe(getStoreTypeLabel(store.type))}</div>
+  comingGrid.innerHTML=comingStores.length
+   ?comingStores.map(store=>`
+    <article class="store-card">
+     <div class="store-top">
+      <div class="store-mark">${safe(getStoreInitials(store.name))}</div>
+      <div>
+       <h3>${safe(store.name)}</h3>
+       <div class="store-count">DIRECTORY ENTRY</div>
+       <div class="store-type">${safe(getStoreTypeLabel(store.type))}</div>
+      </div>
      </div>
-    </div>
-    <div class="store-status">Coming to the District</div>
-    <p>${safe(store.description)}</p>
-    <div class="store-actions"><span class="coming-soon-label">COMING SOON</span></div>
-   </article>
-  `).join("");
+     <div class="store-status">Coming to the District</div>
+     <p>${safe(store.description)}</p>
+     <div class="store-actions"><span class="coming-soon-label">COMING SOON</span></div>
+    </article>
+   `).join("")
+   :`<div class="no-products">More retailers will appear here as they are added to the directory.</div>`;
  }
 
  retailerFilterRow.addEventListener("click",event=>{
   const button=event.target.closest("[data-retailer]");
   if(!button)return;
+
   activeRetailer=button.dataset.retailer;
+
+  // Switching retailer filters clears the category selection.
+  activeFilter="all";
+  document.querySelectorAll(".filter-btn").forEach(item=>
+   item.classList.toggle("active",item.dataset.filter==="all")
+  );
+  syncCategoryCards();
+
   renderRetailerFilters();
   renderProducts();
  });
@@ -750,11 +787,17 @@ footer{border-top:1px solid var(--border);background:#08070b;padding:45px 0 25px
  document.getElementById("stores").addEventListener("click",event=>{
   const button=event.target.closest("[data-view-retailer]");
   if(!button)return;
+
   activeRetailer=button.dataset.viewRetailer;
   activeFilter="all";
   activeSearch="";
   searchInput.value="";
-  document.querySelectorAll(".filter-btn").forEach(item=>item.classList.toggle("active",item.dataset.filter==="all"));
+
+  document.querySelectorAll(".filter-btn").forEach(item=>
+   item.classList.toggle("active",item.dataset.filter==="all")
+  );
+  syncCategoryCards();
+
   renderRetailerFilters();
   renderProducts();
   document.getElementById("products").scrollIntoView({behavior:"smooth"});
@@ -762,7 +805,11 @@ footer{border-top:1px solid var(--border);background:#08070b;padding:45px 0 25px
 
  filterRow.addEventListener("click",event=>{
   const button=event.target.closest("[data-filter]");
-  if(button)setFilter(button.dataset.filter);
+  if(!button)return;
+
+  activeRetailer="all";
+  renderRetailerFilters();
+  setFilter(button.dataset.filter);
  });
 
  document.querySelectorAll("[data-category]").forEach(card=>{
@@ -771,7 +818,13 @@ footer{border-top:1px solid var(--border);background:#08070b;padding:45px 0 25px
    activeSearch="";
    activeRetailer="all";
    searchInput.value="";
-   document.querySelectorAll(".filter-btn").forEach(button=>button.classList.toggle("active",button.dataset.filter==="all"));
+
+   // Category cards get the active state; no unrelated anime filter is highlighted.
+   document.querySelectorAll(".filter-btn").forEach(button=>
+    button.classList.remove("active")
+   );
+
+   syncCategoryCards();
    renderRetailerFilters();
    renderProducts();
   });
