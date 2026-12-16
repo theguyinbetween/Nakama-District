@@ -449,51 +449,148 @@ window.NAKAMA_PRODUCTS = [
   }
 ];
 
-// ─────────────── NAKAMA DELIVERY VERIFICATION ───────────────
 
-window.NAKAMA_DELIVERY = {
+// ───────────── NAKAMA DISTRICT AVAILABILITY SYSTEM ─────────────
+
+window.NAKAMA_RETAILERS = {
+  "Action Nook": {
+    type: "specialist",
+    panIndiaStatus: "claimed",
+    hyderabadStatus: "unverified",
+    note: "Retailer advertises India-wide shipping. Product-specific Hyderabad delivery is not confirmed."
+  },
+
+  "Baka Store": {
+    type: "specialist",
+    panIndiaStatus: "unverified",
+    hyderabadStatus: "shipping_indicated",
+    note: "Shipping is indicated for the Itachi product. PIN-specific confirmation is pending."
+  },
+
+  "Anime Times": {
+    type: "specialist",
+    panIndiaStatus: "unverified",
+    hyderabadStatus: "unverified",
+    note: "Awaiting delivery verification."
+  },
+
+  "Weebshop": {
+    type: "specialist",
+    panIndiaStatus: "unverified",
+    hyderabadStatus: "unverified",
+    note: "Awaiting delivery verification."
+  },
+
+  "Bear Hugs": {
+    type: "specialist",
+    panIndiaStatus: "unverified",
+    hyderabadStatus: "unverified",
+    note: "Awaiting delivery verification."
+  },
+
+  "Flipkart": {
+    type: "marketplace",
+    panIndiaStatus: "unverified",
+    hyderabadStatus: "unverified",
+    note: "Delivery depends on the individual seller and product listing."
+  },
+
+  "Amazon": {
+    type: "marketplace",
+    panIndiaStatus: "unverified",
+    hyderabadStatus: "unverified",
+    note: "Delivery depends on the individual seller and product listing."
+  },
+
+  "Blinkit": {
+    type: "quick_commerce",
+    panIndiaStatus: "not_applicable",
+    hyderabadStatus: "unverified",
+    note: "Local product availability must be checked."
+  },
+
+  "Zepto": {
+    type: "quick_commerce",
+    panIndiaStatus: "not_applicable",
+    hyderabadStatus: "unverified",
+    note: "Local product availability must be checked."
+  }
+};
+
+window.NAKAMA_AVAILABILITY = {
   testPincode: "500001",
 
   initialise() {
     (window.NAKAMA_PRODUCTS || []).forEach(product => {
       (product.offers || []).forEach(offer => {
+
+        // Preserve compatibility with the existing delivery panel.
         if (!offer.delivery) {
           offer.delivery = {
             status: "unverified",
-            pincode: "500001",
+            pincode: this.testPincode,
             checkedAt: null,
             estimatedDays: null,
             deliveryFee: null,
             method: null,
             evidenceUrl: null,
-            notes: "Delivery not checked yet."
+            notes: "Product delivery not checked."
           };
         }
+
+        // Product-specific delivery verification.
+        if (!offer.shipping) {
+          offer.shipping = {
+            panIndiaProductStatus: "unverified",
+            hyderabadProductStatus: "unverified",
+            pincode: this.testPincode,
+            checkedAt: null,
+            evidenceUrl: null,
+            notes: "Product-specific shipping not confirmed."
+          };
+        }
+
       });
     });
   },
 
-  getStatus(offer, pincode = "500001") {
-    const delivery = offer && offer.delivery;
+  getRetailer(offer) {
+    return window.NAKAMA_RETAILERS[offer?.store] || null;
+  },
 
-    if (!delivery || delivery.pincode !== pincode) {
+  getHyderabadStatus(offer) {
+    return offer?.shipping?.hyderabadProductStatus || "unverified";
+  },
+
+  getPanIndiaStatus(offer) {
+    return offer?.shipping?.panIndiaProductStatus || "unverified";
+  },
+
+  getStatus(offer, pincode = "500001") {
+    if (!offer?.delivery || offer.delivery.pincode !== pincode) {
       return "unverified";
     }
 
-    return delivery.status || "unverified";
+    return offer.delivery.status || "unverified";
   },
 
   getLabel(status) {
     const labels = {
       verified: "Delivery verified",
-      unverified: "Not checked",
-      unavailable: "Unavailable for this PIN",
-      temporarily_unavailable: "Temporarily unavailable"
+      claimed: "Shipping claimed",
+      shipping_indicated: "Shipping indicated",
+      unverified: "Not verified",
+      unavailable: "Unavailable",
+      temporarily_unavailable: "Temporarily unavailable",
+      not_applicable: "Not applicable"
     };
 
-    return labels[status] || "Not checked";
+    return labels[status] || "Not verified";
   }
 };
 
-// Initialise delivery information after loading products.
-window.NAKAMA_DELIVERY.initialise();
+// Keep older pages compatible with the new system.
+window.NAKAMA_DELIVERY = window.NAKAMA_AVAILABILITY;
+
+// Initialise availability information.
+window.NAKAMA_AVAILABILITY.initialise();
