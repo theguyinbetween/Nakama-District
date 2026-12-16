@@ -30,15 +30,29 @@ main{width:min(1100px,88%);margin:45px auto}
 .offer{display:grid;grid-template-columns:1.3fr 1fr auto;gap:12px;align-items:center;padding:17px 0;border-top:1px solid #30283b}
 .store{font-weight:700}
 .price{font-size:21px;font-weight:800}
+.price.low{color:#79e6a0}
+.price.mid{color:#f4d36b}
+.price.high{color:#ff8585}
 .stock{font-size:12px;color:#bcb2c9;margin-top:5px;line-height:1.5}
 .checked{font-size:10px;color:#82778f;margin-top:4px}
-.visit{background:#a66cff;color:#10091b;padding:11px 15px;border-radius:8px;font-weight:800;font-size:12px;white-space:nowrap}
-.lowest{display:inline-block;background:#253c2e;color:#a8f0bd;padding:5px 8px;border-radius:5px;font-size:11px;margin-top:6px}
+.visit{background:#a66cff;color:#10091b;padding:11px 15px;border-radius:8px;font-weight:800;font-size:12px;white-space:nowrap;text-align:center}
+.visit.browse{background:#30283b;color:#e3d5f5}
+.visit.unavailable{background:#211b29;color:#a99db9;pointer-events:none}
+.price-label{display:inline-block;padding:5px 8px;border-radius:5px;font-size:10px;margin-top:6px}
+.price-label.low{background:#253c2e;color:#a8f0bd}
+.price-label.mid{background:#44391e;color:#f4d36b}
+.price-label.high{background:#452727;color:#ffaaaa}
 .alternative{padding:13px 0;border-top:1px solid #30283b}
 .alternative strong{display:block;margin-bottom:5px}
 .alternative span{font-size:13px;color:#bcb2c9;line-height:1.6}
 .empty{padding:18px;background:#211b29;border-radius:10px;color:#c5b8d4;line-height:1.6}
 .category-link{display:inline-block;margin-top:18px;color:#c9a4ff;font-size:12px}
+.legend{display:flex;gap:14px;flex-wrap:wrap;margin:15px 0 5px;font-size:11px;color:#bcb2c9}
+.legend span{display:flex;align-items:center;gap:5px}
+.dot{width:8px;height:8px;border-radius:50%;display:inline-block}
+.dot.green{background:#79e6a0}
+.dot.yellow{background:#f4d36b}
+.dot.red{background:#ff8585}
 footer{text-align:center;padding:35px;color:#82778f;font-size:12px}
 @media(max-width:700px){
  .product{grid-template-columns:1fr;gap:25px}
@@ -71,8 +85,13 @@ footer{text-align:center;padding:35px;color:#82778f;font-size:12px}
 <div class="panel">
 <h2>Retailer price comparison</h2>
 <p class="muted" id="retailerCount"></p>
+<div class="legend">
+<span><i class="dot green"></i> Lowest</span>
+<span><i class="dot yellow"></i> Middle</span>
+<span><i class="dot red"></i> Highest</span>
+</div>
 <div id="offers"></div>
-<p class="muted">Only listings for the same product belong in this comparison. Different sizes, editions or versions are shown separately below. Prices and availability can change, so confirm them with the retailer before ordering.</p>
+<p class="muted">Colours compare listed prices for this exact product only. Different sizes, editions or versions are not mixed into the comparison. Prices and availability can change, so confirm them with the retailer before ordering.</p>
 </div>
 </div>
 </section>
@@ -100,123 +119,168 @@ const alternativesBox=document.getElementById("alternatives");
 const meta=document.getElementById("meta");
 
 function addPill(text){
-if(!text)return;
-const el=document.createElement("span");
-el.className="pill";
-el.textContent=text;
-meta.appendChild(el);
+ if(!text)return;
+ const el=document.createElement("span");
+ el.className="pill";
+ el.textContent=text;
+ meta.appendChild(el);
+}
+
+function isDirectProductUrl(url){
+ if(!url)return false;
+ try{
+  const parsed=new URL(url);
+  const path=parsed.pathname.toLowerCase();
+  return path.includes("/product/") ||
+         path.includes("/products/") ||
+         path.endsWith(".html");
+ }catch{
+  return false;
+ }
+}
+
+function getPriceRanks(offers){
+ const valid=offers
+  .map((offer,index)=>({offer,index,price:Number(offer.price)}))
+  .filter(item=>Number.isFinite(item.price)&&item.price>0);
+
+ const distinct=[...new Set(valid.map(item=>item.price))]
+  .sort((a,b)=>a-b);
+
+ const ranks={};
+ valid.forEach(item=>{
+  let rank="";
+  if(distinct.length>1){
+   const position=distinct.indexOf(item.price);
+   if(position===0)rank="low";
+   else if(position===distinct.length-1)rank="high";
+   else rank="mid";
+  }
+  ranks[item.index]=rank;
+ });
+ return ranks;
 }
 
 if(!product){
-name.textContent="Product not found";
-description.textContent="This product link may be incorrect. Return to the catalogue and choose a product again.";
-document.getElementById("retailerCount").textContent="";
-offersBox.innerHTML='<div class="empty">We could not find that product in the catalogue.</div>';
-alternativesBox.textContent="";
-meta.textContent="";
+ name.textContent="Product not found";
+ description.textContent="This product link may be incorrect. Return to the catalogue and choose a product again.";
+ document.getElementById("retailerCount").textContent="";
+ offersBox.innerHTML='<div class="empty">We could not find that product in the catalogue.</div>';
+ alternativesBox.textContent="";
+ meta.textContent="";
 }else{
-document.title=product.name+" | NAKAMA DISTRICT";
-name.textContent=product.name;
-description.textContent=product.description||"";
-document.getElementById("productAnime").textContent=product.anime||"Anime merchandise";
+ document.title=product.name+" | NAKAMA DISTRICT";
+ name.textContent=product.name;
+ description.textContent=product.description||"";
+ document.getElementById("productAnime").textContent=product.anime||"Anime merchandise";
 
-addPill(product.category||"Merchandise");
-if(product.character)addPill(product.character);
+ addPill(product.category||"Merchandise");
+ if(product.character)addPill(product.character);
 
-const categoryLink=document.getElementById("categoryLink");
-if(product.category){
-categoryLink.href="anime.html?category="+encodeURIComponent(product.category);
-}else{
-categoryLink.style.display="none";
-}
+ const categoryLink=document.getElementById("categoryLink");
+ if(product.category){
+  categoryLink.href="anime.html?category="+encodeURIComponent(product.category);
+ }else{
+  categoryLink.style.display="none";
+ }
 
-const photo=document.getElementById("photo");
-if(product.image){
-const img=document.createElement("img");
-img.src=product.image;
-img.alt=product.name;
-img.onerror=()=>{photo.innerHTML='<span class="no-image">🎌</span>'};
-photo.replaceChildren(img);
-}
+ const photo=document.getElementById("photo");
+ if(product.image){
+  const img=document.createElement("img");
+  img.src=product.image;
+  img.alt=product.name;
+  img.onerror=()=>{photo.innerHTML='<span class="no-image">🎌</span>'};
+  photo.replaceChildren(img);
+ }
 
-const offers=product.offers||[];
-document.getElementById("retailerCount").textContent=
-offers.length===0?"No retailer listings yet.":
-offers.length===1?"1 retailer listing currently in the catalogue. More exact matches may be added when verified.":
-offers.length+" retailer listings for this product.";
+ const offers=product.offers||[];
+ document.getElementById("retailerCount").textContent=
+  offers.length===0?"No retailer listings yet.":
+  offers.length===1?"1 retailer listing currently in the catalogue. More exact matches may be added when verified.":
+  offers.length+" retailer listings for this product.";
 
-const valid=offers.filter(o=>Number.isFinite(Number(o.price))&&Number(o.price)>0);
-const lowest=valid.length?Math.min(...valid.map(o=>Number(o.price))):null;
+ const ranks=getPriceRanks(offers);
+ offersBox.replaceChildren();
 
-offersBox.replaceChildren();
-if(!offers.length){
-offersBox.innerHTML='<div class="empty">No retailer listings have been added yet.</div>';
-}else{
-offers.forEach(offer=>{
-const row=document.createElement("div");
-row.className="offer";
+ if(!offers.length){
+  offersBox.innerHTML='<div class="empty">No retailer listings have been added yet.</div>';
+ }else{
+  offers.forEach((offer,index)=>{
+   const row=document.createElement("div");
+   row.className="offer";
 
-const store=document.createElement("div");
-const storeName=document.createElement("div");
-storeName.className="store";
-storeName.textContent=offer.store||"Retailer";
+   const store=document.createElement("div");
+   const storeName=document.createElement("div");
+   storeName.className="store";
+   storeName.textContent=offer.store||"Retailer";
 
-const stock=document.createElement("div");
-stock.className="stock";
-stock.textContent=offer.stock||"Stock not verified";
+   const stock=document.createElement("div");
+   stock.className="stock";
+   stock.textContent=offer.stock||"Stock not verified";
+   store.append(storeName,stock);
 
-store.append(storeName,stock);
+   if(offer.checkedAt){
+    const checked=document.createElement("div");
+    checked.className="checked";
+    checked.textContent="Listing checked: "+offer.checkedAt;
+    store.appendChild(checked);
+   }
 
-if(offer.checkedAt){
-const checked=document.createElement("div");
-checked.className="checked";
-checked.textContent="Listing checked: "+offer.checkedAt;
-store.appendChild(checked);
-}
+   const price=document.createElement("div");
+   const validPrice=Number.isFinite(Number(offer.price))&&Number(offer.price)>0;
+   const rank=ranks[index]||"";
+   price.className="price"+(rank?" "+rank:"");
+   price.textContent=validPrice?money(offer.price):"Price unavailable";
 
-const price=document.createElement("div");
-price.className="price";
-price.textContent=offer.price?money(offer.price):"Price unavailable";
+   if(rank){
+    const badge=document.createElement("div");
+    badge.className="price-label "+rank;
+    badge.textContent=rank==="low"?"LOWEST LISTED PRICE":
+                      rank==="mid"?"MID-RANGE PRICE":
+                      "HIGHEST LISTED PRICE";
+    price.appendChild(badge);
+   }
 
-if(lowest!==null&&Number(offer.price)===lowest&&valid.length>1){
-const badge=document.createElement("div");
-badge.className="lowest";
-badge.textContent="LOWEST LISTED PRICE";
-price.appendChild(badge);
-}
+   const link=document.createElement("a");
+   const direct=isDirectProductUrl(offer.url);
+   link.className="visit"+(!offer.url?" unavailable":!direct?" browse":"");
+   link.textContent=!offer.url?"LINK UNAVAILABLE":
+                    direct?"VISIT STORE":"BROWSE STORE";
 
-const link=document.createElement("a");
-link.className="visit";
-link.href=offer.url||"#";
-link.target="_blank";
-link.rel="noopener noreferrer";
-link.textContent="VISIT STORE";
+   if(offer.url){
+    link.href=offer.url;
+    link.target="_blank";
+    link.rel="noopener noreferrer";
+   }else{
+    link.removeAttribute("href");
+    link.setAttribute("aria-disabled","true");
+   }
 
-row.append(store,price,link);
-offersBox.appendChild(row);
-});
-}
+   row.append(store,price,link);
+   offersBox.appendChild(row);
+  });
+ }
 
-const alternatives=product.alternatives||[];
-alternativesBox.replaceChildren();
+ const alternatives=product.alternatives||[];
+ alternativesBox.replaceChildren();
 
-if(!alternatives.length){
-alternativesBox.innerHTML='<div class="empty">No similar alternatives have been added yet.</div>';
-}else{
-alternatives.forEach(item=>{
-const row=document.createElement("div");
-row.className="alternative";
+ if(!alternatives.length){
+  alternativesBox.innerHTML='<div class="empty">No similar alternatives have been added yet.</div>';
+ }else{
+  alternatives.forEach(item=>{
+   const row=document.createElement("div");
+   row.className="alternative";
 
-const title=document.createElement("strong");
-title.textContent=item.name||"Related product";
+   const title=document.createElement("strong");
+   title.textContent=item.name||"Related product";
 
-const detail=document.createElement("span");
-detail.textContent=(item.store||"Retailer")+" · "+(item.price?money(item.price):"Price unavailable")+" · Different size or version";
+   const detail=document.createElement("span");
+   detail.textContent=(item.store||"Retailer")+" · "+(item.price?money(item.price):"Price unavailable")+" · Different size or version";
 
-row.append(title,detail);
-alternativesBox.appendChild(row);
-});
-}
+   row.append(title,detail);
+   alternativesBox.appendChild(row);
+  });
+ }
 }
 </script>
 </body>
