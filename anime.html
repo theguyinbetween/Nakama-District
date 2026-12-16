@@ -4,6 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#09080d">
 <title>Explore | NAKAMA DISTRICT</title>
 <style>
 *{box-sizing:border-box}
@@ -25,16 +26,33 @@ h1{font-size:clamp(34px,6vw,65px);margin:12px 0}
 .toolbar{display:flex;justify-content:space-between;align-items:center;margin:25px 0;gap:15px}
 .sort{background:#17131e;color:white;border:1px solid #624578;padding:11px;border-radius:6px}
 .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:17px}
-.card{background:#15121c;border:1px solid #30283a;border-radius:10px;overflow:hidden}
+.card{background:#15121c;border:1px solid #30283a;border-radius:10px;overflow:hidden;transition:transform .2s,border-color .2s}
+.card:hover{transform:translateY(-3px);border-color:#76539b}
 .art{height:210px;background:linear-gradient(140deg,#43205a,#17111e);display:grid;place-items:center;font-size:50px}
 .art img{width:100%;height:100%;object-fit:contain;padding:10px}
 .info{padding:15px}
 .info h3{font-size:14px;margin:10px 0}
 .info p{font-size:12px;color:#aaa;line-height:1.5;min-height:32px}
-.price{font-size:19px;font-weight:bold;margin:13px 0}
-.seller{font-size:11px;color:#aaa;margin-bottom:12px}
+.price{font-size:19px;font-weight:bold;margin:13px 0 5px;color:#f5f0ff}
+.price.low{color:#58dc91}
+.price.mid{color:#ffd166}
+.price.high{color:#ff7373}
+.price-note{font-size:10px;font-weight:bold;letter-spacing:1px;margin:0 0 10px}
+.price-note.low{color:#58dc91}
+.price-note.mid{color:#ffd166}
+.price-note.high{color:#ff7373}
+.seller{font-size:11px;color:#aaa;margin-bottom:8px}
 .stock{font-size:10px;color:#b9adbf;margin:0 0 12px}
+.store-link{display:block;text-align:center;background:#21192b;border:1px solid #624578;color:#d8bdff;padding:11px;font-size:10px;font-weight:bold;margin:0 15px 12px;border-radius:5px}
+.store-link:hover{background:#30203f}
+.store-link.disabled{opacity:.5;pointer-events:none}
 .deal{display:block;text-align:center;background:#b58aff;color:#160d20;padding:12px;font-size:11px;font-weight:bold}
+.legend{display:flex;flex-wrap:wrap;gap:15px;margin:15px 0;color:#aaa;font-size:10px}
+.legend span{display:flex;align-items:center;gap:6px}
+.dot{width:8px;height:8px;border-radius:50%;display:inline-block}
+.dot.green{background:#58dc91}
+.dot.yellow{background:#ffd166}
+.dot.red{background:#ff7373}
 .empty{grid-column:1/-1;background:#15121c;padding:30px;text-align:center;color:#aaa;border-radius:9px;line-height:1.7}
 footer{text-align:center;padding:30px;color:#82778f;font-size:11px}
 @media(max-width:900px){.grid{grid-template-columns:repeat(3,1fr)}}
@@ -43,6 +61,7 @@ footer{text-align:center;padding:30px;color:#82778f;font-size:11px}
  .art{height:155px}.info{padding:11px}
  .toolbar{align-items:stretch;flex-direction:column}.sort{width:100%}
  .filters select{flex:1;min-width:130px}
+ .store-link{margin-left:11px;margin-right:11px}
 }
 </style>
 </head>
@@ -91,6 +110,13 @@ footer{text-align:center;padding:30px;color:#82778f;font-size:11px}
 <option value="az">NAME: A TO Z</option>
 </select>
 </div>
+
+<div class="legend">
+<span><i class="dot green"></i> Lowest listed price</span>
+<span><i class="dot yellow"></i> Middle listed price</span>
+<span><i class="dot red"></i> Highest listed price</span>
+</div>
+
 <div class="grid" id="grid"></div>
 </main>
 
@@ -100,10 +126,6 @@ footer{text-align:center;padding:30px;color:#82778f;font-size:11px}
 <script>
 const params=new URLSearchParams(location.search);
 const products=window.NAKAMA_PRODUCTS||[];
-const categories=[
-"Figurines","Keychains","Apparel","Posters & Prints",
-"Pins & Stickers","Plushies","Desk Collectibles","Mystery Boxes"
-];
 
 const heading=document.getElementById("heading");
 const intro=document.getElementById("intro");
@@ -121,25 +143,80 @@ const initialCategory=params.get("category")||"";
 const initialQuery=params.get("q")||"";
 
 function safe(value){
-return String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+return String(value??"").replace(/[&<>"']/g,c=>({
+"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+}[c]));
 }
-function money(n){return "₹"+Number(n).toLocaleString("en-IN")}
-function getOffer(p){return (p.offers||[]).find(o=>Number(o.price)>0)||(p.offers||[])[0]}
+
+function safeUrl(value){
+try{
+const url=new URL(String(value||""));
+return ["http:","https:"].includes(url.protocol)?url.href:"";
+}catch(e){return "";}
+}
+
+function money(n){
+return "₹"+Number(n).toLocaleString("en-IN");
+}
+
+function getOffers(p){
+return (p.offers||[]).filter(o=>Number(o.price)>0)
+.sort((a,b)=>Number(a.price)-Number(b.price));
+}
+
+function getBestOffer(p){
+return getOffers(p)[0]||(p.offers||[])[0]||null;
+}
+
+function getPriceRank(p,offer){
+const offers=getOffers(p);
+const prices=[...new Set(offers.map(o=>Number(o.price)))].sort((a,b)=>a-b);
+
+if(!offer||prices.length<2)return {className:"",label:""};
+
+const price=Number(offer.price);
+const index=prices.indexOf(price);
+
+if(index===0)return {className:"low",label:"LOWEST LISTED PRICE"};
+if(index===prices.length-1)return {className:"high",label:"HIGHEST LISTED PRICE"};
+return {className:"mid",label:"MIDDLE LISTED PRICE"};
+}
+
+function getStoreLink(offer){
+return safeUrl(offer?.url);
+}
+
+function isDirectProductUrl(url){
+if(!url)return false;
+try{
+const path=new URL(url).pathname.toLowerCase();
+return /\/(product|products)\//.test(path)||path.endsWith(".html");
+}catch(e){return false;}
+}
+
 function hasCategory(p,category){
 return p.category===category||(p.categories||[]).includes(category);
 }
+
 function fillOptions(){
 const animes=[...new Set(products.map(p=>p.anime).filter(Boolean))].sort();
 const characters=[...new Set(products.map(p=>p.character).filter(Boolean))].sort();
+
 animes.forEach(name=>{
 const option=document.createElement("option");
-option.value=name;option.textContent=name;animeFilter.appendChild(option);
+option.value=name;
+option.textContent=name;
+animeFilter.appendChild(option);
 });
+
 characters.forEach(name=>{
 const option=document.createElement("option");
-option.value=name;option.textContent=name;characterFilter.appendChild(option);
+option.value=name;
+option.textContent=name;
+characterFilter.appendChild(option);
 });
 }
+
 function setHeading(){
 if(initialCharacter){
 heading.textContent=initialCharacter;
@@ -158,23 +235,42 @@ heading.textContent="Explore the Catalogue";
 intro.textContent="Discover merchandise from across the anime universe.";
 }
 }
+
 function card(p){
-const offer=getOffer(p);
+const offer=getBestOffer(p);
+const rank=getPriceRank(p,offer);
+const storeUrl=getStoreLink(offer);
+const storeLinkLabel=storeUrl
+?(isDirectProductUrl(storeUrl)?"VISIT STORE":"BROWSE STORE")
+:"STORE LINK UNAVAILABLE";
+
+const priceText=offer?.price?money(offer.price):"Price unavailable";
+const priceLabel=rank.label
+?`<div class="price-note ${rank.className}">${rank.label}</div>`
+:"";
+
 return `<article class="card">
 <a href="product.html?id=${encodeURIComponent(p.id)}">
-<div class="art">${p.image?`<img loading="lazy" src="${safe(p.image)}" alt="${safe(p.name)}">`:"🎌"}</div>
+<div class="art">${p.image
+?`<img loading="lazy" src="${safe(p.image)}" alt="${safe(p.name)}">`
+:"🎌"}</div>
 <div class="info">
 <div class="category">${safe(p.category||"ANIME MERCH").toUpperCase()}</div>
 <h3>${safe(p.name)}</h3>
 <p>${safe(p.description||"")}</p>
-<div class="price">${offer&&offer.price?money(offer.price):"Price unavailable"}</div>
+<div class="price ${rank.className}">${priceText}</div>
+${priceLabel}
 <div class="seller">${safe(offer?.store||"No retailer listed")}</div>
 <div class="stock">${safe(offer?.stock||"Check retailer")}</div>
 </div>
 </a>
+${storeUrl
+?`<a class="store-link" href="${safe(storeUrl)}" target="_blank" rel="noopener noreferrer">${storeLinkLabel} ↗</a>`
+:`<div class="store-link disabled">${storeLinkLabel}</div>`}
 <a class="deal" href="product.html?id=${encodeURIComponent(p.id)}">VIEW PRODUCT & COMPARE ↗</a>
 </article>`;
 }
+
 function render(){
 const q=filter.value.trim().toLowerCase();
 const selectedAnime=animeFilter.value;
@@ -185,21 +281,34 @@ let list=products.filter(p=>{
 const animeOK=!selectedAnime||p.anime===selectedAnime;
 const categoryOK=!selectedCategory||hasCategory(p,selectedCategory);
 const characterOK=!selectedCharacter||p.character===selectedCharacter;
+
+const stores=(p.offers||[]).map(o=>o.store||"").join(" ");
 const text=[
 p.name,p.description,p.anime,p.character,p.category,
-...(p.categories||[]),...(p.tags||[])
+...(p.categories||[]),...(p.tags||[]),stores
 ].join(" ").toLowerCase();
+
 const queryOK=!q||text.includes(q);
 return animeOK&&categoryOK&&characterOK&&queryOK;
 });
 
-if(sort.value==="low")list.sort((a,b)=>(getOffer(a)?.price||Infinity)-(getOffer(b)?.price||Infinity));
-if(sort.value==="high")list.sort((a,b)=>(getOffer(b)?.price||0)-(getOffer(a)?.price||0));
-if(sort.value==="az")list.sort((a,b)=>a.name.localeCompare(b.name));
+if(sort.value==="low"){
+list.sort((a,b)=>(Number(getBestOffer(a)?.price)||Infinity)-(Number(getBestOffer(b)?.price)||Infinity));
+}
+if(sort.value==="high"){
+list.sort((a,b)=>(Number(getBestOffer(b)?.price)||0)-(Number(getBestOffer(a)?.price)||0));
+}
+if(sort.value==="az"){
+list.sort((a,b)=>a.name.localeCompare(b.name));
+}
 
-grid.innerHTML=list.length?list.map(card).join(""):'<div class="empty">No matching products found.<br>Try another anime, character or category.</div>';
+grid.innerHTML=list.length
+?list.map(card).join("")
+:'<div class="empty">No matching products found.<br>Try another anime, character or category.</div>';
+
 count.textContent="SHOWING "+list.length+" PRODUCT"+(list.length===1?"":"S");
 }
+
 fillOptions();
 setHeading();
 
@@ -213,6 +322,7 @@ sort.addEventListener("change",render);
 animeFilter.addEventListener("change",render);
 categoryFilter.addEventListener("change",render);
 characterFilter.addEventListener("change",render);
+
 document.getElementById("clear").addEventListener("click",()=>{
 filter.value="";
 animeFilter.value="";
@@ -220,9 +330,12 @@ categoryFilter.value="";
 characterFilter.value="";
 render();
 });
+
 if(!products.length){
 grid.innerHTML='<div class="empty">Catalogue could not load. Check that products.js is in the same folder.</div>';
-}else render();
+}else{
+render();
+}
 </script>
 </body>
 </html>
