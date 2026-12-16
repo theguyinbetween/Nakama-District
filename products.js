@@ -450,18 +450,23 @@ window.NAKAMA_PRODUCTS = [
 ];
 
 
+
 // ───────────── NAKAMA DISTRICT AVAILABILITY SYSTEM ─────────────
 
 window.NAKAMA_RETAILERS = {
   "Action Nook": {
     type: "specialist",
+    catalogueGroup: "pan_india",
+    catalogueLabel: "Pan-India shipping claimed",
     panIndiaStatus: "claimed",
     hyderabadStatus: "unverified",
-    note: "Retailer advertises India-wide shipping. Product-specific Hyderabad delivery is not confirmed."
+    note: "Retailer advertises India-wide shipping. Individual product delivery is not guaranteed."
   },
 
   "Baka Store": {
     type: "specialist",
+    catalogueGroup: "regional_india",
+    catalogueLabel: "Shipping indicated",
     panIndiaStatus: "unverified",
     hyderabadStatus: "shipping_indicated",
     note: "Shipping is indicated for the Itachi product. PIN-specific confirmation is pending."
@@ -469,27 +474,35 @@ window.NAKAMA_RETAILERS = {
 
   "Anime Times": {
     type: "specialist",
+    catalogueGroup: "unverified",
+    catalogueLabel: "Shipping policy not verified",
     panIndiaStatus: "unverified",
     hyderabadStatus: "unverified",
-    note: "Awaiting delivery verification."
+    note: "Shipping policy awaiting confirmation."
   },
 
   "Weebshop": {
     type: "specialist",
+    catalogueGroup: "unverified",
+    catalogueLabel: "Shipping policy not verified",
     panIndiaStatus: "unverified",
     hyderabadStatus: "unverified",
-    note: "Awaiting delivery verification."
+    note: "Shipping policy awaiting confirmation."
   },
 
   "Bear Hugs": {
     type: "specialist",
+    catalogueGroup: "unverified",
+    catalogueLabel: "Shipping policy not verified",
     panIndiaStatus: "unverified",
     hyderabadStatus: "unverified",
-    note: "Awaiting delivery verification."
+    note: "Shipping policy awaiting confirmation."
   },
 
   "Flipkart": {
     type: "marketplace",
+    catalogueGroup: "marketplace",
+    catalogueLabel: "Marketplace listing",
     panIndiaStatus: "unverified",
     hyderabadStatus: "unverified",
     note: "Delivery depends on the individual seller and product listing."
@@ -497,6 +510,8 @@ window.NAKAMA_RETAILERS = {
 
   "Amazon": {
     type: "marketplace",
+    catalogueGroup: "marketplace",
+    catalogueLabel: "Marketplace listing",
     panIndiaStatus: "unverified",
     hyderabadStatus: "unverified",
     note: "Delivery depends on the individual seller and product listing."
@@ -504,18 +519,25 @@ window.NAKAMA_RETAILERS = {
 
   "Blinkit": {
     type: "quick_commerce",
+    catalogueGroup: "hyderabad",
+    catalogueLabel: "Hyderabad-focused platform",
     panIndiaStatus: "not_applicable",
     hyderabadStatus: "unverified",
-    note: "Local product availability must be checked."
+    note: "Platform serves selected Hyderabad locations. Individual product availability depends on the delivery area."
   },
 
   "Zepto": {
     type: "quick_commerce",
+    catalogueGroup: "hyderabad",
+    catalogueLabel: "Hyderabad-focused platform",
     panIndiaStatus: "not_applicable",
     hyderabadStatus: "unverified",
-    note: "Local product availability must be checked."
+    note: "Platform serves selected Hyderabad locations. Individual product availability depends on the delivery area."
   }
 };
+
+
+// ───────────── NAKAMA AVAILABILITY HELPERS ─────────────
 
 window.NAKAMA_AVAILABILITY = {
   testPincode: "500001",
@@ -524,7 +546,6 @@ window.NAKAMA_AVAILABILITY = {
     (window.NAKAMA_PRODUCTS || []).forEach(product => {
       (product.offers || []).forEach(offer => {
 
-        // Preserve compatibility with the existing delivery panel.
         if (!offer.delivery) {
           offer.delivery = {
             status: "unverified",
@@ -538,7 +559,6 @@ window.NAKAMA_AVAILABILITY = {
           };
         }
 
-        // Product-specific delivery verification.
         if (!offer.shipping) {
           offer.shipping = {
             panIndiaProductStatus: "unverified",
@@ -556,6 +576,14 @@ window.NAKAMA_AVAILABILITY = {
 
   getRetailer(offer) {
     return window.NAKAMA_RETAILERS[offer?.store] || null;
+  },
+
+  getCatalogueGroup(offer) {
+    return this.getRetailer(offer)?.catalogueGroup || "unverified";
+  },
+
+  getCatalogueLabel(offer) {
+    return this.getRetailer(offer)?.catalogueLabel || "Shipping policy not verified";
   },
 
   getHyderabadStatus(offer) {
@@ -589,8 +617,10 @@ window.NAKAMA_AVAILABILITY = {
   }
 };
 
-// Keep older pages compatible with the new system.
+
+// ───────────── BACKWARD COMPATIBILITY ─────────────
+
 window.NAKAMA_DELIVERY = window.NAKAMA_AVAILABILITY;
 
-// Initialise availability information.
 window.NAKAMA_AVAILABILITY.initialise();
+
