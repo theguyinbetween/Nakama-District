@@ -147,6 +147,7 @@ header{position:sticky;top:0;z-index:100;background:rgba(9,8,13,.91);backdrop-fi
 .store-mark{width:45px;height:45px;flex:0 0 45px;display:grid;place-items:center;border-radius:10px;background:rgba(149,101,255,.15);border:1px solid var(--border);color:var(--purple2);font-size:16px;font-weight:950}
 .store-card h3{font-size:17px;margin:0}
 .store-count{font-size:10px;color:var(--purple2);font-weight:800;letter-spacing:.7px}
+.store-type{font-size:9px;color:#aaa0bd;letter-spacing:1px;font-weight:800;margin-top:4px}
 .store-card p{font-size:11px;color:var(--muted);margin:0 0 15px;line-height:1.6}
 .store-card .store-status{font-size:9px;color:#c4a7ff;letter-spacing:1px;font-weight:900;text-transform:uppercase;margin-bottom:8px}
 .store-actions{display:flex;gap:8px;margin-top:auto;flex-wrap:wrap}
@@ -555,89 +556,186 @@ footer{border-top:1px solid var(--border);background:#08070b;padding:45px 0 25px
   renderProducts();
  }
 
- // Build the active retailer directory from actual catalogue offers.
+ // Resolve retailer names against the registry in products.js.
+ // Flipkart search-results offers use the Flipkart registry entry.
+ const retailerRegistry=window.NAKAMA_RETAILERS&&typeof window.NAKAMA_RETAILERS==="object"
+  ?window.NAKAMA_RETAILERS:{};
+
+ function getStoreRegistry(storeName){
+  if(retailerRegistry[storeName])return {key:storeName,data:retailerRegistry[storeName]};
+  if(/^Flipkart/i.test(storeName)&&retailerRegistry.Flipkart){
+   return {key:"Flipkart",data:retailerRegistry.Flipkart};
+  }
+  return {key:null,data:null};
+ }
+
+ function getStoreTypeLabel(type){
+  const labels={
+   specialist:"SPECIALIST RETAILER",
+   marketplace:"MARKETPLACE",
+   quick_commerce:"QUICK COMMERCE"
+  };
+  return labels[String(type||"").toLowerCase()]||"TYPE NOT CLASSIFIED";
+ }
+
+ function getStoreInitials(name){
+  const words=String(name||"").replace(/[^a-zA-Z0-9 ]/g," ").trim().split(/\s+/).filter(Boolean);
+  if(!words.length)return "ND";
+  return words.length===1?words[0].slice(0,2).toUpperCase():(words[0][0]+words[1][0]).toUpperCase();
+ }
+
+ // Known retailer descriptions preserve the evidence gathered for this project.
+ const storeCopy={
+  "Action Nook":{
+   title:"Action Nook",
+   description:"Specialist anime merchandise retailer. Advertises pan-India shipping; delivery of each individual product still needs to be checked.",
+   status:"Pan-India shipping claimed",
+   note:"Retailer advertises pan-India shipping; exact product delivery is not confirmed."
+  },
+  "Anime Times":{
+   title:"Anime Times",
+   description:"Anime merchandise listings currently represented in the NAKAMA catalogue.",
+   status:"Shipping policy not verified",
+   note:"Shipping policy has not yet been verified."
+  },
+  "Baka Store":{
+   title:"Baka Store",
+   description:"Anime merchandise listings including figures and collectibles.",
+   status:"Limited shipping indication",
+   note:"Shipping is indicated for the Itachi listing only; PIN-specific confirmation is pending."
+  },
+  "Weebshop":{
+   title:"Weebshop",
+   description:"Anime merchandise listings currently represented in the NAKAMA catalogue.",
+   status:"Shipping policy not verified",
+   note:"Shipping policy has not yet been verified."
+  },
+  "Bear Hugs":{
+   title:"Bear Hugs",
+   description:"Plush merchandise listing currently represented in the NAKAMA catalogue.",
+   status:"Shipping policy not verified",
+   note:"Shipping policy has not yet been verified."
+  },
+  "Flipkart search results":{
+   title:"Flipkart",
+   description:"Marketplace search-results listing. The exact product listing has not been independently verified.",
+   status:"Marketplace search listing",
+   note:"Marketplace delivery depends on the seller and the individual listing."
+  }
+ };
+
  function renderStoreDirectory(){
   const activeGrid=document.getElementById("activeStoreGrid");
   const comingGrid=document.getElementById("comingStoreGrid");
 
-  const storeDetails={
-   "Action Nook":{
-    initials:"AN",
-    description:"Specialist anime merchandise retailer. Advertises pan-India shipping, but delivery of each individual product still needs to be checked.",
-    status:"Pan-India shipping claimed",
-    note:"Retailer advertises pan-India shipping; exact product delivery is not confirmed."
-   },
-   "Anime Times":{
-    initials:"AT",
-    description:"Anime merchandise listings currently represented in the NAKAMA catalogue.",
-    status:"Shipping policy not verified",
-    note:"Shipping policy has not yet been verified."
-   },
-   "Baka Store":{
-    initials:"BS",
-    description:"Anime merchandise listings including figures and collectibles.",
-    status:"Limited shipping indication",
-    note:"Shipping is indicated for the Itachi listing only; PIN-specific confirmation is pending."
-   },
-   "Weebshop":{
-    initials:"WS",
-    description:"Anime merchandise listings currently represented in the NAKAMA catalogue.",
-    status:"Shipping policy not verified",
-    note:"Shipping policy has not yet been verified."
-   },
-   "Bear Hugs":{
-    initials:"BH",
-    description:"Plush merchandise listing currently represented in the NAKAMA catalogue.",
-    status:"Shipping policy not verified",
-    note:"Shipping policy has not yet been verified."
-   },
-   "Flipkart search results":{
-    initials:"FK",
-    title:"Flipkart",
-    description:"Marketplace search-results listing. The exact product listing has not been independently verified.",
-    status:"Marketplace search listing",
-    note:"Marketplace delivery depends on the seller and the individual listing."
-   }
-  };
+  // Get unique retailer names from the actual product offers.
+  const activeStores=[...new Set(
+   products.flatMap(product=>(product.offers||[])
+    .map(offer=>String(offer.store||"").trim())
+    .filter(Boolean))
+  )].sort((a,b)=>a.localeCompare(b));
 
-  const retailerNames=Object.keys(storeDetails);
-  const cards=[];
+  const activeRegistryKeys=new Set(
+   activeStores.map(name=>getStoreRegistry(name).key).filter(Boolean)
+  );
 
-  retailerNames.forEach(storeName=>{
-   const matchingProducts=products.filter(product=>(product.offers||[]).some(offer=>offer.store===storeName));
-   if(!matchingProducts.length)return;
+  const cards=activeStores.map(storeName=>{
+   // Count distinct product records, not individual offers.
+   const matchingProducts=products.filter(product=>
+    (product.offers||[]).some(offer=>String(offer.store||"").trim()===storeName)
+   );
 
-   const detail=storeDetails[storeName];
-   const firstOffer=matchingProducts.flatMap(product=>(product.offers||[]).filter(offer=>offer.store===storeName))[0]||{};
+   const matchingOffers=matchingProducts.flatMap(product=>
+    (product.offers||[]).filter(offer=>String(offer.store||"").trim()===storeName)
+   );
+
+   const firstOffer=matchingOffers.find(offer=>safeUrl(offer.url))||matchingOffers[0]||{};
    const storeUrl=safeUrl(firstOffer.url);
-   const title=detail.title||storeName;
+   const registry=getStoreRegistry(storeName);
+   const registryData=registry.data||{};
+   const knownCopy=storeCopy[storeName]||null;
    const count=matchingProducts.length;
 
-   cards.push(`<article class="store-card">
-    <div class="store-top"><div class="store-mark">${safe(detail.initials)}</div><div><h3>${safe(title)}</h3><div class="store-count">${count} ${count===1?"CATALOGUE LISTING":"CATALOGUE LISTINGS"}</div></div></div>
-    <div class="store-status">${safe(detail.status)}</div>
-    <p>${safe(detail.description)}<br><br>${safe(detail.note)}</p>
+   const title=knownCopy?.title||storeName;
+   const description=knownCopy?.description||
+    (registryData.type==="specialist"
+     ?"Specialist retailer with products currently represented in the NAKAMA catalogue."
+     :registryData.type==="marketplace"
+      ?"Marketplace listings currently represented in the NAKAMA catalogue."
+      :registryData.type==="quick_commerce"
+       ?"Quick-commerce platform with listings currently represented in the NAKAMA catalogue."
+       :"Retailer currently represented in the NAKAMA catalogue.");
+
+   // Do not apply Baka Store's Itachi-only shipping indication to its other listings.
+   const status=knownCopy?.status||
+    (storeName==="Baka Store"
+     ?"Shipping policy not verified"
+     :(registryData.catalogueLabel||"Shipping policy not verified"));
+
+   const note=knownCopy?.note||
+    (registryData.note||"Retailer details and product-specific delivery have not been independently verified.");
+
+   const typeLabel=getStoreTypeLabel(registryData.type);
+   const initials=getStoreInitials(title);
+
+   return `<article class="store-card">
+    <div class="store-top">
+     <div class="store-mark">${safe(initials)}</div>
+     <div>
+      <h3>${safe(title)}</h3>
+      <div class="store-count">${count} ${count===1?"CATALOGUE LISTING":"CATALOGUE LISTINGS"}</div>
+      <div class="store-type">${safe(typeLabel)}</div>
+     </div>
+    </div>
+    <div class="store-status">${safe(status)}</div>
+    <p>${safe(description)}<br><br>${safe(note)}</p>
     <div class="store-actions">
-     ${storeUrl?`<a class="store-browse" href="${storeUrl}" target="_blank" rel="noopener noreferrer">BROWSE RETAILER ↗</a>`:`<span class="coming-soon-label">LINK UNAVAILABLE</span>`}
+     ${storeUrl
+      ?`<a class="store-browse" href="${safe(storeUrl)}" target="_blank" rel="noopener noreferrer">BROWSE RETAILER ↗</a>`
+      :`<span class="coming-soon-label">LINK UNAVAILABLE</span>`}
      <button class="store-view" type="button" data-view-retailer="${safe(storeName)}">VIEW PRODUCTS</button>
     </div>
-   </article>`);
+   </article>`;
   });
 
-  activeGrid.innerHTML=cards.length?cards.join(""):`<div class="no-products">No retailer listings are available yet.</div>`;
+  activeGrid.innerHTML=cards.length
+   ?cards.join("")
+   :`<div class="no-products">No retailer listings are available yet.</div>`;
 
-  const coming=[
-   {name:"Blinkit",initials:"B",description:"Directory entry only — no products are currently listed. Product availability is location-dependent; no product-level Hyderabad availability is confirmed."},
-   {name:"Zepto",initials:"Z",description:"Directory entry only — no products are currently listed. Product availability is location-dependent; no product-level Hyderabad availability is confirmed."},
-   {name:"Amazon",initials:"A",description:"Directory entry only — no products are currently listed in the NAKAMA catalogue."}
-  ];
+  // Directory-only retailers are taken from the registry.
+  // Once a retailer has products, it automatically leaves this section.
+  const directoryNotes={
+   Blinkit:"Directory entry only — no products are currently listed. Product availability is location-dependent; no product-level Hyderabad availability is confirmed.",
+   Zepto:"Directory entry only — no products are currently listed. Product availability is location-dependent; no product-level Hyderabad availability is confirmed.",
+   Amazon:"Directory entry only — no products are currently listed in the NAKAMA catalogue."
+  };
 
-  comingGrid.innerHTML=coming.map(store=>`<article class="store-card">
-   <div class="store-top"><div class="store-mark">${safe(store.initials)}</div><div><h3>${safe(store.name)}</h3><div class="store-count">DIRECTORY ENTRY</div></div></div>
-   <div class="store-status">Coming to the District</div>
-   <p>${safe(store.description)}</p>
-   <div class="store-actions"><span class="coming-soon-label">COMING SOON</span></div>
-  </article>`).join("");
+  const comingStores=Object.entries(retailerRegistry)
+   .filter(([key])=>!activeRegistryKeys.has(key))
+   .map(([key,data])=>({
+    key,
+    name:data.name||key,
+    type:data.type,
+    description:directoryNotes[key]||
+     "Directory entry only — no products are currently listed in the NAKAMA catalogue."
+   }))
+   .sort((a,b)=>a.name.localeCompare(b.name));
+
+  comingGrid.innerHTML=comingStores.map(store=>`
+   <article class="store-card">
+    <div class="store-top">
+     <div class="store-mark">${safe(getStoreInitials(store.name))}</div>
+     <div>
+      <h3>${safe(store.name)}</h3>
+      <div class="store-count">DIRECTORY ENTRY</div>
+      <div class="store-type">${safe(getStoreTypeLabel(store.type))}</div>
+     </div>
+    </div>
+    <div class="store-status">Coming to the District</div>
+    <p>${safe(store.description)}</p>
+    <div class="store-actions"><span class="coming-soon-label">COMING SOON</span></div>
+   </article>
+  `).join("");
  }
 
  retailerFilterRow.addEventListener("click",event=>{
